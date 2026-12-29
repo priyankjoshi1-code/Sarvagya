@@ -3,9 +3,10 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0" />
-  <title>Sarvagya — Deep Category Intelligence</title>
+  <title>Sarvagya — Connected Category Intelligence</title>
   <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
   <script src="https://cdn.jsdelivr.net/npm/chart.js@4.6.2/dist/chart.umd.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chartjs-plugin-annotation@3.0.1/dist/chartjs-plugin-annotation.min.js"></script>
   <script src="https://accounts.google.com/gsi/client" async defer></script>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <style>
@@ -40,23 +41,14 @@
       <div class="h-14 px-4 border-b border-slate-200 dark:border-slate-800 flex items-center justify-between">
         <div class="flex items-center gap-2.5">
           <div class="w-8 h-8 rounded-xl bg-[#1D1D1F] text-white flex items-center justify-center font-extrabold text-xs">S</div>
-          <div>
-            <div class="text-sm font-extrabold leading-tight">Sarvagya</div>
-            <div id="freshnessPill" class="text-[10px] font-bold text-emerald-600">● Live</div>
-          </div>
+          <div><div class="text-sm font-extrabold leading-tight">Sarvagya</div><div id="freshnessPill" class="text-[10px] font-bold text-emerald-600">● Live</div></div>
         </div>
         <button onclick="document.getElementById('appSidebar').classList.remove('mobile-open')" class="lg:hidden text-sm font-bold">✕</button>
       </div>
 
       <div class="flex-1 overflow-y-auto p-3 space-y-3">
-        <div class="space-y-1">
-          <label class="text-[10px] font-extrabold uppercase opacity-60 px-1">Category</label>
-          <select id="categorySelect" class="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-transparent px-3 py-1.5 text-xs font-bold"></select>
-        </div>
-        <div class="space-y-1">
-          <label class="text-[10px] font-extrabold uppercase opacity-60 px-1">Select Month</label>
-          <select id="monthSelect" class="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-transparent px-3 py-1.5 text-xs font-bold"></select>
-        </div>
+        <div class="space-y-1"><label class="text-[10px] font-extrabold uppercase opacity-60 px-1">Category</label><select id="categorySelect" class="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-transparent px-3 py-1.5 text-xs font-bold"></select></div>
+        <div class="space-y-1"><label class="text-[10px] font-extrabold uppercase opacity-60 px-1">Select Month</label><select id="monthSelect" class="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-transparent px-3 py-1.5 text-xs font-bold"></select></div>
         <nav class="space-y-1 pt-2 border-t border-slate-200 dark:border-slate-800">
           <button class="sb-nav-btn active" data-tab="oneview" onclick="switchTab('oneview')">⚡ Connected One View</button>
           <button class="sb-nav-btn" data-tab="mau" onclick="switchTab('mau')">👥 MAU Deep-Dive & Cross-Poll</button>
@@ -78,10 +70,7 @@
       <header class="sticky top-0 z-30 h-14 px-4 sm:px-6 bg-white/90 dark:bg-[#0F1219]/90 backdrop-blur border-b border-slate-200 dark:border-slate-800 flex items-center justify-between">
         <div class="flex items-center gap-3">
           <button onclick="document.getElementById('appSidebar').classList.add('mobile-open')" class="lg:hidden text-lg">☰</button>
-          <div>
-            <h1 id="pageTitle" class="text-sm sm:text-base font-extrabold">Connected One View</h1>
-            <p id="pageSub" class="text-[11px] opacity-65">Loading...</p>
-          </div>
+          <div><h1 id="pageTitle" class="text-sm sm:text-base font-extrabold">Connected One View</h1><p id="pageSub" class="text-[11px] opacity-65">Loading...</p></div>
         </div>
         <div class="flex items-center gap-2 bg-slate-900 text-white rounded-full pl-3 pr-1.5 py-1 text-[11px]">
           <span id="userDisplay" class="font-semibold">Staff</span>
@@ -94,10 +83,11 @@
         <!-- 1. CONNECTED ONE VIEW -->
         <section id="tab-oneview" class="tab-panel space-y-5">
           <div class="mac-card p-5 border-l-4 border-l-[#5A4BDA]">
-            <div class="text-[10px] font-extrabold uppercase tracking-wider text-[#5A4BDA]">Cross-Tab Synthesis & Why It Happened</div>
+            <div class="text-[10px] font-extrabold uppercase tracking-wider text-[#5A4BDA]">Selected Month Synthesis</div>
             <h2 id="ovHeadline" class="text-base sm:text-lg font-extrabold mt-1">Select a month</h2>
             <div id="ovDiagnostics" class="mt-3 grid grid-cols-1 md:grid-cols-2 gap-2.5 text-xs"></div>
           </div>
+
           <div class="grid grid-cols-2 lg:grid-cols-5 gap-3">
             <div class="mac-card p-4"><div class="text-[11px] opacity-70 font-semibold">Signups (Agrasar)</div><div id="kpiSignups" class="text-xl font-extrabold mt-1">0</div><div id="kpiSignupsDelta" class="text-xs font-bold mt-1">—</div></div>
             <div class="mac-card p-4"><div class="text-[11px] opacity-70 font-semibold">Transactions (Parinam)</div><div id="kpiTxns" class="text-xl font-extrabold mt-1">0</div><div id="kpiTxnsDelta" class="text-xs font-bold mt-1">—</div></div>
@@ -105,13 +95,20 @@
             <div class="mac-card p-4"><div class="text-[11px] opacity-70 font-semibold">Connect % (Leadgen)</div><div id="kpiConnect" class="text-xl font-extrabold mt-1">0%</div><div id="kpiConnectDelta" class="text-xs font-bold mt-1">—</div></div>
             <div class="mac-card p-4"><div class="text-[11px] opacity-70 font-semibold">MAU (Cross-Poll %)</div><div id="kpiMau" class="text-xl font-extrabold mt-1">0</div><div id="kpiMauDelta" class="text-xs font-bold mt-1">—</div></div>
           </div>
+
           <div class="mac-card p-4 sm:p-5">
-            <h3 class="text-sm font-extrabold mb-2">MoM Signups vs. Leads vs. Transactions</h3>
-            <div class="h-64"><canvas id="trendChart"></canvas></div>
+            <h3 class="text-sm font-extrabold mb-1">MoM Signups vs. Leads vs. Transactions (with Market Trigger Markers)</h3>
+            <p class="text-[11px] opacity-65 mb-2">Vertical dashed lines mark logged notifications, exams, results & postponements from <code>Market_Triggers</code>.</p>
+            <div class="h-72"><canvas id="trendChart"></canvas></div>
+          </div>
+
+          <div class="mac-card p-4 sm:p-5">
+            <h3 class="text-sm font-extrabold mb-3">Highs & Lows Root-Cause Analyzer (All-Time Timeline)</h3>
+            <div id="highsLowsGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3 text-xs"></div>
           </div>
         </section>
 
-        <!-- 2. MAU DEEP-DIVE & CROSS-POLLINATION -->
+        <!-- 2. MAU DEEP-DIVE -->
         <section id="tab-mau" class="tab-panel hidden space-y-5">
           <div class="grid grid-cols-2 lg:grid-cols-4 gap-3">
             <div class="mac-card p-4"><div class="text-xs opacity-70">Total MAU</div><div id="mauTot" class="text-xl font-extrabold mt-1">0</div></div>
@@ -119,51 +116,23 @@
             <div class="mac-card p-4"><div class="text-xs opacity-70">Non-Paid Share</div><div id="mauNonPaidPct" class="text-xl font-extrabold mt-1 text-amber-500">0%</div></div>
             <div class="mac-card p-4"><div class="text-xs opacity-70">Cross-Pollination (Diff Cohort)</div><div id="mauCrossPct" class="text-xl font-extrabold mt-1 text-emerald-500">0%</div></div>
           </div>
-
           <div class="grid grid-cols-1 lg:grid-cols-3 gap-4">
-            <div class="mac-card p-4 sm:p-5 lg:col-span-2">
-              <h3 class="text-sm font-extrabold mb-2">MAU Composition Over Time (100% Stacked %)</h3>
-              <div class="h-64"><canvas id="mauCompStackedChart"></canvas></div>
-            </div>
-            <div class="mac-card p-4 sm:p-5">
-              <h3 class="text-sm font-extrabold mb-2">Same vs. Different Cohort (Cross-Pollination)</h3>
-              <div class="h-64 flex items-center justify-center"><canvas id="mauCrossDonut"></canvas></div>
-            </div>
+            <div class="mac-card p-4 sm:p-5 lg:col-span-2"><h3 class="text-sm font-extrabold mb-2">MAU Composition Over Time (100% Stacked %)</h3><div class="h-64"><canvas id="mauCompStackedChart"></canvas></div></div>
+            <div class="mac-card p-4 sm:p-5"><h3 class="text-sm font-extrabold mb-2">Same vs. Different Cohort</h3><div class="h-64 flex items-center justify-center"><canvas id="mauCrossDonut"></canvas></div></div>
           </div>
-
           <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
-            <div class="mac-card p-4 sm:p-5">
-              <h3 class="text-sm font-extrabold mb-2">Where Users Land (Surface Behaviour)</h3>
-              <div class="h-60"><canvas id="mauSurfaceChart"></canvas></div>
-            </div>
-            <div class="mac-card p-4 sm:p-5">
-              <h3 class="text-sm font-extrabold mb-2">Platform Split (Android / iOS / Web)</h3>
-              <div class="h-60 flex items-center justify-center"><canvas id="mauPlatformChart"></canvas></div>
-            </div>
+            <div class="mac-card p-4 sm:p-5"><h3 class="text-sm font-extrabold mb-2">Where Users Land (Surface Behaviour)</h3><div class="h-60"><canvas id="mauSurfaceChart"></canvas></div></div>
+            <div class="mac-card p-4 sm:p-5"><h3 class="text-sm font-extrabold mb-2">Platform Split</h3><div class="h-60 flex items-center justify-center"><canvas id="mauPlatformChart"></canvas></div></div>
           </div>
-
           <div class="grid grid-cols-1 lg:grid-cols-3 gap-4">
-            <div class="mac-card p-4 sm:p-5">
-              <h3 class="text-sm font-extrabold mb-2">Active Days Frequency</h3>
-              <div class="h-56"><canvas id="mauFreqChart"></canvas></div>
-            </div>
-            <div class="mac-card p-4 sm:p-5">
-              <h3 class="text-sm font-extrabold mb-2">Non-Paid Tenure (Same vs. Diff Cohort)</h3>
-              <div class="h-56"><canvas id="mauTenureChart"></canvas></div>
-            </div>
-            <div class="mac-card p-4 sm:p-5">
-              <h3 class="text-sm font-extrabold mb-2">Conversion % by User Segment</h3>
-              <div class="h-56"><canvas id="mauSegConvChart"></canvas></div>
-            </div>
+            <div class="mac-card p-4 sm:p-5"><h3 class="text-sm font-extrabold mb-2">Active Days Frequency</h3><div class="h-56"><canvas id="mauFreqChart"></canvas></div></div>
+            <div class="mac-card p-4 sm:p-5"><h3 class="text-sm font-extrabold mb-2">Non-Paid Tenure (Same vs. Diff)</h3><div class="h-56"><canvas id="mauTenureChart"></canvas></div></div>
+            <div class="mac-card p-4 sm:p-5"><h3 class="text-sm font-extrabold mb-2">Conversion % by Segment</h3><div class="h-56"><canvas id="mauSegConvChart"></canvas></div></div>
           </div>
-
-          <div class="mac-card p-4 sm:p-5">
-            <h3 class="text-sm font-extrabold mb-2">MAU by Signup Age (0M, 1M, ...)</h3>
-            <div class="h-56"><canvas id="mauAgeChart"></canvas></div>
-          </div>
+          <div class="mac-card p-4 sm:p-5"><h3 class="text-sm font-extrabold mb-2">MAU by Signup Age (0M, 1M, ...)</h3><div class="h-56"><canvas id="mauAgeChart"></canvas></div></div>
         </section>
 
-        <!-- 3. AGRASAR COHORT CURVES -->
+        <!-- 3. AGRASAR -->
         <section id="tab-agrasar" class="tab-panel hidden space-y-5">
           <div class="grid grid-cols-2 lg:grid-cols-4 gap-3">
             <div class="mac-card p-4"><div class="text-xs opacity-70">Paid Signups (Conv %)</div><div id="agPaid" class="text-xl font-extrabold mt-1">0</div></div>
@@ -172,42 +141,27 @@
             <div class="mac-card p-4"><div class="text-xs opacity-70">D30 Revenue</div><div id="agRev" class="text-xl font-extrabold mt-1">₹0</div></div>
           </div>
           <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
-            <div class="mac-card p-4 sm:p-5">
-              <h3 class="text-sm font-extrabold mb-2">D0 → D360 Cumulative Conv % (Paid vs. Organic)</h3>
-              <div class="h-64"><canvas id="agCohortCurveChart"></canvas></div>
-            </div>
-            <div class="mac-card p-4 sm:p-5">
-              <h3 class="text-sm font-extrabold mb-2">D0 → D360 Revenue Ramp (₹)</h3>
-              <div class="h-64"><canvas id="agRevRampChart"></canvas></div>
-            </div>
+            <div class="mac-card p-4 sm:p-5"><h3 class="text-sm font-extrabold mb-2">D0 → D360 Cumulative Conv % (Paid vs. Organic)</h3><div class="h-64"><canvas id="agCohortCurveChart"></canvas></div></div>
+            <div class="mac-card p-4 sm:p-5"><h3 class="text-sm font-extrabold mb-2">D0 → D360 Revenue Ramp (₹)</h3><div class="h-64"><canvas id="agRevRampChart"></canvas></div></div>
           </div>
-          <div class="mac-card p-4 sm:p-5">
-            <h3 class="text-sm font-extrabold mb-2">Monthly D30 Paid Conversion % Trend</h3>
-            <div class="h-56"><canvas id="agrasarChart"></canvas></div>
-          </div>
+          <div class="mac-card p-4 sm:p-5"><h3 class="text-sm font-extrabold mb-2">Monthly D30 Paid Conversion % Trend</h3><div class="h-56"><canvas id="agrasarChart"></canvas></div></div>
         </section>
 
         <!-- 4. PARINAM -->
         <section id="tab-parinam" class="tab-panel hidden space-y-5">
           <div class="grid grid-cols-2 lg:grid-cols-4 gap-3">
-            <div class="mac-card p-4"><div class="text-xs opacity-70">P2P Primary (Renewals)</div><div id="paP2pP" class="text-xl font-extrabold mt-1">0</div></div>
+            <div class="mac-card p-4"><div class="text-xs opacity-70">P2P Primary</div><div id="paP2pP" class="text-xl font-extrabold mt-1">0</div></div>
             <div class="mac-card p-4"><div class="text-xs opacity-70">P2P Upgrade</div><div id="paP2pU" class="text-xl font-extrabold mt-1">0</div></div>
             <div class="mac-card p-4"><div class="text-xs opacity-70">F2P Orders</div><div id="paF2p" class="text-xl font-extrabold mt-1">0</div></div>
             <div class="mac-card p-4"><div class="text-xs opacity-70">I2P Orders</div><div id="paI2p" class="text-xl font-extrabold mt-1">0</div></div>
           </div>
           <div class="grid grid-cols-1 lg:grid-cols-3 gap-4">
-            <div class="mac-card p-4 sm:p-5 lg:col-span-2">
-              <h3 class="text-sm font-extrabold mb-2">Monthly Paid Transactions Mix</h3>
-              <div class="h-64"><canvas id="parinamChart"></canvas></div>
-            </div>
-            <div class="mac-card p-4 sm:p-5">
-              <h3 class="text-sm font-extrabold mb-2">Cohort Mix (Selected Month)</h3>
-              <div class="h-64 flex items-center justify-center"><canvas id="parinamCohortDonut"></canvas></div>
-            </div>
+            <div class="mac-card p-4 sm:p-5 lg:col-span-2"><h3 class="text-sm font-extrabold mb-2">Monthly Paid Transactions Mix</h3><div class="h-64"><canvas id="parinamChart"></canvas></div></div>
+            <div class="mac-card p-4 sm:p-5"><h3 class="text-sm font-extrabold mb-2">Cohort Mix (Selected Month)</h3><div class="h-64 flex items-center justify-center"><canvas id="parinamCohortDonut"></canvas></div></div>
           </div>
         </section>
 
-        <!-- 5. LEADGEN, FRT, NON-SIGNUP & INFLOW -->
+        <!-- 5. LEADGEN & FRT -->
         <section id="tab-leadgen" class="tab-panel hidden space-y-5">
           <div class="grid grid-cols-2 lg:grid-cols-4 gap-3">
             <div class="mac-card p-4"><div class="text-xs opacity-70">Campaign Spend</div><div id="lgSpend" class="text-xl font-extrabold mt-1">₹0</div></div>
@@ -216,50 +170,35 @@
             <div class="mac-card p-4"><div class="text-xs opacity-70">Qualified / Converted</div><div id="lgQualConv" class="text-xl font-extrabold mt-1">0 / 0</div></div>
           </div>
           <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
-            <div class="mac-card p-4 sm:p-5">
-              <h3 class="text-sm font-extrabold mb-2">Calling Funnel (Selected Month)</h3>
-              <div class="h-60"><canvas id="lgFunnelChart"></canvas></div>
-            </div>
-            <div class="mac-card p-4 sm:p-5">
-              <h3 class="text-sm font-extrabold mb-2">CPL (₹) vs Connect Rate % Trend</h3>
-              <div class="h-60"><canvas id="leadgenChart"></canvas></div>
-            </div>
+            <div class="mac-card p-4 sm:p-5"><h3 class="text-sm font-extrabold mb-2">Calling Funnel</h3><div class="h-60"><canvas id="lgFunnelChart"></canvas></div></div>
+            <div class="mac-card p-4 sm:p-5"><h3 class="text-sm font-extrabold mb-2">CPL (₹) vs Connect Rate % Trend</h3><div class="h-60"><canvas id="leadgenChart"></canvas></div></div>
           </div>
           <div class="grid grid-cols-1 lg:grid-cols-3 gap-4">
-            <div class="mac-card p-4 sm:p-5 lg:col-span-2">
-              <h3 class="text-sm font-extrabold mb-2">Speed-to-Lead (FRT): Dialed vs Connect %</h3>
-              <div class="h-60"><canvas id="frtChart"></canvas></div>
-            </div>
-            <div class="mac-card p-4 sm:p-5">
-              <h3 class="text-sm font-extrabold mb-2">Non-Signup Recovery</h3>
-              <div class="h-60 flex items-center justify-center"><canvas id="nsDonutChart"></canvas></div>
-            </div>
+            <div class="mac-card p-4 sm:p-5 lg:col-span-2"><h3 class="text-sm font-extrabold mb-2">Speed-to-Lead (FRT): Dialed vs Connect %</h3><div class="h-60"><canvas id="frtChart"></canvas></div></div>
+            <div class="mac-card p-4 sm:p-5"><h3 class="text-sm font-extrabold mb-2">Non-Signup Recovery</h3><div class="h-60 flex items-center justify-center"><canvas id="nsDonutChart"></canvas></div></div>
           </div>
-          <div class="mac-card p-4 sm:p-5">
-            <h3 class="text-sm font-extrabold mb-2">Hourly Lead Inflow vs Connected (IST)</h3>
-            <div class="h-60"><canvas id="inflowChart"></canvas></div>
-          </div>
+          <div class="mac-card p-4 sm:p-5"><h3 class="text-sm font-extrabold mb-2">Hourly Lead Inflow vs Connected (IST)</h3><div class="h-60"><canvas id="inflowChart"></canvas></div></div>
         </section>
 
-        <!-- 6. ATTRIBUTION & BUY NOW -->
+        <!-- 6. ATTRIBUTION -->
         <section id="tab-attribution" class="tab-panel hidden space-y-5">
           <div class="grid grid-cols-3 gap-3">
             <div class="mac-card p-4"><div class="text-xs opacity-70">Unique Buy Now Users</div><div id="bnUniq" class="text-xl font-extrabold mt-1">0</div></div>
             <div class="mac-card p-4"><div class="text-xs opacity-70">Total Buy Now Clicks</div><div id="bnTot" class="text-xl font-extrabold mt-1">0</div></div>
             <div class="mac-card p-4"><div class="text-xs opacity-70">Repeat Intent Ratio</div><div id="bnRatio" class="text-xl font-extrabold mt-1 text-[#5A4BDA]">0x</div></div>
           </div>
-          <div class="mac-card p-4 sm:p-5">
-            <h3 class="text-sm font-extrabold mb-2">Top Attributed Sources (Leads vs. Conversions)</h3>
-            <div class="h-72"><canvas id="attrChart"></canvas></div>
-          </div>
+          <div class="mac-card p-4 sm:p-5"><h3 class="text-sm font-extrabold mb-2">Top Attributed Sources (Leads vs. Conversions)</h3><div class="h-72"><canvas id="attrChart"></canvas></div></div>
         </section>
 
         <!-- 7. MARKET TRIGGERS -->
         <section id="tab-triggers" class="tab-panel hidden space-y-4">
           <div class="mac-card p-4 sm:p-5">
-            <h3 class="text-sm font-extrabold">Market Triggers Logged for Selected Month</h3>
-            <p class="text-xs opacity-70 mb-3">Pulled from the <code>Market_Triggers</code> tab.</p>
-            <div id="triggersList" class="space-y-2 text-xs"></div>
+            <h3 class="text-sm font-extrabold">Market Triggers — Selected Month</h3>
+            <div id="triggersList" class="space-y-2 text-xs mt-3"></div>
+          </div>
+          <div class="mac-card p-4 sm:p-5">
+            <h3 class="text-sm font-extrabold">Full Category Trigger Timeline</h3>
+            <div id="allTriggersList" class="space-y-2 text-xs mt-3"></div>
           </div>
         </section>
 
@@ -324,6 +263,21 @@
     const mkChart = (id, cfg)=>{ if (charts[id]) charts[id].destroy(); charts[id] = new Chart(document.getElementById(id), cfg); };
     const pct = (a, b)=> b > 0 ? ((a / b) * 100).toFixed(1) : '0.0';
 
+    function buildTriggerAnnotations(months) {
+      const anns = {};
+      months.forEach(m => {
+        const ts = catData.monthly[m]?.triggers || [];
+        if (!ts.length) return;
+        const lbl = (ts[0].trigger_type || 'Event').slice(0, 12);
+        anns[`tr_${m}`] = {
+          type: 'line', scaleID: 'x', value: m,
+          borderColor: 'rgba(90,75,218,0.55)', borderWidth: 1.5, borderDash: [4, 4],
+          label: { display: true, content: lbl, position: 'start', backgroundColor: '#5A4BDA', color: '#fff', font: { size: 9 } }
+        };
+      });
+      return anns;
+    }
+
     function renderAll(){
       if (!catData) return;
       const m = document.getElementById('monthSelect').value;
@@ -341,7 +295,7 @@
         return `<div class="rounded-xl border p-3 ${cls}"><strong>${f.area}:</strong> ${f.msg}</div>`;
       }).join('') || '<div class="opacity-60">Stable month — no anomaly flags.</div>';
 
-      // ONE VIEW KPIs & CHART
+      // KPIs
       document.getElementById('kpiSignups').textContent = cur.signups.toLocaleString();
       document.getElementById('kpiSignupsDelta').innerHTML = fmtDelta(cur.deltas.signups_pct, '%');
       document.getElementById('kpiTxns').textContent = cur.total_txns.toLocaleString();
@@ -352,24 +306,45 @@
       document.getElementById('kpiConnectDelta').innerHTML = fmtDelta(cur.deltas.connect_pp, ' pp');
       document.getElementById('kpiMau').textContent = cur.mau_total.toLocaleString();
       document.getElementById('kpiMauDelta').innerHTML = `${cur.mau_segments.cross_poll_pct}% diff cohort • ${fmtDelta(cur.deltas.mau_pct, '%')}`;
-      mkChart('trendChart', { type:'line', data:{ labels:ms, datasets:[ {label:'Signups', data:ms.map(x=>catData.monthly[x].signups), borderColor:'#5A4BDA', tension:0.25}, {label:'Leads', data:ms.map(x=>catData.monthly[x].leads), borderColor:'#10B981', borderDash:[5,4], tension:0.25}, {label:'Txns', data:ms.map(x=>catData.monthly[x].total_txns), borderColor:'#F59E0B', tension:0.25} ] }, options:{ responsive:true, maintainAspectRatio:false } });
 
-      // MAU DEEP-DIVE
-      const sg = cur.mau_segments;
-      const sgTot = sg.new_signup + sg.cur_paid + sg.prev_paid + sg.non_paid;
+      // Main trend chart with Trigger Annotations
+      mkChart('trendChart', {
+        type: 'line',
+        data: { labels: ms, datasets: [
+          { label: 'Signups', data: ms.map(x=>catData.monthly[x].signups), borderColor: '#5A4BDA', tension: 0.25 },
+          { label: 'Leads', data: ms.map(x=>catData.monthly[x].leads), borderColor: '#10B981', borderDash: [5,4], tension: 0.25 },
+          { label: 'Txns', data: ms.map(x=>catData.monthly[x].total_txns), borderColor: '#F59E0B', tension: 0.25 }
+        ]},
+        options: { responsive: true, maintainAspectRatio: false, plugins: { annotation: { annotations: buildTriggerAnnotations(ms) } } }
+      });
+
+      // Highs & Lows Grid
+      document.getElementById('highsLowsGrid').innerHTML = (catData.highs_lows||[]).map(h=>`
+        <div class="rounded-xl border border-slate-200 dark:border-slate-700 p-3.5 space-y-2">
+          <div class="font-extrabold text-[#5A4BDA]">${h.metric}</div>
+          <div class="rounded-lg bg-emerald-500/10 p-2">
+            <div class="font-bold text-emerald-600 dark:text-emerald-400">▲ High: ${h.best_val} (${h.best_month})</div>
+            <div class="text-[11px] opacity-80 mt-0.5">${h.best_trigger}</div>
+          </div>
+          <div class="rounded-lg bg-rose-500/10 p-2">
+            <div class="font-bold text-rose-600 dark:text-rose-400">▼ Low: ${h.worst_val} (${h.worst_month})</div>
+            <div class="text-[11px] opacity-80 mt-0.5">${h.worst_trigger}</div>
+          </div>
+        </div>`).join('');
+
+      // MAU Deep-Dive
+      const sg = cur.mau_segments; const sgTot = sg.new_signup + sg.cur_paid + sg.prev_paid + sg.non_paid;
       document.getElementById('mauTot').textContent = cur.mau_total.toLocaleString();
       document.getElementById('mauNewPct').textContent = `${pct(sg.new_signup, sgTot)}%`;
       document.getElementById('mauNonPaidPct').textContent = `${pct(sg.non_paid, sgTot)}%`;
       document.getElementById('mauCrossPct').textContent = `${sg.cross_poll_pct}%`;
-
       const mauMs = ms.filter(x=>{ const s = catData.monthly[x].mau_segments; return (s.new_signup+s.cur_paid+s.prev_paid+s.non_paid) > 0; });
       mkChart('mauCompStackedChart', { type:'bar', data:{ labels:mauMs, datasets:[
         { label:'New Signup %', data:mauMs.map(x=>{ const s=catData.monthly[x].mau_segments; return +pct(s.new_signup, s.new_signup+s.cur_paid+s.prev_paid+s.non_paid); }), backgroundColor:'#5A4BDA' },
         { label:'Current AY Paid %', data:mauMs.map(x=>{ const s=catData.monthly[x].mau_segments; return +pct(s.cur_paid, s.new_signup+s.cur_paid+s.prev_paid+s.non_paid); }), backgroundColor:'#10B981' },
         { label:'Prev AY Paid %', data:mauMs.map(x=>{ const s=catData.monthly[x].mau_segments; return +pct(s.prev_paid, s.new_signup+s.cur_paid+s.prev_paid+s.non_paid); }), backgroundColor:'#3B82F6' },
         { label:'Non-Paid %', data:mauMs.map(x=>{ const s=catData.monthly[x].mau_segments; return +pct(s.non_paid, s.new_signup+s.cur_paid+s.prev_paid+s.non_paid); }), backgroundColor:'#F59E0B' },
-      ] }, options:{ responsive:true, maintainAspectRatio:false, scales:{ x:{stacked:true}, y:{stacked:true, max:100} } } });
-
+      ]}, options:{ responsive:true, maintainAspectRatio:false, scales:{ x:{stacked:true}, y:{stacked:true, max:100} } } });
       mkChart('mauCrossDonut', { type:'doughnut', data:{ labels:['Same Cohort','Different Cohort'], datasets:[{ data:[sg.same_cohort, sg.diff_cohort], backgroundColor:['#5A4BDA','#10B981'], borderWidth:0 }] }, options:{ responsive:true, maintainAspectRatio:false, cutout:'62%' } });
       mkChart('mauSurfaceChart', { type:'bar', data:{ labels:(cur.mau_surfaces||[]).map(x=>x.name), datasets:[{ label:'MAU', data:(cur.mau_surfaces||[]).map(x=>x.mau), backgroundColor:'#5A4BDA', borderRadius:4 }] }, options:{ indexAxis:'y', responsive:true, maintainAspectRatio:false, plugins:{legend:{display:false}} } });
       mkChart('mauPlatformChart', { type:'doughnut', data:{ labels:(cur.mau_platforms||[]).map(x=>x.name), datasets:[{ data:(cur.mau_platforms||[]).map(x=>x.mau), backgroundColor:PAL, borderWidth:0 }] }, options:{ responsive:true, maintainAspectRatio:false, cutout:'60%' } });
@@ -378,7 +353,7 @@
       mkChart('mauSegConvChart', { type:'bar', data:{ labels:(cur.mau_seg_conv||[]).map(x=>x.seg), datasets:[ {label:'Overall Conv %', data:(cur.mau_seg_conv||[]).map(x=>x.ovrl_pct), backgroundColor:'#5A4BDA'}, {label:'Same-Cohort Conv %', data:(cur.mau_seg_conv||[]).map(x=>x.same_pct), backgroundColor:'#10B981'} ] }, options:{ responsive:true, maintainAspectRatio:false } });
       mkChart('mauAgeChart', { type:'bar', data:{ labels:(cur.mau_age||[]).map(x=>x.bucket), datasets:[{ label:'Users', data:(cur.mau_age||[]).map(x=>x.users), backgroundColor:'#818CF8', borderRadius:4 }] }, options:{ responsive:true, maintainAspectRatio:false, plugins:{legend:{display:false}} } });
 
-      // AGRASAR
+      // Agrasar
       document.getElementById('agPaid').textContent = `${cur.paid_signups.toLocaleString()} (${cur.paid_cnvt_rate}%)`;
       document.getElementById('agOrg').textContent = `${cur.org_signups.toLocaleString()} (${cur.org_cnvt_rate}%)`;
       document.getElementById('agD30').textContent = cur.d30_paid.toLocaleString();
@@ -388,7 +363,7 @@
       mkChart('agRevRampChart', { type:'bar', data:{ labels:cc.map(c=>c.day), datasets:[{ label:'Revenue (₹)', data:cc.map(c=>c.revenue), backgroundColor:'#10B981', borderRadius:4 }] }, options:{ responsive:true, maintainAspectRatio:false, plugins:{legend:{display:false}} } });
       mkChart('agrasarChart', { type:'bar', data:{ labels:ms, datasets:[{ label:'D30 Paid %', data:ms.map(x=>catData.monthly[x].d30_rate), backgroundColor:'#5A4BDA', borderRadius:6 }] }, options:{ responsive:true, maintainAspectRatio:false } });
 
-      // PARINAM
+      // Parinam
       document.getElementById('paP2pP').textContent = cur.p2p_primary.toLocaleString();
       document.getElementById('paP2pU').textContent = cur.p2p_upgrade.toLocaleString();
       document.getElementById('paF2p').textContent = cur.f2p_orders.toLocaleString();
@@ -396,7 +371,7 @@
       mkChart('parinamChart', { type:'bar', data:{ labels:ms, datasets:[ {label:'P2P Primary', data:ms.map(x=>catData.monthly[x].p2p_primary), backgroundColor:'#5A4BDA'}, {label:'P2P Upgrade', data:ms.map(x=>catData.monthly[x].p2p_upgrade), backgroundColor:'#818CF8'}, {label:'F2P', data:ms.map(x=>catData.monthly[x].f2p_orders), backgroundColor:'#10B981'}, {label:'I2P', data:ms.map(x=>catData.monthly[x].i2p_orders), backgroundColor:'#F59E0B'} ] }, options:{ responsive:true, maintainAspectRatio:false, scales:{ x:{stacked:true}, y:{stacked:true} } } });
       mkChart('parinamCohortDonut', { type:'doughnut', data:{ labels:(cur.pa_cohorts||[]).map(x=>x.name), datasets:[{ data:(cur.pa_cohorts||[]).map(x=>x.txns), backgroundColor:PAL, borderWidth:0 }] }, options:{ responsive:true, maintainAspectRatio:false, cutout:'58%' } });
 
-      // LEADGEN, FRT, NON-SIGNUP & INFLOW
+      // Leadgen & FRT
       document.getElementById('lgSpend').textContent = `₹${cur.spend.toLocaleString()}`;
       document.getElementById('lgCpl').textContent = `₹${cur.cpl}`;
       document.getElementById('lgDialConn').textContent = `${cur.dialed.toLocaleString()} / ${cur.connected.toLocaleString()}`;
@@ -409,14 +384,17 @@
       const ih = catData.inflow_hours || [];
       mkChart('inflowChart', { type:'bar', data:{ labels:ih.map(h=>`${h.hour}:00`), datasets:[ {label:'Created', data:ih.map(h=>h.created), backgroundColor:'#5A4BDA'}, {label:'Connected', data:ih.map(h=>h.connected), backgroundColor:'#10B981'}, {label:'Converted', data:ih.map(h=>h.converted), backgroundColor:'#F59E0B'} ] }, options:{ responsive:true, maintainAspectRatio:false } });
 
-      // ATTRIBUTION & BUY NOW
+      // Attribution
       document.getElementById('bnUniq').textContent = cur.buy_now_unique.toLocaleString();
       document.getElementById('bnTot').textContent = cur.buy_now_total.toLocaleString();
       document.getElementById('bnRatio').textContent = `${cur.buy_now_repeat}x`;
       mkChart('attrChart', { type:'bar', data:{ labels:(cur.attr_rows||[]).map(a=>a.source), datasets:[ {label:'Leads', data:(cur.attr_rows||[]).map(a=>a.leads), backgroundColor:'#5A4BDA'}, {label:'Conversions', data:(cur.attr_rows||[]).map(a=>a.conversions), backgroundColor:'#10B981'} ] }, options:{ indexAxis:'y', responsive:true, maintainAspectRatio:false } });
 
-      // TRIGGERS
-      document.getElementById('triggersList').innerHTML = (cur.triggers||[]).map(t=>`<div class="rounded-xl border border-slate-300 dark:border-slate-700 p-3"><div class="flex justify-between font-bold"><span>${t.exam_name||catData.category} — ${t.trigger_type||'Event'}</span><span class="px-2 py-0.5 rounded-full bg-[#EEF0FF] text-[#5A4BDA] text-[10px]">${t.expected_impact||'Logged'}</span></div><p class="mt-1 opacity-80">${t.market_nuance||''}</p></div>`).join('') || '<div class="opacity-60">No market triggers logged for this month yet.</div>';
+      // Triggers
+      const cardHtml = (t, mo) => `<div class="rounded-xl border border-slate-300 dark:border-slate-700 p-3"><div class="flex justify-between font-bold"><span>[${mo}] ${t.exam_name||catData.category} — ${t.trigger_type||'Event'}</span><span class="px-2 py-0.5 rounded-full bg-[#EEF0FF] text-[#5A4BDA] text-[10px]">${t.expected_impact||'Logged'}</span></div><p class="mt-1 opacity-80">${t.market_nuance||''}</p></div>`;
+      document.getElementById('triggersList').innerHTML = (cur.triggers||[]).map(t=>cardHtml(t, m)).join('') || '<div class="opacity-60">No triggers logged for this month.</div>';
+      const allT = ms.flatMap(mo => (catData.monthly[mo].triggers||[]).map(t => cardHtml(t, mo)));
+      document.getElementById('allTriggersList').innerHTML = allT.join('') || '<div class="opacity-60">No triggers found in Market_Triggers tab.</div>';
     }
 
     window.addEventListener('DOMContentLoaded', initAuth);
