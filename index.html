@@ -3,10 +3,9 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0" />
-  <title>Sarvagya — Connected Category Intelligence</title>
+  <title>Sarvagya — Interactive Category War Room</title>
   <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
   <script src="https://cdn.jsdelivr.net/npm/chart.js@4.6.2/dist/chart.umd.min.js"></script>
-  <script src="https://cdn.jsdelivr.net/npm/chartjs-plugin-annotation@3.0.1/dist/chartjs-plugin-annotation.min.js"></script>
   <script src="https://accounts.google.com/gsi/client" async defer></script>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <style>
@@ -28,7 +27,7 @@
       <div class="mx-auto w-12 h-12 rounded-2xl bg-[#1D1D1F] text-white flex items-center justify-center font-extrabold text-lg">S</div>
       <div>
         <span class="px-2.5 py-0.5 rounded-full bg-[#EEF0FF] text-[#5A4BDA] text-[10px] font-extrabold uppercase tracking-wider">PW Internal Access</span>
-        <h2 class="text-xl font-extrabold mt-2">Sarvagya Intelligence</h2>
+        <h2 class="text-xl font-extrabold mt-2">Sarvagya War Room</h2>
         <p class="text-xs text-slate-500 mt-1">Sign in with your <strong>@pw.live</strong> Google Workspace account.</p>
       </div>
       <div id="authErrorBox" class="hidden rounded-2xl bg-rose-50 border border-rose-200 p-3 text-xs text-rose-800"></div>
@@ -46,23 +45,22 @@
         <button onclick="document.getElementById('appSidebar').classList.remove('mobile-open')" class="lg:hidden text-sm font-bold">✕</button>
       </div>
 
-      <div class="flex-1 overflow-y-auto p-3 space-y-3">
-        <div class="space-y-1"><label class="text-[10px] font-extrabold uppercase opacity-60 px-1">Category</label><select id="categorySelect" class="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-transparent px-3 py-1.5 text-xs font-bold"></select></div>
-        <div class="space-y-1"><label class="text-[10px] font-extrabold uppercase opacity-60 px-1">Select Month</label><select id="monthSelect" class="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-transparent px-3 py-1.5 text-xs font-bold"></select></div>
-        <div class="space-y-1">
-          <label class="text-[10px] font-extrabold uppercase opacity-60 px-1">Comparison Mode</label>
-          <div class="grid grid-cols-2 gap-1 bg-slate-100 dark:bg-slate-800 p-1 rounded-xl">
-            <button id="btnModeMoM" onclick="setCompareMode('mom')" class="py-1 rounded-lg text-[11px] font-bold bg-[#5A4BDA] text-white cursor-pointer">MoM</button>
-            <button id="btnModeYoY" onclick="setCompareMode('yoy')" class="py-1 rounded-lg text-[11px] font-bold opacity-70 cursor-pointer">YoY</button>
-          </div>
+      <div class="flex-1 overflow-y-auto p-3 space-y-2.5">
+        <div><label class="text-[10px] font-extrabold uppercase opacity-60 px-1">Category</label><select id="categorySelect" class="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-transparent px-2.5 py-1.5 text-xs font-bold"></select></div>
+        <div><label class="text-[10px] font-extrabold uppercase opacity-60 px-1">Month</label><select id="monthSelect" class="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-transparent px-2.5 py-1.5 text-xs font-bold"></select></div>
+        <div><label class="text-[10px] font-extrabold uppercase opacity-60 px-1">Leader Filter</label><select id="leaderFilter" class="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-transparent px-2.5 py-1.5 text-xs font-semibold"><option value="ALL">All Leaders</option></select></div>
+        <div><label class="text-[10px] font-extrabold uppercase opacity-60 px-1">Source Filter</label><select id="sourceFilter" class="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-transparent px-2.5 py-1.5 text-xs font-semibold"><option value="ALL">All Sources</option></select></div>
+        <div><label class="text-[10px] font-extrabold uppercase opacity-60 px-1">Platform (MAU)</label><select id="platformFilter" class="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-transparent px-2.5 py-1.5 text-xs font-semibold"><option value="ALL">All Platforms</option></select></div>
+        <div class="grid grid-cols-2 gap-1 bg-slate-100 dark:bg-slate-800 p-1 rounded-xl">
+          <button id="btnModeMoM" onclick="setCompareMode('mom')" class="py-1 rounded-lg text-[11px] font-bold bg-[#5A4BDA] text-white cursor-pointer">MoM</button>
+          <button id="btnModeYoY" onclick="setCompareMode('yoy')" class="py-1 rounded-lg text-[11px] font-bold opacity-70 cursor-pointer">YoY</button>
         </div>
+
         <nav class="space-y-1 pt-2 border-t border-slate-200 dark:border-slate-800">
-          <button class="sb-nav-btn active" data-tab="oneview" onclick="switchTab('oneview')">⚡ Connected One View</button>
-          <button class="sb-nav-btn" data-tab="mau" onclick="switchTab('mau')">👥 MAU Deep-Dive & Cross-Poll</button>
-          <button class="sb-nav-btn" data-tab="agrasar" onclick="switchTab('agrasar')">📈 Agrasar Cohort Curves</button>
-          <button class="sb-nav-btn" data-tab="parinam" onclick="switchTab('parinam')">💰 Parinam Mix</button>
-          <button class="sb-nav-btn" data-tab="leadgen" onclick="switchTab('leadgen')">📞 Leadgen Funnel & FRT</button>
-          <button class="sb-nav-btn" data-tab="attribution" onclick="switchTab('attribution')">🎯 Attribution & Buy Now</button>
+          <button class="sb-nav-btn active" data-tab="overview" onclick="switchTab('overview')">⚡ Executive One View</button>
+          <button class="sb-nav-btn" data-tab="warroom" onclick="switchTab('warroom')">🎯 Leadgen & FRT War Room</button>
+          <button class="sb-nav-btn" data-tab="cohorts" onclick="switchTab('cohorts')">📈 Agrasar LTV & Parinam</button>
+          <button class="sb-nav-btn" data-tab="mau" onclick="switchTab('mau')">👥 MAU Matrix & Cross-Poll</button>
           <button class="sb-nav-btn" data-tab="triggers" onclick="switchTab('triggers')">📅 Market Triggers</button>
         </nav>
       </div>
@@ -78,7 +76,7 @@
       <header class="sticky top-0 z-30 h-14 px-4 sm:px-6 bg-white/90 dark:bg-[#0F1219]/90 backdrop-blur border-b border-slate-200 dark:border-slate-800 flex items-center justify-between">
         <div class="flex items-center gap-3">
           <button onclick="document.getElementById('appSidebar').classList.add('mobile-open')" class="lg:hidden text-lg">☰</button>
-          <div><h1 id="pageTitle" class="text-sm sm:text-base font-extrabold">Connected One View</h1><p id="pageSub" class="text-[11px] opacity-65">Loading...</p></div>
+          <div><h1 id="pageTitle" class="text-sm sm:text-base font-extrabold">Executive One View</h1><p id="pageSub" class="text-[11px] opacity-65">Loading...</p></div>
         </div>
         <div class="flex items-center gap-2 bg-slate-900 text-white rounded-full pl-3 pr-1.5 py-1 text-[11px]">
           <span id="userDisplay" class="font-semibold">Staff</span>
@@ -86,128 +84,127 @@
         </div>
       </header>
 
-      <main class="flex-1 max-w-[1400px] w-full mx-auto p-4 sm:p-6 space-y-5">
+      <main class="flex-1 max-w-[1440px] w-full mx-auto p-4 sm:p-6 space-y-5">
 
-        <section id="tab-oneview" class="tab-panel space-y-5">
-          <div class="mac-card p-5 border-l-4 border-l-[#5A4BDA]">
-            <div class="text-[10px] font-extrabold uppercase tracking-wider text-[#5A4BDA]">Selected Month Synthesis</div>
-            <h2 id="ovHeadline" class="text-base sm:text-lg font-extrabold mt-1">Select a month</h2>
-            <div id="ovDiagnostics" class="mt-3 grid grid-cols-1 md:grid-cols-2 gap-2.5 text-xs"></div>
-          </div>
-
+        <!-- 1. EXECUTIVE ONE VIEW -->
+        <section id="tab-overview" class="tab-panel space-y-5">
           <div class="grid grid-cols-2 lg:grid-cols-5 gap-3">
             <div class="mac-card p-4"><div class="text-[11px] opacity-70 font-semibold">Signups (Agrasar)</div><div id="kpiSignups" class="text-xl font-extrabold mt-1">0</div><div id="kpiSignupsDelta" class="text-xs font-bold mt-1">—</div></div>
+            <div class="mac-card p-4"><div class="text-[11px] opacity-70 font-semibold">D30 Revenue</div><div id="kpiD30Rev" class="text-xl font-extrabold mt-1">₹0</div><div id="kpiD30Rate" class="text-xs font-bold mt-1">—</div></div>
             <div class="mac-card p-4"><div class="text-[11px] opacity-70 font-semibold">Transactions (Parinam)</div><div id="kpiTxns" class="text-xl font-extrabold mt-1">0</div><div id="kpiTxnsDelta" class="text-xs font-bold mt-1">—</div></div>
             <div class="mac-card p-4"><div class="text-[11px] opacity-70 font-semibold">Leads / CPL</div><div id="kpiLeads" class="text-xl font-extrabold mt-1">0</div><div id="kpiCpl" class="text-xs font-bold mt-1">—</div></div>
-            <div class="mac-card p-4"><div class="text-[11px] opacity-70 font-semibold">Connect % (Leadgen)</div><div id="kpiConnect" class="text-xl font-extrabold mt-1">0%</div><div id="kpiConnectDelta" class="text-xs font-bold mt-1">—</div></div>
-            <div class="mac-card p-4"><div class="text-[11px] opacity-70 font-semibold">MAU (Cross-Poll %)</div><div id="kpiMau" class="text-xl font-extrabold mt-1">0</div><div id="kpiMauDelta" class="text-xs font-bold mt-1">—</div></div>
+            <div class="mac-card p-4"><div class="text-[11px] opacity-70 font-semibold">MAU (Cross-Poll %)</div><div id="kpiMau" class="text-xl font-extrabold mt-1">0</div><div id="kpiMauSub" class="text-xs font-bold mt-1">—</div></div>
           </div>
 
           <div class="grid grid-cols-1 lg:grid-cols-3 gap-4">
             <div class="mac-card p-4 sm:p-5 lg:col-span-2">
               <h3 class="text-sm font-extrabold mb-1">MoM D30 Revenue Driver Bridge (₹)</h3>
-              <p class="text-[11px] opacity-65 mb-2">Breaks net MoM D30 revenue change into <strong>Volume (Signups)</strong>, <strong>D30 Conv %</strong>, and <strong>ARPU</strong>.</p>
+              <p class="text-[11px] opacity-65 mb-2">Decomposes revenue shift into <strong>Volume</strong>, <strong>D30 Conv %</strong>, and <strong>ARPU</strong> under active filters.</p>
               <div class="h-60"><canvas id="revBridgeChart"></canvas></div>
             </div>
             <div class="mac-card p-4 sm:p-5">
-              <h3 class="text-sm font-extrabold mb-2">Role-Specific Action Queue</h3>
-              <div id="actionQueue" class="space-y-2 text-xs"></div>
+              <h3 class="text-sm font-extrabold mb-2">Top Signals & Triggers (Selected Month)</h3>
+              <div id="ovTriggers" class="space-y-2 text-xs"></div>
             </div>
           </div>
 
           <div class="mac-card p-4 sm:p-5">
-            <h3 class="text-sm font-extrabold mb-1">MoM Signups vs. Leads vs. Transactions (with Market Signal Markers)</h3>
-            <p class="text-[11px] opacity-65 mb-2">Vertical dashed lines mark months with high-signal events from <code>Market_Triggers</code>.</p>
-            <div class="h-72"><canvas id="trendChart"></canvas></div>
-          </div>
-
-          <div class="mac-card p-4 sm:p-5">
-            <h3 class="text-sm font-extrabold mb-3">Highs & Lows Root-Cause Analyzer (All-Time Timeline)</h3>
-            <div id="highsLowsGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3 text-xs"></div>
+            <h3 class="text-sm font-extrabold mb-2">Signups vs. Leads vs. Transactions Trend</h3>
+            <div class="h-64"><canvas id="trendChart"></canvas></div>
           </div>
         </section>
 
-        <section id="tab-mau" class="tab-panel hidden space-y-5">
-          <div class="grid grid-cols-2 lg:grid-cols-4 gap-3">
-            <div class="mac-card p-4"><div class="text-xs opacity-70">Total MAU</div><div id="mauTot" class="text-xl font-extrabold mt-1">0</div></div>
-            <div class="mac-card p-4"><div class="text-xs opacity-70">New Signup Share</div><div id="mauNewPct" class="text-xl font-extrabold mt-1 text-[#5A4BDA]">0%</div></div>
-            <div class="mac-card p-4"><div class="text-xs opacity-70">Non-Paid Share</div><div id="mauNonPaidPct" class="text-xl font-extrabold mt-1 text-amber-500">0%</div></div>
-            <div class="mac-card p-4"><div class="text-xs opacity-70">Cross-Pollination (Diff Cohort)</div><div id="mauCrossPct" class="text-xl font-extrabold mt-1 text-emerald-500">0%</div></div>
+        <!-- 2. LEADGEN & FRT WAR ROOM -->
+        <section id="tab-warroom" class="tab-panel hidden space-y-5">
+          <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
+            <div class="mac-card p-4 sm:p-5">
+              <h3 class="text-sm font-extrabold mb-1">Campaign ROI Matrix (Leads vs. Conv %)</h3>
+              <p class="text-[11px] opacity-65 mb-2">Bottom-right = high-volume low-converting campaigns.</p>
+              <div class="h-64"><canvas id="campScatterChart"></canvas></div>
+            </div>
+            <div class="mac-card p-4 sm:p-5">
+              <h3 class="text-sm font-extrabold mb-1">Speed-to-Lead (FRT) Decay Curve</h3>
+              <p class="text-[11px] opacity-65 mb-2">Connect % and Conv % across dialed response-time buckets.</p>
+              <div class="h-64"><canvas id="frtDecayChart"></canvas></div>
+            </div>
+          </div>
+
+          <div class="mac-card p-4 sm:p-5 overflow-x-auto">
+            <h3 class="text-sm font-extrabold mb-2">Leader Calling Efficiency Leaderboard</h3>
+            <table class="min-w-full text-xs">
+              <thead class="border-b border-slate-300 dark:border-slate-700 text-left opacity-70">
+                <tr><th class="py-2 pr-3">Leader</th><th class="py-2 px-2 text-right">Leads</th><th class="py-2 px-2 text-right">Dialed</th><th class="py-2 px-2 text-right">Connected</th><th class="py-2 px-2 text-right">Connect %</th><th class="py-2 px-2 text-right">Qualified</th><th class="py-2 px-2 text-right">Converted</th><th class="py-2 pl-2 text-right">Conv %</th></tr>
+              </thead>
+              <tbody id="leaderTableBody"></tbody>
+            </table>
+          </div>
+
+          <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
+            <div class="mac-card p-4 sm:p-5">
+              <h3 class="text-sm font-extrabold mb-2">Non-Signup Leaky Bucket by Source</h3>
+              <div class="h-60"><canvas id="nsSourceChart"></canvas></div>
+            </div>
+            <div class="mac-card p-4 sm:p-5">
+              <h3 class="text-sm font-extrabold mb-2">Top Attributed Sources (Leads vs. Conversions)</h3>
+              <div class="h-60"><canvas id="attrChart"></canvas></div>
+            </div>
+          </div>
+
+          <div class="mac-card p-4 sm:p-5 overflow-x-auto">
+            <h3 class="text-sm font-extrabold mb-1">7×24 Lead Inflow Heatmap (IST)</h3>
+            <p class="text-[11px] opacity-65 mb-3">Darker indigo = higher lead creation volume. Hover any cell for Created / Connected / Converted.</p>
+            <div id="inflowHeatmap" class="min-w-[680px]"></div>
+          </div>
+        </section>
+
+        <!-- 3. AGRASAR COHORTS & PARINAM -->
+        <section id="tab-cohorts" class="tab-panel hidden space-y-5">
+          <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
+            <div class="mac-card p-4 sm:p-5">
+              <h3 class="text-sm font-extrabold mb-1">D0 → D720 Cumulative Conversion % (Overall vs. Same-Cohort)</h3>
+              <div class="h-64"><canvas id="cohortConvChart"></canvas></div>
+            </div>
+            <div class="mac-card p-4 sm:p-5">
+              <h3 class="text-sm font-extrabold mb-1">D0 → D720 LTV per Signup (₹)</h3>
+              <div class="h-64"><canvas id="cohortLtvChart"></canvas></div>
+            </div>
           </div>
           <div class="grid grid-cols-1 lg:grid-cols-3 gap-4">
-            <div class="mac-card p-4 sm:p-5 lg:col-span-2"><h3 class="text-sm font-extrabold mb-2">MAU Composition Over Time (100% Stacked %)</h3><div class="h-64"><canvas id="mauCompStackedChart"></canvas></div></div>
-            <div class="mac-card p-4 sm:p-5"><h3 class="text-sm font-extrabold mb-2">Same vs. Different Cohort</h3><div class="h-64 flex items-center justify-center"><canvas id="mauCrossDonut"></canvas></div></div>
+            <div class="mac-card p-4 sm:p-5 lg:col-span-2">
+              <h3 class="text-sm font-extrabold mb-2">Parinam Transactions Mix (Renewals vs. New Growth)</h3>
+              <div class="h-64"><canvas id="parinamChart"></canvas></div>
+            </div>
+            <div class="mac-card p-4 sm:p-5">
+              <h3 class="text-sm font-extrabold mb-2">Buy Now Clicks Trend (Unique vs. Total)</h3>
+              <div class="h-64"><canvas id="buyNowChart"></canvas></div>
+            </div>
+          </div>
+        </section>
+
+        <!-- 4. MAU MATRIX & CROSS-POLLINATION -->
+        <section id="tab-mau" class="tab-panel hidden space-y-5">
+          <div class="grid grid-cols-1 lg:grid-cols-3 gap-4">
+            <div class="mac-card p-4 sm:p-5 lg:col-span-2">
+              <h3 class="text-sm font-extrabold mb-1">MAU Share % vs. Conversion Share % by User Segment</h3>
+              <p class="text-[11px] opacity-65 mb-2">Spots segments with huge active traffic but weak conversion yield.</p>
+              <div class="h-64"><canvas id="mauSegMatrixChart"></canvas></div>
+            </div>
+            <div class="mac-card p-4 sm:p-5">
+              <h3 class="text-sm font-extrabold mb-2">Same vs. Different Cohort (Cross-Pollination)</h3>
+              <div class="h-64 flex items-center justify-center"><canvas id="mauCrossDonut"></canvas></div>
+            </div>
           </div>
           <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
-            <div class="mac-card p-4 sm:p-5"><h3 class="text-sm font-extrabold mb-2">Where Users Land (Surface Behaviour)</h3><div class="h-60"><canvas id="mauSurfaceChart"></canvas></div></div>
-            <div class="mac-card p-4 sm:p-5"><h3 class="text-sm font-extrabold mb-2">Platform Split</h3><div class="h-60 flex items-center justify-center"><canvas id="mauPlatformChart"></canvas></div></div>
-          </div>
-          <div class="grid grid-cols-1 lg:grid-cols-3 gap-4">
-            <div class="mac-card p-4 sm:p-5"><h3 class="text-sm font-extrabold mb-2">Active Days Frequency</h3><div class="h-56"><canvas id="mauFreqChart"></canvas></div></div>
-            <div class="mac-card p-4 sm:p-5"><h3 class="text-sm font-extrabold mb-2">Non-Paid Tenure (Same vs. Diff)</h3><div class="h-56"><canvas id="mauTenureChart"></canvas></div></div>
-            <div class="mac-card p-4 sm:p-5"><h3 class="text-sm font-extrabold mb-2">Conversion % by Segment</h3><div class="h-56"><canvas id="mauSegConvChart"></canvas></div></div>
+            <div class="mac-card p-4 sm:p-5"><h3 class="text-sm font-extrabold mb-2">Where Users Land (Surface Behaviour)</h3><div class="h-64"><canvas id="mauSurfaceChart"></canvas></div></div>
+            <div class="mac-card p-4 sm:p-5"><h3 class="text-sm font-extrabold mb-2">Engagement Frequency (Active Days)</h3><div class="h-64"><canvas id="mauFreqChart"></canvas></div></div>
           </div>
           <div class="mac-card p-4 sm:p-5"><h3 class="text-sm font-extrabold mb-2">MAU by Signup Age (0M, 1M, ...)</h3><div class="h-56"><canvas id="mauAgeChart"></canvas></div></div>
         </section>
 
-        <section id="tab-agrasar" class="tab-panel hidden space-y-5">
-          <div class="grid grid-cols-2 lg:grid-cols-4 gap-3">
-            <div class="mac-card p-4"><div class="text-xs opacity-70">Paid Signups (Conv %)</div><div id="agPaid" class="text-xl font-extrabold mt-1">0</div></div>
-            <div class="mac-card p-4"><div class="text-xs opacity-70">Organic Signups (Conv %)</div><div id="agOrg" class="text-xl font-extrabold mt-1">0</div></div>
-            <div class="mac-card p-4"><div class="text-xs opacity-70">D30 Paid Users</div><div id="agD30" class="text-xl font-extrabold mt-1">0</div></div>
-            <div class="mac-card p-4"><div class="text-xs opacity-70">D30 Revenue</div><div id="agRev" class="text-xl font-extrabold mt-1">₹0</div></div>
-          </div>
-          <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
-            <div class="mac-card p-4 sm:p-5"><h3 class="text-sm font-extrabold mb-2">D0 → D360 Cumulative Conv % (Paid vs. Organic)</h3><div class="h-64"><canvas id="agCohortCurveChart"></canvas></div></div>
-            <div class="mac-card p-4 sm:p-5"><h3 class="text-sm font-extrabold mb-2">D0 → D360 Revenue Ramp (₹)</h3><div class="h-64"><canvas id="agRevRampChart"></canvas></div></div>
-          </div>
-          <div class="mac-card p-4 sm:p-5"><h3 class="text-sm font-extrabold mb-2">Monthly D30 Paid Conversion % Trend</h3><div class="h-56"><canvas id="agrasarChart"></canvas></div></div>
-        </section>
-
-        <section id="tab-parinam" class="tab-panel hidden space-y-5">
-          <div class="grid grid-cols-2 lg:grid-cols-4 gap-3">
-            <div class="mac-card p-4"><div class="text-xs opacity-70">P2P Primary</div><div id="paP2pP" class="text-xl font-extrabold mt-1">0</div></div>
-            <div class="mac-card p-4"><div class="text-xs opacity-70">P2P Upgrade</div><div id="paP2pU" class="text-xl font-extrabold mt-1">0</div></div>
-            <div class="mac-card p-4"><div class="text-xs opacity-70">F2P Orders</div><div id="paF2p" class="text-xl font-extrabold mt-1">0</div></div>
-            <div class="mac-card p-4"><div class="text-xs opacity-70">I2P Orders</div><div id="paI2p" class="text-xl font-extrabold mt-1">0</div></div>
-          </div>
-          <div class="grid grid-cols-1 lg:grid-cols-3 gap-4">
-            <div class="mac-card p-4 sm:p-5 lg:col-span-2"><h3 class="text-sm font-extrabold mb-2">Monthly Paid Transactions Mix</h3><div class="h-64"><canvas id="parinamChart"></canvas></div></div>
-            <div class="mac-card p-4 sm:p-5"><h3 class="text-sm font-extrabold mb-2">Cohort Mix (Selected Month)</h3><div class="h-64 flex items-center justify-center"><canvas id="parinamCohortDonut"></canvas></div></div>
-          </div>
-        </section>
-
-        <section id="tab-leadgen" class="tab-panel hidden space-y-5">
-          <div class="grid grid-cols-2 lg:grid-cols-4 gap-3">
-            <div class="mac-card p-4"><div class="text-xs opacity-70">Campaign Spend</div><div id="lgSpend" class="text-xl font-extrabold mt-1">₹0</div></div>
-            <div class="mac-card p-4"><div class="text-xs opacity-70">CPL</div><div id="lgCpl" class="text-xl font-extrabold mt-1">₹0</div></div>
-            <div class="mac-card p-4"><div class="text-xs opacity-70">Dialed / Connected</div><div id="lgDialConn" class="text-xl font-extrabold mt-1">0 / 0</div></div>
-            <div class="mac-card p-4"><div class="text-xs opacity-70">Qualified / Converted</div><div id="lgQualConv" class="text-xl font-extrabold mt-1">0 / 0</div></div>
-          </div>
-          <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
-            <div class="mac-card p-4 sm:p-5"><h3 class="text-sm font-extrabold mb-2">Calling Funnel</h3><div class="h-60"><canvas id="lgFunnelChart"></canvas></div></div>
-            <div class="mac-card p-4 sm:p-5"><h3 class="text-sm font-extrabold mb-2">CPL (₹) vs Connect Rate % Trend</h3><div class="h-60"><canvas id="leadgenChart"></canvas></div></div>
-          </div>
-          <div class="grid grid-cols-1 lg:grid-cols-3 gap-4">
-            <div class="mac-card p-4 sm:p-5 lg:col-span-2"><h3 class="text-sm font-extrabold mb-2">Speed-to-Lead (FRT): Dialed vs Connect %</h3><div class="h-60"><canvas id="frtChart"></canvas></div></div>
-            <div class="mac-card p-4 sm:p-5"><h3 class="text-sm font-extrabold mb-2">Non-Signup Recovery</h3><div class="h-60 flex items-center justify-center"><canvas id="nsDonutChart"></canvas></div></div>
-          </div>
-          <div class="mac-card p-4 sm:p-5"><h3 class="text-sm font-extrabold mb-2">Hourly Lead Inflow vs Connected (IST)</h3><div class="h-60"><canvas id="inflowChart"></canvas></div></div>
-        </section>
-
-        <section id="tab-attribution" class="tab-panel hidden space-y-5">
-          <div class="grid grid-cols-3 gap-3">
-            <div class="mac-card p-4"><div class="text-xs opacity-70">Unique Buy Now Users</div><div id="bnUniq" class="text-xl font-extrabold mt-1">0</div></div>
-            <div class="mac-card p-4"><div class="text-xs opacity-70">Total Buy Now Clicks</div><div id="bnTot" class="text-xl font-extrabold mt-1">0</div></div>
-            <div class="mac-card p-4"><div class="text-xs opacity-70">Repeat Intent Ratio</div><div id="bnRatio" class="text-xl font-extrabold mt-1 text-[#5A4BDA]">0x</div></div>
-          </div>
-          <div class="mac-card p-4 sm:p-5"><h3 class="text-sm font-extrabold mb-2">Top Attributed Sources (Leads vs. Conversions)</h3><div class="h-72"><canvas id="attrChart"></canvas></div></div>
-        </section>
-
+        <!-- 5. MARKET TRIGGERS -->
         <section id="tab-triggers" class="tab-panel hidden space-y-4">
           <div class="mac-card p-4 sm:p-5">
-            <h3 class="text-sm font-extrabold">High-Signal Market Triggers — Selected Month</h3>
-            <p class="text-[11px] opacity-65">Deduplicated and filtered to remove generic prep-tip articles.</p>
+            <h3 class="text-sm font-extrabold">High-Signal Triggers — Selected Month</h3>
             <div id="triggersList" class="space-y-2 text-xs mt-3"></div>
           </div>
           <div class="mac-card p-4 sm:p-5">
@@ -236,25 +233,6 @@
       if (catData) renderAll();
     }
 
-    function copyBrief(){
-      if (!catData) return;
-      const m = document.getElementById('monthSelect').value;
-      const cur = catData.monthly[m];
-      if (!cur) return;
-      const d = (compareMode === 'yoy' && cur.has_yoy) ? cur.yoy_deltas : cur.deltas;
-      const lbl = (compareMode === 'yoy' && cur.has_yoy) ? 'YoY' : 'MoM';
-      const lines = [
-        `*Sarvagya — ${catData.category} (${m} | ${lbl})*`,
-        `• Signups: ${cur.signups.toLocaleString()} (${d.signups_pct>=0?'+':''}${d.signups_pct}%) | D30 Conv: ${cur.d30_rate}%`,
-        `• Txns: ${cur.total_txns.toLocaleString()} (${d.txns_pct>=0?'+':''}${d.txns_pct}%) | MAU: ${cur.mau_total.toLocaleString()}`,
-        `• Leads: ${cur.leads.toLocaleString()} | CPL: ₹${cur.cpl} | Connect: ${cur.connect_rate}%`,
-        cur.triggers?.length ? `• Top Trigger: [${cur.triggers[0].signal_tag}] ${cur.triggers[0].headline}` : '',
-        cur.actions?.length ? `• Priority Action (${cur.actions[0].owner}): ${cur.actions[0].action}` : '',
-      ].filter(Boolean).join('\n');
-      navigator.clipboard.writeText(lines);
-      alert('Copied Executive Brief to clipboard!');
-    }
-
     function decodeJwt(t){ try{ return JSON.parse(atob(t.split('.')[1].replace(/-/g,'+').replace(/_/g,'/'))); } catch{ return null; } }
     function handleCredential(r){
       const p = decodeJwt(r?.credential);
@@ -273,7 +251,7 @@
       document.querySelectorAll('.sb-nav-btn').forEach(b=>b.classList.toggle('active', b.dataset.tab === tab));
       document.querySelectorAll('.tab-panel').forEach(p=>p.classList.add('hidden'));
       document.getElementById(`tab-${tab}`).classList.remove('hidden');
-      const names = { oneview:'Connected One View', mau:'MAU Deep-Dive & Cross-Pollination', agrasar:'Agrasar Cohort Curves', parinam:'Parinam Transactions Mix', leadgen:'Leadgen Funnel, FRT & Inflow', attribution:'Attribution & Buy Now', triggers:'Market Triggers' };
+      const names = { overview:'Executive One View', warroom:'Leadgen & FRT War Room', cohorts:'Agrasar LTV & Parinam', mau:'MAU Matrix & Cross-Pollination', triggers:'Market Triggers' };
       document.getElementById('pageTitle').textContent = names[tab] || tab;
       document.getElementById('appSidebar').classList.remove('mobile-open');
     }
@@ -291,187 +269,232 @@
     async function loadCat(slug){
       const res = await fetch(`data/${slug}.json?v=${Date.now()}`, { cache: 'no-store' });
       catData = await res.json();
+      const fill = (id, label, arr) => {
+        const el = document.getElementById(id);
+        el.innerHTML = `<option value="ALL">${label}</option>` + arr.map(v=>`<option value="${v}">${v}</option>`).join('');
+        el.onchange = renderAll;
+      };
+      fill('leaderFilter', 'All Leaders', catData.dims.leaders || []);
+      fill('sourceFilter', 'All Sources', catData.dims.sources || []);
+      fill('platformFilter', 'All Platforms', catData.dims.platforms || []);
+
       const ms = document.getElementById('monthSelect');
-      ms.innerHTML = catData.months.map(m=>{ const d = catData.monthly[m]; const partial = d.signups > 0 && d.leads === 0 && d.dialed === 0; return `<option value="${m}">${m}${partial?' (Partial)':''}</option>`; }).join('');
-      const complete = catData.months.filter(m=>{ const d = catData.monthly[m]; return d.signups > 0 && (d.leads > 0 || d.dialed > 0); });
+      ms.innerHTML = catData.months.map(m=>`<option value="${m}">${m}</option>`).join('');
+      // Default to latest month that has both Agrasar signups and Leadgen rows
+      const agM = new Set(catData.agrasar_facts.map(x=>x.m));
+      const lgM = new Set(catData.leadgen_facts.map(x=>x.m));
+      const complete = catData.months.filter(m=>agM.has(m) && lgM.has(m));
       ms.value = complete.length ? complete[complete.length-1] : (catData.months[catData.months.length-1] || '');
       ms.onchange = renderAll;
       renderAll();
     }
 
-    const fmtDelta = (v, unit, lbl)=> v>0 ? `<span class="text-emerald-500">+${v}${unit} ${lbl}</span>` : v<0 ? `<span class="text-rose-500">${v}${unit} ${lbl}</span>` : `<span class="opacity-50">0${unit} ${lbl}</span>`;
     const mkChart = (id, cfg)=>{ if (charts[id]) charts[id].destroy(); charts[id] = new Chart(document.getElementById(id), cfg); };
-    const pct = (a, b)=> b > 0 ? ((a / b) * 100).toFixed(1) : '0.0';
+    const sum = (arr, fn) => arr.reduce((a, x)=>a + fn(x), 0);
+    const fmtDelta = (cur, ref, unit, lbl) => {
+      if (!ref || ref <= 0) return `<span class="opacity-50">—</span>`;
+      const pct = ((cur - ref) / ref) * 100;
+      const cls = pct >= 0 ? 'text-emerald-500' : 'text-rose-500';
+      return `<span class="${cls}">${pct>=0?'+':''}${pct.toFixed(1)}${unit} ${lbl}</span>`;
+    };
 
-    function buildTriggerAnnotations(months) {
-      const anns = {};
-      months.forEach(m => {
-        const ts = catData.monthly[m]?.triggers || [];
-        if (!ts.length) return;
-        const topTag = ts[0].signal_tag || 'Signal';
-        anns[`tr_${m}`] = {
-          type: 'line', scaleID: 'x', value: m,
-          borderColor: topTag==='Postponement' ? 'rgba(239,68,68,0.6)' : 'rgba(90,75,218,0.5)',
-          borderWidth: 1.5, borderDash: [4, 4],
-          label: { display: true, content: topTag, position: 'start', backgroundColor: topTag==='Postponement' ? '#EF4444' : '#5A4BDA', color: '#fff', font: { size: 9 } }
-        };
-      });
-      return anns;
+    function copyBrief(){
+      if (!catData) return;
+      const m = document.getElementById('monthSelect').value;
+      const ldr = document.getElementById('leaderFilter').value;
+      const src = document.getElementById('sourceFilter').value;
+      const s = document.getElementById('kpiSignups').textContent;
+      const rev = document.getElementById('kpiD30Rev').textContent;
+      const tx = document.getElementById('kpiTxns').textContent;
+      const ld = document.getElementById('kpiLeads').textContent;
+      const mau = document.getElementById('kpiMau').textContent;
+      navigator.clipboard.writeText(`*Sarvagya — ${catData.category} (${m} | Leader: ${ldr} | Source: ${src})*\n• Signups: ${s} | D30 Rev: ${rev}\n• Parinam Txns: ${tx} | Leads: ${ld} | MAU: ${mau}`);
+      alert('Copied brief to clipboard!');
     }
 
     function renderAll(){
       if (!catData) return;
       const m = document.getElementById('monthSelect').value;
-      const cur = catData.monthly[m];
-      if (!cur) return;
-      const ms = catData.months;
+      const ldrF = document.getElementById('leaderFilter').value;
+      const srcF = document.getElementById('sourceFilter').value;
+      const pfF = document.getElementById('platformFilter').value;
 
-      const useYoY = compareMode === 'yoy' && cur.has_yoy;
-      const d = useYoY ? cur.yoy_deltas : cur.deltas;
-      const modeLbl = useYoY ? 'YoY' : (compareMode === 'yoy' ? 'MoM (no YoY)' : 'MoM');
+      const idx = catData.months.indexOf(m);
+      const prevM = idx > 0 ? catData.months[idx - 1] : null;
+      const [yr, mo] = m.split('-');
+      const yoyM = `${parseInt(yr)-1}-${mo}`;
+      const refM = (compareMode === 'yoy' && catData.months.includes(yoyM)) ? yoyM : prevM;
+      const refLbl = (compareMode === 'yoy' && catData.months.includes(yoyM)) ? 'YoY' : 'MoM';
 
-      document.getElementById('pageSub').textContent = `${catData.category} • ${m} • ${modeLbl}`;
-      document.getElementById('ovHeadline').textContent = `${catData.category} — ${m} Cross-Tab Synthesis (${modeLbl})`;
-      document.getElementById('ovDiagnostics').innerHTML = (cur.diagnostics||[]).map(f=>{
-        const cls = f.level==='danger' ? 'bg-rose-500/10 border-rose-500/30 text-rose-700 dark:text-rose-300'
-                  : f.level==='warn' ? 'bg-amber-500/10 border-amber-500/30 text-amber-700 dark:text-amber-300'
-                  : f.level==='good' ? 'bg-emerald-500/10 border-emerald-500/30 text-emerald-700 dark:text-emerald-300'
-                  : 'bg-indigo-500/10 border-indigo-500/30 text-indigo-700 dark:text-indigo-300';
-        return `<div class="rounded-xl border p-3 ${cls}"><strong>${f.area}:</strong> ${f.msg}</div>`;
-      }).join('') || '<div class="opacity-60">Stable month — no anomaly flags.</div>';
+      document.getElementById('pageSub').textContent = `${catData.category} • ${m} • ${ldrF} • ${srcF} • ${refLbl}`;
 
-      document.getElementById('kpiSignups').textContent = cur.signups.toLocaleString();
-      document.getElementById('kpiSignupsDelta').innerHTML = fmtDelta(d.signups_pct, '%', modeLbl);
-      document.getElementById('kpiTxns').textContent = cur.total_txns.toLocaleString();
-      document.getElementById('kpiTxnsDelta').innerHTML = fmtDelta(d.txns_pct, '%', modeLbl);
-      document.getElementById('kpiLeads').textContent = cur.leads.toLocaleString();
-      document.getElementById('kpiCpl').innerHTML = `CPL ₹${cur.cpl} • ${fmtDelta(d.cpl_pct, '%', modeLbl)}`;
-      document.getElementById('kpiConnect').textContent = `${cur.connect_rate}%`;
-      document.getElementById('kpiConnectDelta').innerHTML = fmtDelta(d.connect_pp, ' pp', modeLbl);
-      document.getElementById('kpiMau').textContent = cur.mau_total.toLocaleString();
-      document.getElementById('kpiMauDelta').innerHTML = `${cur.mau_segments.cross_poll_pct}% diff cohort • ${fmtDelta(d.mau_pct, '%', modeLbl)}`;
+      const fAg = mo => catData.agrasar_facts.filter(r => r.m===mo && (ldrF==='ALL'||r.ldr===ldrF) && (srcF==='ALL'||r.src===srcF));
+      const fLg = mo => catData.leadgen_facts.filter(r => r.m===mo && (ldrF==='ALL'||r.ldr===ldrF) && (srcF==='ALL'||r.src===srcF));
+      const fCost = mo => catData.costing_facts.filter(r => r.m===mo && (ldrF==='ALL'||r.ldr===ldrF) && (srcF==='ALL'||r.src===srcF));
+      const fPa = mo => catData.parinam_facts.filter(r => r.m===mo);
+      const fMau = mo => catData.mau_comp_facts.filter(r => r.m===mo && (pfF==='ALL'||r.pf===pfF));
+
+      const agCur = fAg(m), agRef = refM ? fAg(refM) : [];
+      const lgCur = fLg(m), costCur = fCost(m), costRef = refM ? fCost(refM) : [];
+      const paCur = fPa(m), paRef = refM ? fPa(refM) : [];
+      const mauCur = fMau(m);
+
+      const sCur = sum(agCur, x=>x.s), sRef = sum(agRef, x=>x.s);
+      const d30pCur = sum(agCur, x=>x.d30p), d30rCur = sum(agCur, x=>x.d30r);
+      const d30pRef = sum(agRef, x=>x.d30p), d30rRef = sum(agRef, x=>x.d30r);
+      const lCur = sum(costCur, x=>x.l) || sum(lgCur, x=>x.l);
+      const spCur = sum(costCur, x=>x.cost);
+      const cplCur = lCur > 0 ? (spCur / lCur) : 0;
+      const tCur = sum(paCur, x=>x.p2pp+x.p2pu+x.f2p+x.i2p), tRef = sum(paRef, x=>x.p2pp+x.p2pu+x.f2p+x.i2p);
+      const mTot = sum(mauCur, x=>x.mau), mSame = sum(mauCur, x=>x.same), mDiff = sum(mauCur, x=>x.diff);
+
+      document.getElementById('kpiSignups').textContent = sCur.toLocaleString();
+      document.getElementById('kpiSignupsDelta').innerHTML = fmtDelta(sCur, sRef, '%', refLbl);
+      document.getElementById('kpiD30Rev').textContent = `₹${Math.round(d30rCur).toLocaleString()}`;
+      document.getElementById('kpiD30Rate').textContent = `D30 Conv: ${sCur>0?((d30pCur/sCur)*100).toFixed(2):'0.00'}%`;
+      document.getElementById('kpiTxns').textContent = tCur.toLocaleString();
+      document.getElementById('kpiTxnsDelta').innerHTML = fmtDelta(tCur, tRef, '%', refLbl);
+      document.getElementById('kpiLeads').textContent = lCur.toLocaleString();
+      document.getElementById('kpiCpl').textContent = `CPL ₹${cplCur.toFixed(1)}`;
+      document.getElementById('kpiMau').textContent = mTot.toLocaleString();
+      document.getElementById('kpiMauSub').textContent = `${(mSame+mDiff)>0?((mDiff/(mSame+mDiff))*100).toFixed(1):'0.0'}% diff cohort`;
 
       // Revenue Driver Bridge
-      const rb = cur.rev_bridge || { vol_eff:0, conv_eff:0, arpu_eff:0, net:0 };
-      mkChart('revBridgeChart', {
-        type: 'bar',
-        data: {
-          labels: ['Volume (Signups)', 'D30 Conv %', 'ARPU', 'Net Δ Rev'],
-          datasets: [{
-            data: [rb.vol_eff, rb.conv_eff, rb.arpu_eff, rb.net],
-            backgroundColor: [rb.vol_eff>=0?'#10B981':'#EF4444', rb.conv_eff>=0?'#10B981':'#EF4444', rb.arpu_eff>=0?'#10B981':'#EF4444', '#5A4BDA'],
-            borderRadius: 6
-          }]
-        },
-        options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { display: false } } }
+      const r0 = sRef>0?d30pRef/sRef:0, r1 = sCur>0?d30pCur/sCur:0;
+      const arpu0 = d30pRef>0?d30rRef/d30pRef:0, arpu1 = d30pCur>0?d30rCur/d30pCur:0;
+      const volEff = Math.round((sCur - sRef) * r0 * arpu0);
+      const convEff = Math.round(sCur * (r1 - r0) * arpu0);
+      const arpuEff = Math.round(sCur * r1 * (arpu1 - arpu0));
+      const netEff = Math.round(d30rCur - d30rRef);
+      mkChart('revBridgeChart', { type:'bar', data:{ labels:['Volume (Signups)','D30 Conv %','ARPU',`Net Δ (${refLbl})`], datasets:[{ data:[volEff, convEff, arpuEff, netEff], backgroundColor:[volEff>=0?'#10B981':'#EF4444', convEff>=0?'#10B981':'#EF4444', arpuEff>=0?'#10B981':'#EF4444', '#5A4BDA'], borderRadius:6 }] }, options:{ responsive:true, maintainAspectRatio:false, plugins:{legend:{display:false}} } });
+
+      // Overview Triggers
+      const mTrigs = catData.triggers.filter(t=>t.month===m);
+      const tagCls = t => t==='Postponement'?'bg-rose-500/15 text-rose-600':(t==='Notification'||t==='Result')?'bg-emerald-500/15 text-emerald-600':'bg-[#EEF0FF] text-[#5A4BDA]';
+      document.getElementById('ovTriggers').innerHTML = mTrigs.slice(0,4).map(t=>`<div class="p-2.5 rounded-xl border border-slate-200 dark:border-slate-700"><span class="px-1.5 py-0.5 rounded text-[10px] font-bold ${tagCls(t.tag)}">${t.tag}</span> <span class="font-semibold">${t.headline}</span></div>`).join('') || '<div class="opacity-60">No high-signal triggers for this month.</div>';
+
+      // Trend Chart
+      const ms = catData.months;
+      mkChart('trendChart', { type:'line', data:{ labels:ms, datasets:[
+        { label:'Signups', data:ms.map(x=>sum(fAg(x), r=>r.s)), borderColor:'#5A4BDA', tension:0.25 },
+        { label:'Leads', data:ms.map(x=>sum(fCost(x), r=>r.l)||sum(fLg(x), r=>r.l)), borderColor:'#10B981', borderDash:[5,4], tension:0.25 },
+        { label:'Txns', data:ms.map(x=>sum(fPa(x), r=>r.p2pp+r.p2pu+r.f2p+r.i2p)), borderColor:'#F59E0B', tension:0.25 },
+      ]}, options:{ responsive:true, maintainAspectRatio:false } });
+
+      // WAR ROOM: Campaign ROI Scatter
+      const campMap = {};
+      lgCur.forEach(r=>{ const k=r.camp; if(!campMap[k]) campMap[k]={l:0, cv:0}; campMap[k].l+=r.l; campMap[k].cv+=r.cv; });
+      const campPts = Object.entries(campMap).filter(([,v])=>v.l>0).map(([k,v])=>({ x:v.l, y:+((v.cv/v.l)*100).toFixed(2), label:k }));
+      mkChart('campScatterChart', { type:'scatter', data:{ datasets:[{ label:'Campaigns', data:campPts, backgroundColor:'#5A4BDA', pointRadius:6 }] }, options:{ responsive:true, maintainAspectRatio:false, plugins:{ tooltip:{ callbacks:{ label:c=>`${c.raw.label}: ${c.raw.x} leads, ${c.raw.y}% conv` } } }, scales:{ x:{title:{display:true,text:'Leads'}}, y:{title:{display:true,text:'Conv %'}} } } });
+
+      // WAR ROOM: FRT Decay
+      const frtCur = catData.frt_facts.filter(r=>r.m===m && (ldrF==='ALL'||r.ldr===ldrF));
+      const frtMap = {};
+      frtCur.forEach(r=>{ if(!frtMap[r.bkt]) frtMap[r.bkt]={d:0,cn:0,cv:0}; frtMap[r.bkt].d+=r.d; frtMap[r.bkt].cn+=r.cn; frtMap[r.bkt].cv+=r.cv; });
+      const fBkts = Object.keys(frtMap);
+      mkChart('frtDecayChart', { type:'bar', data:{ labels:fBkts, datasets:[
+        { label:'Connect %', data:fBkts.map(k=>frtMap[k].d>0?+((frtMap[k].cn/frtMap[k].d)*100).toFixed(1):0), backgroundColor:'#5A4BDA' },
+        { label:'Conv %', data:fBkts.map(k=>frtMap[k].d>0?+((frtMap[k].cv/frtMap[k].d)*100).toFixed(2):0), backgroundColor:'#10B981' },
+      ]}, options:{ responsive:true, maintainAspectRatio:false } });
+
+      // WAR ROOM: Leader Leaderboard
+      const ldrMap = {};
+      catData.leadgen_facts.filter(r=>r.m===m && (srcF==='ALL'||r.src===srcF)).forEach(r=>{
+        if(!ldrMap[r.ldr]) ldrMap[r.ldr]={l:0,d:0,cn:0,q:0,cv:0};
+        ldrMap[r.ldr].l+=r.l; ldrMap[r.ldr].d+=r.d; ldrMap[r.ldr].cn+=r.cn; ldrMap[r.ldr].q+=r.q; ldrMap[r.ldr].cv+=r.cv;
       });
+      document.getElementById('leaderTableBody').innerHTML = Object.entries(ldrMap).sort((a,b)=>b[1].cv-a[1].cv).map(([k,v])=>`
+        <tr class="border-b border-slate-200 dark:border-slate-800">
+          <td class="py-2 pr-3 font-bold">${k}</td>
+          <td class="py-2 px-2 text-right">${v.l.toLocaleString()}</td>
+          <td class="py-2 px-2 text-right">${v.d.toLocaleString()}</td>
+          <td class="py-2 px-2 text-right">${v.cn.toLocaleString()}</td>
+          <td class="py-2 px-2 text-right font-semibold">${v.d>0?((v.cn/v.d)*100).toFixed(1):'0.0'}%</td>
+          <td class="py-2 px-2 text-right">${v.q.toLocaleString()}</td>
+          <td class="py-2 px-2 text-right font-bold text-[#5A4BDA]">${v.cv.toLocaleString()}</td>
+          <td class="py-2 pl-2 text-right font-bold text-emerald-500">${v.l>0?((v.cv/v.l)*100).toFixed(2):'0.00'}%</td>
+        </tr>`).join('') || '<tr><td colspan="8" class="py-4 text-center opacity-50">No leadgen rows for selected filters.</td></tr>';
 
-      // Role-Specific Action Queue
-      document.getElementById('actionQueue').innerHTML = (cur.actions||[]).map(a=>`
-        <div class="rounded-xl border border-slate-200 dark:border-slate-700 p-2.5 space-y-1">
-          <div class="flex justify-between font-bold">
-            <span class="text-[#5A4BDA]">${a.owner}</span>
-            <span class="px-1.5 py-0.5 rounded text-[10px] ${a.priority==='High'?'bg-rose-500/15 text-rose-600':'bg-amber-500/15 text-amber-600'}">${a.priority}</span>
-          </div>
-          <p class="opacity-85">${a.action}</p>
-        </div>`).join('') || '<div class="opacity-60">No urgent action items flagged for this month.</div>';
+      // WAR ROOM: Non-Signup Leaky Bucket & Attribution
+      const nsCur = catData.nonsignup_facts.filter(r=>r.m===m && (srcF==='ALL'||r.src===srcF));
+      mkChart('nsSourceChart', { type:'bar', data:{ labels:nsCur.map(r=>r.src), datasets:[
+        { label:'7D Signup', data:nsCur.map(r=>r.s7), backgroundColor:'#10B981' },
+        { label:'Post-7D', data:nsCur.map(r=>r.sp7), backgroundColor:'#F59E0B' },
+        { label:'Never Signed Up', data:nsCur.map(r=>r.ns), backgroundColor:'#EF4444' },
+      ]}, options:{ responsive:true, maintainAspectRatio:false, scales:{ x:{stacked:true}, y:{stacked:true} } } });
+      const attrCur = catData.attr_facts.filter(r=>r.m===m).sort((a,b)=>b.l-a.l).slice(0,10);
+      mkChart('attrChart', { type:'bar', data:{ labels:attrCur.map(r=>r.src), datasets:[ {label:'Leads', data:attrCur.map(r=>r.l), backgroundColor:'#5A4BDA'}, {label:'Conv', data:attrCur.map(r=>r.cv), backgroundColor:'#10B981'} ]}, options:{ indexAxis:'y', responsive:true, maintainAspectRatio:false } });
 
-      // Main trend chart with Trigger Annotations
-      mkChart('trendChart', {
-        type: 'line',
-        data: { labels: ms, datasets: [
-          { label: 'Signups', data: ms.map(x=>catData.monthly[x].signups), borderColor: '#5A4BDA', tension: 0.25 },
-          { label: 'Leads', data: ms.map(x=>catData.monthly[x].leads), borderColor: '#10B981', borderDash: [5,4], tension: 0.25 },
-          { label: 'Txns', data: ms.map(x=>catData.monthly[x].total_txns), borderColor: '#F59E0B', tension: 0.25 }
-        ]},
-        options: { responsive: true, maintainAspectRatio: false, plugins: { annotation: { annotations: buildTriggerAnnotations(ms) } } }
+      // WAR ROOM: 7x24 Inflow Heatmap
+      const days = ['Mon','Tue','Wed','Thu','Fri','Sat','Sun'];
+      const cellMap = {}; let maxCr = 1;
+      catData.inflow_matrix.forEach(c=>{ const k=`${c.day}_${c.hr}`; cellMap[k]=c; if(c.cr>maxCr) maxCr=c.cr; });
+      let hm = '<div class="grid grid-cols-[50px_repeat(24,minmax(0,1fr))] gap-0.5 text-[9px]"><div></div>';
+      for(let h=0;h<24;h++) hm += `<div class="text-center opacity-60">${h}</div>`;
+      days.forEach(dy=>{
+        hm += `<div class="font-bold flex items-center">${dy}</div>`;
+        for(let h=0;h<24;h++){
+          const c = cellMap[`${dy}_${h}`] || {cr:0,cn:0,cv:0};
+          const op = c.cr>0 ? Math.max(0.12, c.cr/maxCr).toFixed(2) : 0;
+          hm += `<div title="${dy} ${h}:00 — Created:${c.cr}, Conn:${c.cn}, Conv:${c.cv}" class="h-6 rounded" style="background:${op>0?`rgba(90,75,218,${op})`:'rgba(148,163,184,0.12)'}"></div>`;
+        }
       });
+      hm += '</div>';
+      document.getElementById('inflowHeatmap').innerHTML = hm;
 
-      document.getElementById('highsLowsGrid').innerHTML = (catData.highs_lows||[]).map(h=>`
-        <div class="rounded-xl border border-slate-200 dark:border-slate-700 p-3.5 space-y-2">
-          <div class="font-extrabold text-[#5A4BDA]">${h.metric}</div>
-          <div class="rounded-lg bg-emerald-500/10 p-2">
-            <div class="font-bold text-emerald-600 dark:text-emerald-400">▲ High: ${h.best_val} (${h.best_month})</div>
-            <div class="text-[11px] opacity-80 mt-0.5">${h.best_trigger}</div>
-          </div>
-          <div class="rounded-lg bg-rose-500/10 p-2">
-            <div class="font-bold text-rose-600 dark:text-rose-400">▼ Low: ${h.worst_val} (${h.worst_month})</div>
-            <div class="text-[11px] opacity-80 mt-0.5">${h.worst_trigger}</div>
-          </div>
-        </div>`).join('');
+      // COHORTS: D0->D720 Curve & LTV
+      const cl = catData.cohort_labels;
+      const totP = cl.map((_,i)=>sum(agCur, r=>r.cp[i]||0));
+      const totS = cl.map((_,i)=>sum(agCur, r=>r.cs[i]||0));
+      const totR = cl.map((_,i)=>sum(agCur, r=>r.cr[i]||0));
+      mkChart('cohortConvChart', { type:'line', data:{ labels:cl, datasets:[
+        { label:'Overall Conv %', data:totP.map(v=>sCur>0?+((v/sCur)*100).toFixed(2):0), borderColor:'#5A4BDA', tension:0.25 },
+        { label:'Same-Cohort Conv %', data:totS.map(v=>sCur>0?+((v/sCur)*100).toFixed(2):0), borderColor:'#10B981', borderDash:[4,4], tension:0.25 },
+      ]}, options:{ responsive:true, maintainAspectRatio:false } });
+      mkChart('cohortLtvChart', { type:'bar', data:{ labels:cl, datasets:[{ label:'LTV / Signup (₹)', data:totR.map(v=>sCur>0?Math.round(v/sCur):0), backgroundColor:'#10B981', borderRadius:4 }] }, options:{ responsive:true, maintainAspectRatio:false, plugins:{legend:{display:false}} } });
+      mkChart('parinamChart', { type:'bar', data:{ labels:ms, datasets:[
+        { label:'P2P Primary', data:ms.map(x=>sum(fPa(x), r=>r.p2pp)), backgroundColor:'#5A4BDA' },
+        { label:'P2P Upgrade', data:ms.map(x=>sum(fPa(x), r=>r.p2pu)), backgroundColor:'#818CF8' },
+        { label:'F2P', data:ms.map(x=>sum(fPa(x), r=>r.f2p)), backgroundColor:'#10B981' },
+        { label:'I2P', data:ms.map(x=>sum(fPa(x), r=>r.i2p)), backgroundColor:'#F59E0B' },
+      ]}, options:{ responsive:true, maintainAspectRatio:false, scales:{ x:{stacked:true}, y:{stacked:true} } } });
+      mkChart('buyNowChart', { type:'line', data:{ labels:ms, datasets:[
+        { label:'Unique Users', data:ms.map(x=>sum(catData.buynow_facts.filter(r=>r.m===x), r=>r.uniq)), borderColor:'#5A4BDA', tension:0.25 },
+        { label:'Total Clicks', data:ms.map(x=>sum(catData.buynow_facts.filter(r=>r.m===x), r=>r.tot)), borderColor:'#F59E0B', borderDash:[4,4], tension:0.25 },
+      ]}, options:{ responsive:true, maintainAspectRatio:false } });
 
-      const sg = cur.mau_segments; const sgTot = sg.new_signup + sg.cur_paid + sg.prev_paid + sg.non_paid;
-      document.getElementById('mauTot').textContent = cur.mau_total.toLocaleString();
-      document.getElementById('mauNewPct').textContent = `${pct(sg.new_signup, sgTot)}%`;
-      document.getElementById('mauNonPaidPct').textContent = `${pct(sg.non_paid, sgTot)}%`;
-      document.getElementById('mauCrossPct').textContent = `${sg.cross_poll_pct}%`;
-      const mauMs = ms.filter(x=>{ const s = catData.monthly[x].mau_segments; return (s.new_signup+s.cur_paid+s.prev_paid+s.non_paid) > 0; });
-      mkChart('mauCompStackedChart', { type:'bar', data:{ labels:mauMs, datasets:[
-        { label:'New Signup %', data:mauMs.map(x=>{ const s=catData.monthly[x].mau_segments; return +pct(s.new_signup, s.new_signup+s.cur_paid+s.prev_paid+s.non_paid); }), backgroundColor:'#5A4BDA' },
-        { label:'Current AY Paid %', data:mauMs.map(x=>{ const s=catData.monthly[x].mau_segments; return +pct(s.cur_paid, s.new_signup+s.cur_paid+s.prev_paid+s.non_paid); }), backgroundColor:'#10B981' },
-        { label:'Prev AY Paid %', data:mauMs.map(x=>{ const s=catData.monthly[x].mau_segments; return +pct(s.prev_paid, s.new_signup+s.cur_paid+s.prev_paid+s.non_paid); }), backgroundColor:'#3B82F6' },
-        { label:'Non-Paid %', data:mauMs.map(x=>{ const s=catData.monthly[x].mau_segments; return +pct(s.non_paid, s.new_signup+s.cur_paid+s.prev_paid+s.non_paid); }), backgroundColor:'#F59E0B' },
-      ]}, options:{ responsive:true, maintainAspectRatio:false, scales:{ x:{stacked:true}, y:{stacked:true, max:100} } } });
-      mkChart('mauCrossDonut', { type:'doughnut', data:{ labels:['Same Cohort','Different Cohort'], datasets:[{ data:[sg.same_cohort, sg.diff_cohort], backgroundColor:['#5A4BDA','#10B981'], borderWidth:0 }] }, options:{ responsive:true, maintainAspectRatio:false, cutout:'62%' } });
-      mkChart('mauSurfaceChart', { type:'bar', data:{ labels:(cur.mau_surfaces||[]).map(x=>x.name), datasets:[{ label:'MAU', data:(cur.mau_surfaces||[]).map(x=>x.mau), backgroundColor:'#5A4BDA', borderRadius:4 }] }, options:{ indexAxis:'y', responsive:true, maintainAspectRatio:false, plugins:{legend:{display:false}} } });
-      mkChart('mauPlatformChart', { type:'doughnut', data:{ labels:(cur.mau_platforms||[]).map(x=>x.name), datasets:[{ data:(cur.mau_platforms||[]).map(x=>x.mau), backgroundColor:PAL, borderWidth:0 }] }, options:{ responsive:true, maintainAspectRatio:false, cutout:'60%' } });
-      mkChart('mauFreqChart', { type:'bar', data:{ labels:(cur.mau_freq||[]).map(x=>x.bucket), datasets:[{ label:'MAU', data:(cur.mau_freq||[]).map(x=>x.mau), backgroundColor:'#10B981', borderRadius:4 }] }, options:{ responsive:true, maintainAspectRatio:false, plugins:{legend:{display:false}} } });
-      mkChart('mauTenureChart', { type:'bar', data:{ labels:(cur.mau_np_tenure||[]).map(x=>x.bucket), datasets:[ {label:'Same Cohort', data:(cur.mau_np_tenure||[]).map(x=>x.same), backgroundColor:'#5A4BDA'}, {label:'Diff Cohort', data:(cur.mau_np_tenure||[]).map(x=>x.diff), backgroundColor:'#F59E0B'} ] }, options:{ responsive:true, maintainAspectRatio:false, scales:{ x:{stacked:true}, y:{stacked:true} } } });
-      mkChart('mauSegConvChart', { type:'bar', data:{ labels:(cur.mau_seg_conv||[]).map(x=>x.seg), datasets:[ {label:'Overall Conv %', data:(cur.mau_seg_conv||[]).map(x=>x.ovrl_pct), backgroundColor:'#5A4BDA'}, {label:'Same-Cohort Conv %', data:(cur.mau_seg_conv||[]).map(x=>x.same_pct), backgroundColor:'#10B981'} ] }, options:{ responsive:true, maintainAspectRatio:false } });
-      mkChart('mauAgeChart', { type:'bar', data:{ labels:(cur.mau_age||[]).map(x=>x.bucket), datasets:[{ label:'Users', data:(cur.mau_age||[]).map(x=>x.users), backgroundColor:'#818CF8', borderRadius:4 }] }, options:{ responsive:true, maintainAspectRatio:false, plugins:{legend:{display:false}} } });
+      // MAU Matrix & Cross-Poll
+      const ocTot = sum(mauCur, r=>r.oc) || 1;
+      const segs = [
+        { k:'New Signup', m:sum(mauCur,r=>r.new), c:sum(mauCur,r=>r.o_new) },
+        { k:'Current AY Paid', m:sum(mauCur,r=>r.cp), c:sum(mauCur,r=>r.o_cp) },
+        { k:'Prev AY Paid', m:sum(mauCur,r=>r.pp), c:sum(mauCur,r=>r.o_pp) },
+        { k:'Non-Paid', m:sum(mauCur,r=>r.np), c:sum(mauCur,r=>r.o_np) },
+      ];
+      mkChart('mauSegMatrixChart', { type:'bar', data:{ labels:segs.map(s=>s.k), datasets:[
+        { label:'MAU Share %', data:segs.map(s=>mTot>0?+((s.m/mTot)*100).toFixed(1):0), backgroundColor:'#5A4BDA' },
+        { label:'Conversion Share %', data:segs.map(s=>+((s.c/ocTot)*100).toFixed(1)), backgroundColor:'#10B981' },
+      ]}, options:{ responsive:true, maintainAspectRatio:false } });
+      mkChart('mauCrossDonut', { type:'doughnut', data:{ labels:['Same Cohort','Different Cohort'], datasets:[{ data:[mSame, mDiff], backgroundColor:['#5A4BDA','#10B981'], borderWidth:0 }] }, options:{ responsive:true, maintainAspectRatio:false, cutout:'62%' } });
 
-      document.getElementById('agPaid').textContent = `${cur.paid_signups.toLocaleString()} (${cur.paid_cnvt_rate}%)`;
-      document.getElementById('agOrg').textContent = `${cur.org_signups.toLocaleString()} (${cur.org_cnvt_rate}%)`;
-      document.getElementById('agD30').textContent = cur.d30_paid.toLocaleString();
-      document.getElementById('agRev').textContent = `₹${cur.d30_rev.toLocaleString()}`;
-      const cc = cur.cohort_curve || [];
-      mkChart('agCohortCurveChart', { type:'line', data:{ labels:cc.map(c=>c.day), datasets:[ {label:'Overall %', data:cc.map(c=>c.conv_rate), borderColor:'#5A4BDA', tension:0.25}, {label:'Paid %', data:cc.map(c=>c.paid_src_rate), borderColor:'#F59E0B', borderDash:[4,4], tension:0.25}, {label:'Organic %', data:cc.map(c=>c.org_src_rate), borderColor:'#10B981', borderDash:[4,4], tension:0.25} ] }, options:{ responsive:true, maintainAspectRatio:false } });
-      mkChart('agRevRampChart', { type:'bar', data:{ labels:cc.map(c=>c.day), datasets:[{ label:'Revenue (₹)', data:cc.map(c=>c.revenue), backgroundColor:'#10B981', borderRadius:4 }] }, options:{ responsive:true, maintainAspectRatio:false, plugins:{legend:{display:false}} } });
-      mkChart('agrasarChart', { type:'bar', data:{ labels:ms, datasets:[{ label:'D30 Paid %', data:ms.map(x=>catData.monthly[x].d30_rate), backgroundColor:'#5A4BDA', borderRadius:6 }] }, options:{ responsive:true, maintainAspectRatio:false } });
+      const sfMap = {}; mauCur.forEach(r=>{ sfMap[r.sf]=(sfMap[r.sf]||0)+r.mau; });
+      const sfArr = Object.entries(sfMap).sort((a,b)=>b[1]-a[1]).slice(0,8);
+      mkChart('mauSurfaceChart', { type:'bar', data:{ labels:sfArr.map(x=>x[0]), datasets:[{ data:sfArr.map(x=>x[1]), backgroundColor:'#5A4BDA', borderRadius:4 }] }, options:{ indexAxis:'y', responsive:true, maintainAspectRatio:false, plugins:{legend:{display:false}} } });
 
-      document.getElementById('paP2pP').textContent = cur.p2p_primary.toLocaleString();
-      document.getElementById('paP2pU').textContent = cur.p2p_upgrade.toLocaleString();
-      document.getElementById('paF2p').textContent = cur.f2p_orders.toLocaleString();
-      document.getElementById('paI2p').textContent = cur.i2p_orders.toLocaleString();
-      mkChart('parinamChart', { type:'bar', data:{ labels:ms, datasets:[ {label:'P2P Primary', data:ms.map(x=>catData.monthly[x].p2p_primary), backgroundColor:'#5A4BDA'}, {label:'P2P Upgrade', data:ms.map(x=>catData.monthly[x].p2p_upgrade), backgroundColor:'#818CF8'}, {label:'F2P', data:ms.map(x=>catData.monthly[x].f2p_orders), backgroundColor:'#10B981'}, {label:'I2P', data:ms.map(x=>catData.monthly[x].i2p_orders), backgroundColor:'#F59E0B'} ] }, options:{ responsive:true, maintainAspectRatio:false, scales:{ x:{stacked:true}, y:{stacked:true} } } });
-      mkChart('parinamCohortDonut', { type:'doughnut', data:{ labels:(cur.pa_cohorts||[]).map(x=>x.name), datasets:[{ data:(cur.pa_cohorts||[]).map(x=>x.txns), backgroundColor:PAL, borderWidth:0 }] }, options:{ responsive:true, maintainAspectRatio:false, cutout:'58%' } });
+      const frMap = {}; catData.mau_freq_facts.filter(r=>r.m===m).forEach(r=>{ frMap[r.bkt]=(frMap[r.bkt]||0)+r.mau; });
+      const frKeys = Object.keys(frMap).sort();
+      mkChart('mauFreqChart', { type:'bar', data:{ labels:frKeys, datasets:[{ data:frKeys.map(k=>frMap[k]), backgroundColor:'#10B981', borderRadius:4 }] }, options:{ responsive:true, maintainAspectRatio:false, plugins:{legend:{display:false}} } });
 
-      document.getElementById('lgSpend').textContent = `₹${cur.spend.toLocaleString()}`;
-      document.getElementById('lgCpl').textContent = `₹${cur.cpl}`;
-      document.getElementById('lgDialConn').textContent = `${cur.dialed.toLocaleString()} / ${cur.connected.toLocaleString()}`;
-      document.getElementById('lgQualConv').textContent = `${cur.qualified.toLocaleString()} / ${cur.lg_conv.toLocaleString()}`;
-      mkChart('lgFunnelChart', { type:'bar', data:{ labels:['Leads','Dialed','Connected','Qualified','Converted'], datasets:[{ data:[cur.leads, cur.dialed, cur.connected, cur.qualified, cur.lg_conv], backgroundColor:['#5A4BDA','#818CF8','#3B82F6','#10B981','#F59E0B'], borderRadius:6 }] }, options:{ responsive:true, maintainAspectRatio:false, plugins:{legend:{display:false}} } });
-      mkChart('leadgenChart', { type:'line', data:{ labels:ms, datasets:[ {label:'Connect Rate %', data:ms.map(x=>catData.monthly[x].connect_rate), borderColor:'#10B981', tension:0.25}, {label:'CPL (₹)', data:ms.map(x=>catData.monthly[x].cpl), borderColor:'#F59E0B', tension:0.25} ] }, options:{ responsive:true, maintainAspectRatio:false } });
-      mkChart('frtChart', { type:'bar', data:{ labels:(cur.frt_buckets||[]).map(b=>b.bucket), datasets:[ {label:'Dialed', data:(cur.frt_buckets||[]).map(b=>b.dialed), backgroundColor:'#5A4BDA', yAxisID:'y'}, {label:'Connect %', type:'line', data:(cur.frt_buckets||[]).map(b=>b.connect_rate), borderColor:'#10B981', yAxisID:'y1', tension:0.25} ] }, options:{ responsive:true, maintainAspectRatio:false, scales:{ y:{position:'left'}, y1:{position:'right', grid:{drawOnChartArea:false}} } } });
-      const ns = cur.ns_summary || {};
-      mkChart('nsDonutChart', { type:'doughnut', data:{ labels:['7D Signup','Post-7D Signup','Never Signed Up'], datasets:[{ data:[ns.signedup_7d||0, ns.signedup_post_7d||0, ns.not_signedup||0], backgroundColor:['#10B981','#F59E0B','#EF4444'], borderWidth:0 }] }, options:{ responsive:true, maintainAspectRatio:false, cutout:'58%' } });
-      const ih = catData.inflow_hours || [];
-      mkChart('inflowChart', { type:'bar', data:{ labels:ih.map(h=>`${h.hour}:00`), datasets:[ {label:'Created', data:ih.map(h=>h.created), backgroundColor:'#5A4BDA'}, {label:'Connected', data:ih.map(h=>h.connected), backgroundColor:'#10B981'}, {label:'Converted', data:ih.map(h=>h.converted), backgroundColor:'#F59E0B'} ] }, options:{ responsive:true, maintainAspectRatio:false } });
+      const agArr = catData.mau_age_facts.filter(r=>r.m===m);
+      mkChart('mauAgeChart', { type:'bar', data:{ labels:agArr.map(x=>x.age), datasets:[{ data:agArr.map(x=>x.u), backgroundColor:'#818CF8', borderRadius:4 }] }, options:{ responsive:true, maintainAspectRatio:false, plugins:{legend:{display:false}} } });
 
-      document.getElementById('bnUniq').textContent = cur.buy_now_unique.toLocaleString();
-      document.getElementById('bnTot').textContent = cur.buy_now_total.toLocaleString();
-      document.getElementById('bnRatio').textContent = `${cur.buy_now_repeat}x`;
-      mkChart('attrChart', { type:'bar', data:{ labels:(cur.attr_rows||[]).map(a=>a.source), datasets:[ {label:'Leads', data:(cur.attr_rows||[]).map(a=>a.leads), backgroundColor:'#5A4BDA'}, {label:'Conversions', data:(cur.attr_rows||[]).map(a=>a.conversions), backgroundColor:'#10B981'} ] }, options:{ indexAxis:'y', responsive:true, maintainAspectRatio:false } });
-
-      const tagColor = tag => tag==='Postponement' ? 'bg-rose-500/15 text-rose-600' : tag==='Notification'||tag==='Result' ? 'bg-emerald-500/15 text-emerald-600' : 'bg-[#EEF0FF] text-[#5A4BDA]';
-      const cardHtml = (t, mo) => {
-        const src = t.source || 'Market News';
-        const dt = t.published_date || mo;
-        const link = t.url && t.url.startsWith('http') ? `<a href="${t.url}" target="_blank" rel="noopener" class="text-[#5A4BDA] font-semibold hover:underline">Read source ↗</a>` : '';
-        return `<div class="rounded-xl border border-slate-300 dark:border-slate-700 p-3 space-y-1">
-          <div class="flex items-start justify-between gap-2">
-            <span class="font-bold leading-snug">${t.headline || 'Untitled trigger'}</span>
-            <span class="shrink-0 px-2 py-0.5 rounded-full text-[10px] font-bold ${tagColor(t.signal_tag)}">${t.signal_tag || 'News'} • ${mo}</span>
-          </div>
-          <div class="flex items-center justify-between text-[11px] opacity-75">
-            <span>${src} • ${dt}</span>
-            ${link}
-          </div>
-        </div>`;
-      };
-      document.getElementById('triggersList').innerHTML = (cur.triggers||[]).map(t=>cardHtml(t, m)).join('') || '<div class="opacity-60">No high-signal triggers logged for this month.</div>';
-      const allT = ms.slice().reverse().flatMap(mo => (catData.monthly[mo].triggers||[]).map(t => cardHtml(t, mo)));
-      document.getElementById('allTriggersList').innerHTML = allT.join('') || '<div class="opacity-60">No triggers found in Market_Triggers tab.</div>';
+      // TRIGGERS
+      const cardHtml = t => `<div class="rounded-xl border border-slate-300 dark:border-slate-700 p-3 space-y-1">
+        <div class="flex items-start justify-between gap-2"><span class="font-bold">${t.headline}</span><span class="shrink-0 px-2 py-0.5 rounded-full text-[10px] font-bold ${tagCls(t.tag)}">${t.tag} • ${t.month}</span></div>
+        <div class="flex justify-between text-[11px] opacity-75"><span>${t.source} • ${t.date}</span>${t.url?.startsWith('http')?`<a href="${t.url}" target="_blank" class="text-[#5A4BDA] font-semibold hover:underline">Read ↗</a>`:''}</div>
+      </div>`;
+      document.getElementById('triggersList').innerHTML = mTrigs.map(cardHtml).join('') || '<div class="opacity-60">No triggers for this month.</div>';
+      document.getElementById('allTriggersList').innerHTML = catData.triggers.slice().reverse().map(cardHtml).join('') || '<div class="opacity-60">No triggers found.</div>';
     }
 
     window.addEventListener('DOMContentLoaded', initAuth);
