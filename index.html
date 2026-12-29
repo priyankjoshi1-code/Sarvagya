@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0" />
-  <title>One View Intelligence — PW Category Pulse</title>
+  <title>Sarvagya — PW One View Intelligence</title>
   <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
   <script src="https://cdn.jsdelivr.net/npm/chart.js@4.6.2/dist/chart.umd.min.js"></script>
   <script src="https://accounts.google.com/gsi/client" async defer></script>
@@ -28,41 +28,23 @@
       --text-primary: #F5F5F7;
       --text-secondary: #9CA3AF;
     }
-    body {
-      font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Inter', sans-serif;
-      background: var(--bg-page);
-      color: var(--text-primary);
-      transition: background-color 0.2s ease, color 0.2s ease;
-    }
-    .mac-card {
-      background: var(--bg-card);
-      border: 1.5px solid var(--border-card);
-      border-radius: 16px;
-      box-shadow: 0 1px 4px rgba(15, 23, 42, 0.05);
-    }
-    .sb-nav-btn {
-      width: 100%; display: flex; align-items: center; gap: 10px;
-      padding: 9px 12px; border-radius: 10px; font-size: 13px; font-weight: 600;
-      color: var(--text-secondary); cursor: pointer;
-    }
+    body { font-family: -apple-system, BlinkMacSystemFont, 'Inter', sans-serif; background: var(--bg-page); color: var(--text-primary); }
+    .mac-card { background: var(--bg-card); border: 1.5px solid var(--border-card); border-radius: 16px; box-shadow: 0 1px 4px rgba(15, 23, 42, 0.05); }
+    .sb-nav-btn { width: 100%; display: flex; align-items: center; gap: 10px; padding: 9px 12px; border-radius: 10px; font-size: 13px; font-weight: 600; color: var(--text-secondary); cursor: pointer; }
     .sb-nav-btn:hover { background: rgba(90, 75, 218, 0.08); color: var(--text-primary); }
     .sb-nav-btn.active { background: var(--pw-indigo-soft); color: var(--pw-indigo); font-weight: 700; }
     @media (min-width: 1024px) { #mainColumn { margin-left: var(--sb-w); } }
-    @media (max-width: 1023px) {
-      #appSidebar { transform: translateX(-100%); position: fixed; inset: 0 auto 0 0; z-index: 50; }
-      #appSidebar.mobile-open { transform: translateX(0); }
-    }
+    @media (max-width: 1023px) { #appSidebar { transform: translateX(-100%); position: fixed; inset: 0 auto 0 0; z-index: 50; } #appSidebar.mobile-open { transform: translateX(0); } }
   </style>
 </head>
 <body class="min-h-screen">
 
-  <!-- @PW.LIVE GOOGLE SSO GATE -->
   <div id="authGateOverlay" class="fixed inset-0 z-50 bg-slate-950/80 backdrop-blur-xl flex items-center justify-center p-4">
     <div class="bg-white text-slate-900 rounded-3xl max-w-md w-full p-7 shadow-2xl border border-slate-300 text-center space-y-5">
-      <div class="mx-auto w-12 h-12 rounded-2xl bg-[#1D1D1F] text-white flex items-center justify-center font-extrabold text-lg">OV</div>
+      <div class="mx-auto w-12 h-12 rounded-2xl bg-[#1D1D1F] text-white flex items-center justify-center font-extrabold text-lg">S</div>
       <div>
         <span class="px-2.5 py-0.5 rounded-full bg-[#EEF0FF] text-[#5A4BDA] text-[10px] font-extrabold uppercase tracking-wider">PW Internal Access</span>
-        <h2 class="text-xl font-extrabold mt-2">One View Intelligence</h2>
+        <h2 class="text-xl font-extrabold mt-2">Sarvagya Intelligence</h2>
         <p class="text-xs text-slate-500 mt-1">Sign in with your <strong>@pw.live</strong> Google Workspace account.</p>
       </div>
       <div id="authErrorBox" class="hidden rounded-2xl bg-rose-50 border border-rose-200 p-3 text-xs text-rose-800"></div>
@@ -70,14 +52,13 @@
     </div>
   </div>
 
-  <!-- APP SHELL -->
   <div id="protectedAppShell" class="hidden min-h-screen">
     <aside id="appSidebar" class="fixed top-0 bottom-0 left-0 z-40 w-[260px] flex flex-col bg-white dark:bg-[#161A23] border-r border-slate-200 dark:border-slate-800 transition-transform">
       <div class="h-14 px-4 border-b border-slate-200 dark:border-slate-800 flex items-center justify-between">
         <div class="flex items-center gap-2.5">
-          <div class="w-8 h-8 rounded-xl bg-[#1D1D1F] text-white flex items-center justify-center font-extrabold text-xs">OV</div>
+          <div class="w-8 h-8 rounded-xl bg-[#1D1D1F] text-white flex items-center justify-center font-extrabold text-xs">S</div>
           <div>
-            <div class="text-sm font-extrabold leading-tight">One View</div>
+            <div class="text-sm font-extrabold leading-tight">Sarvagya</div>
             <div id="freshnessPill" class="text-[10px] font-bold text-emerald-600">● Live</div>
           </div>
         </div>
@@ -89,12 +70,10 @@
           <label class="text-[10px] font-extrabold uppercase opacity-60 px-1">Category</label>
           <select id="categorySelect" class="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-transparent px-3 py-2 text-xs font-bold"></select>
         </div>
-
         <div class="space-y-1">
           <label class="text-[10px] font-extrabold uppercase opacity-60 px-1">Select Month</label>
           <select id="monthSelect" class="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-transparent px-3 py-2 text-xs font-bold"></select>
         </div>
-
         <nav class="space-y-1 pt-2 border-t border-slate-200 dark:border-slate-800">
           <button class="sb-nav-btn active" data-tab="oneview" onclick="switchTab('oneview')">⚡ Connected One View</button>
           <button class="sb-nav-btn" data-tab="agrasar" onclick="switchTab('agrasar')">📈 Agrasar (Nuance & Outlook)</button>
@@ -104,12 +83,8 @@
       </div>
 
       <div class="p-3 border-t border-slate-200 dark:border-slate-800 space-y-2">
-        <button onclick="toggleTheme()" class="w-full py-2 rounded-xl border border-slate-300 dark:border-slate-700 text-xs font-semibold cursor-pointer">
-          🌓 Toggle Dark / Light
-        </button>
-        <a id="sheetLink" href="#" target="_blank" class="block text-center w-full py-2 rounded-xl bg-[#1D1D1F] text-white text-xs font-bold">
-          Open One View Sheet ↗
-        </a>
+        <button onclick="toggleTheme()" class="w-full py-2 rounded-xl border border-slate-300 dark:border-slate-700 text-xs font-semibold cursor-pointer">🌓 Toggle Dark / Light</button>
+        <a id="sheetLink" href="#" target="_blank" class="block text-center w-full py-2 rounded-xl bg-[#1D1D1F] text-white text-xs font-bold">Open One View Sheet ↗</a>
       </div>
     </aside>
 
@@ -130,11 +105,10 @@
 
       <main class="flex-1 max-w-[1380px] w-full mx-auto p-4 sm:p-6 space-y-5">
 
-        <!-- TAB 1: CONNECTED ONE VIEW -->
         <section id="tab-oneview" class="tab-panel space-y-5">
           <div class="mac-card p-5 border-l-4 border-l-[#5A4BDA]">
             <div class="text-[10px] font-extrabold uppercase tracking-wider text-[#5A4BDA]">Monthly Narrative & Why It Happened</div>
-            <h2 id="ovHeadline" class="text-base sm:text-lg font-extrabold mt-1">Select a month to inspect cross-tab signals</h2>
+            <h2 id="ovHeadline" class="text-base sm:text-lg font-extrabold mt-1">Select a month</h2>
             <div id="ovDiagnostics" class="mt-3 grid grid-cols-1 md:grid-cols-2 gap-2.5 text-xs"></div>
           </div>
 
@@ -161,18 +135,22 @@
             </div>
           </div>
 
-          <div class="mac-card p-4 sm:p-5">
-            <h3 class="text-sm font-extrabold mb-2">MoM Signups vs. Leads Trajectory</h3>
-            <div class="h-64"><canvas id="trendChart"></canvas></div>
+          <div class="grid grid-cols-1 lg:grid-cols-3 gap-4">
+            <div class="mac-card p-4 sm:p-5 lg:col-span-2">
+              <h3 class="text-sm font-extrabold mb-2">MoM Signups vs. Leads Trajectory</h3>
+              <div class="h-64"><canvas id="trendChart"></canvas></div>
+            </div>
+            <div class="mac-card p-4 sm:p-5">
+              <h3 class="text-sm font-extrabold mb-2">Parinam Transactions Mix</h3>
+              <div id="parinamSummary" class="space-y-2 text-xs mt-3"></div>
+            </div>
           </div>
         </section>
 
-        <!-- TAB 2: AGRASAR (ANALYSIS & OUTLOOK) -->
         <section id="tab-agrasar" class="tab-panel hidden space-y-5">
           <div class="mac-card p-5">
             <h3 class="text-sm font-extrabold">Agrasar Cohort Outlook (Paid vs. Organic & D30 Revenue)</h3>
-            <p class="text-xs opacity-70 mt-1">Focuses on forward cohort quality rather than dumping raw cohort matrices.</p>
-            <div id="agrasarNarrative" class="mt-3 text-sm font-semibold"></div>
+            <div id="agrasarNarrative" class="mt-2 text-sm font-semibold"></div>
           </div>
           <div class="mac-card p-4 sm:p-5">
             <h3 class="text-sm font-extrabold mb-2">D30 Paid Conversion Rate % Trend</h3>
@@ -180,20 +158,24 @@
           </div>
         </section>
 
-        <!-- TAB 3: LEADGEN & CALLING -->
         <section id="tab-leadgen" class="tab-panel hidden space-y-5">
           <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
             <div class="mac-card p-4"><div class="text-xs opacity-70">Campaign Spend</div><div id="lgSpend" class="text-2xl font-extrabold mt-1">₹0</div></div>
-            <div class="mac-card p-4"><div class="text-xs opacity-70">Dialed / Connected</div><div id="lgDialConn" class="text-2xl font-extrabold mt-1">0 / 0</div></div>
-            <div class="mac-card p-4"><div class="text-xs opacity-70">Buy Now Intent Clicks</div><div id="lgBuyNow" class="text-2xl font-extrabold mt-1">0</div></div>
+            <div class="mac-card p-4"><div class="text-xs opacity-70">Dialed / Connected / Converted</div><div id="lgDialConn" class="text-2xl font-extrabold mt-1">0 / 0 / 0</div></div>
+            <div class="mac-card p-4"><div class="text-xs opacity-70">Buy Now Clicks (Unique / Total)</div><div id="lgBuyNow" class="text-2xl font-extrabold mt-1">0 / 0</div></div>
           </div>
-          <div class="mac-card p-4 sm:p-5">
-            <h3 class="text-sm font-extrabold mb-2">CPL (₹) vs Connect Rate % Trend</h3>
-            <div class="h-64"><canvas id="leadgenChart"></canvas></div>
+          <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
+            <div class="mac-card p-4 sm:p-5">
+              <h3 class="text-sm font-extrabold mb-2">CPL (₹) vs Connect Rate % Trend</h3>
+              <div class="h-64"><canvas id="leadgenChart"></canvas></div>
+            </div>
+            <div class="mac-card p-4 sm:p-5">
+              <h3 class="text-sm font-extrabold mb-2">FRT Buckets (Selected Month)</h3>
+              <div id="frtList" class="space-y-2 text-xs mt-2"></div>
+            </div>
           </div>
         </section>
 
-        <!-- TAB 4: MARKET TRIGGERS -->
         <section id="tab-triggers" class="tab-panel hidden space-y-4">
           <div class="mac-card p-4 sm:p-5">
             <h3 class="text-sm font-extrabold">Market Triggers Logged for Selected Month</h3>
@@ -213,14 +195,12 @@
 
     function toggleTheme() {
       const d = document.documentElement.classList.toggle('dark');
-      localStorage.setItem('ov_theme', d ? 'dark' : 'light');
+      localStorage.setItem('sv_theme', d ? 'dark' : 'light');
       if (catData) renderAll();
     }
-    if (localStorage.getItem('ov_theme') === 'dark') document.documentElement.classList.add('dark');
+    if (localStorage.getItem('sv_theme') === 'dark') document.documentElement.classList.add('dark');
 
-    function decodeJwt(t) {
-      try { return JSON.parse(atob(t.split('.')[1].replace(/-/g, '+').replace(/_/g, '/'))); } catch { return null; }
-    }
+    function decodeJwt(t) { try { return JSON.parse(atob(t.split('.')[1].replace(/-/g, '+').replace(/_/g, '/'))); } catch { return null; } }
     function handleCredential(r) {
       const p = decodeJwt(r?.credential);
       if (!p?.email?.endsWith('@pw.live')) {
@@ -229,7 +209,7 @@
         eb.classList.remove('hidden');
         return;
       }
-      localStorage.setItem('ov_pw_sess', JSON.stringify({ email: p.email, exp: p.exp }));
+      localStorage.setItem('sv_pw_sess', JSON.stringify({ email: p.email, exp: p.exp }));
       unlock(p.email);
     }
     function unlock(email) {
@@ -239,10 +219,10 @@
       document.getElementById('sheetLink').href = SHEET_URL;
       initApp();
     }
-    function logout() { localStorage.removeItem('ov_pw_sess'); location.reload(); }
+    function logout() { localStorage.removeItem('sv_pw_sess'); location.reload(); }
 
     function initAuth() {
-      const raw = localStorage.getItem('ov_pw_sess');
+      const raw = localStorage.getItem('sv_pw_sess');
       if (raw) {
         const s = JSON.parse(raw);
         if (s.email?.endsWith('@pw.live') && (!s.exp || s.exp > Date.now() / 1000)) { unlock(s.email); return; }
@@ -296,8 +276,7 @@
       document.getElementById('pageSub').textContent = `${catData.category} • ${m}`;
       document.getElementById('ovHeadline').textContent = `${catData.category} — ${m} Cross-Tab Synthesis`;
 
-      const diagEl = document.getElementById('ovDiagnostics');
-      diagEl.innerHTML = (cur.diagnostics || []).map(f => {
+      document.getElementById('ovDiagnostics').innerHTML = (cur.diagnostics || []).map(f => {
         const cls = f.level === 'danger' ? 'bg-rose-500/10 border-rose-500/30 text-rose-700 dark:text-rose-300'
                   : f.level === 'warn' ? 'bg-amber-500/10 border-amber-500/30 text-amber-700 dark:text-amber-300'
                   : f.level === 'good' ? 'bg-emerald-500/10 border-emerald-500/30 text-emerald-700 dark:text-emerald-300'
@@ -314,24 +293,35 @@
       document.getElementById('kpiConnect').textContent = `${cur.connect_rate}%`;
       document.getElementById('kpiConnectDelta').innerHTML = fmtDelta(cur.deltas.connect_pp, ' pp');
 
+      document.getElementById('parinamSummary').innerHTML = `
+        <div class="flex justify-between py-1.5 border-b border-slate-200 dark:border-slate-700"><span>Total Transactions</span><strong>${cur.total_txns.toLocaleString()} (${fmtDelta(cur.deltas.txns_pct, '%')})</strong></div>
+        <div class="flex justify-between py-1"><span>P2P Primary (Renewals)</span><strong>${cur.p2p_primary.toLocaleString()}</strong></div>
+        <div class="flex justify-between py-1"><span>P2P Upgrade</span><strong>${cur.p2p_upgrade.toLocaleString()}</strong></div>
+        <div class="flex justify-between py-1"><span>F2P Orders</span><strong>${cur.f2p_orders.toLocaleString()}</strong></div>
+        <div class="flex justify-between py-1"><span>I2P Orders</span><strong>${cur.i2p_orders.toLocaleString()}</strong></div>`;
+
       document.getElementById('agrasarNarrative').textContent =
         `Paid Signups: ${cur.paid_signups.toLocaleString()} | Organic Signups: ${cur.org_signups.toLocaleString()} | D30 Paid: ${cur.d30_paid.toLocaleString()} | D30 Revenue: ₹${cur.d30_rev.toLocaleString()}`;
 
       document.getElementById('lgSpend').textContent = `₹${cur.spend.toLocaleString()}`;
-      document.getElementById('lgDialConn').textContent = `${cur.dialed.toLocaleString()} / ${cur.connected.toLocaleString()}`;
-      document.getElementById('lgBuyNow').textContent = cur.buy_now.toLocaleString();
+      document.getElementById('lgDialConn').textContent = `${cur.dialed.toLocaleString()} / ${cur.connected.toLocaleString()} / ${cur.lg_conv.toLocaleString()}`;
+      document.getElementById('lgBuyNow').textContent = `${cur.buy_now_unique.toLocaleString()} / ${cur.buy_now_total.toLocaleString()}`;
 
-      const tList = document.getElementById('triggersList');
-      tList.innerHTML = (cur.triggers || []).map(t => `
+      document.getElementById('frtList').innerHTML = (cur.frt_buckets || []).map(b => `
+        <div class="flex justify-between p-2 rounded-lg bg-slate-100 dark:bg-slate-800">
+          <span class="font-bold">${b.bucket}</span>
+          <span>Dialed: ${b.dialed.toLocaleString()} • Conn: ${b.connected.toLocaleString()} • Conv: ${b.converted.toLocaleString()}</span>
+        </div>`).join('') || '<div class="opacity-60">No FRT bucket rows for this month.</div>';
+
+      document.getElementById('triggersList').innerHTML = (cur.triggers || []).map(t => `
         <div class="rounded-xl border border-slate-300 dark:border-slate-700 p-3">
           <div class="flex items-center justify-between font-bold">
             <span>${t.exam_name || catData.category} — ${t.trigger_type || 'Event'}</span>
             <span class="px-2 py-0.5 rounded-full bg-[#EEF0FF] text-[#5A4BDA] text-[10px]">${t.expected_impact || 'Logged'}</span>
           </div>
           <p class="mt-1 opacity-80">${t.market_nuance || ''}</p>
-        </div>`).join('') || '<div class="opacity-60">No market triggers logged for this month yet. Add rows to the <code>Market_Triggers</code> tab.</div>';
+        </div>`).join('') || '<div class="opacity-60">No market triggers logged for this month yet.</div>';
 
-      // Charts
       const ms = catData.months;
       if (charts.trend) charts.trend.destroy();
       charts.trend = new Chart(document.getElementById('trendChart'), {
