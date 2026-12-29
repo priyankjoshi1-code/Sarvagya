@@ -246,7 +246,7 @@
     }
 
     async function initApp() {
-      const res = await fetch(`data/manifest.json?v=${Date.now()}`);
+      const res = await fetch(`data/manifest.json?v=${Date.now()}`, { cache: 'no-store' });
       manifestData = await res.json();
       document.getElementById('freshnessPill').textContent = `● ${manifestData.generated_at}`;
       const sel = document.getElementById('categorySelect');
@@ -256,11 +256,26 @@
     }
 
     async function loadCat(slug) {
-      const res = await fetch(`data/${slug}.json?v=${Date.now()}`);
+      const res = await fetch(`data/${slug}.json?v=${Date.now()}`, { cache: 'no-store' });
       catData = await res.json();
       const ms = document.getElementById('monthSelect');
-      ms.innerHTML = catData.months.map(m => `<option value="${m}">${m}</option>`).join('');
-      ms.value = catData.months[catData.months.length - 1] || '';
+
+      // Label partial months clearly
+      ms.innerHTML = catData.months.map(m => {
+        const d = catData.monthly[m];
+        const isPartial = d.signups > 0 && d.leads === 0 && d.dialed === 0;
+        return `<option value="${m}">${m}${isPartial ? ' (Partial)' : ''}</option>`;
+      }).join('');
+
+      // Default to the latest COMPLETE month (both Agrasar signups and Leadgen present)
+      const completeMonths = catData.months.filter(m => {
+        const d = catData.monthly[m];
+        return d.signups > 0 && (d.leads > 0 || d.dialed > 0);
+      });
+      ms.value = completeMonths.length
+        ? completeMonths[completeMonths.length - 1]
+        : (catData.months[catData.months.length - 1] || '');
+
       ms.onchange = renderAll;
       renderAll();
     }
