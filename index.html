@@ -49,6 +49,13 @@
       <div class="flex-1 overflow-y-auto p-3 space-y-3">
         <div class="space-y-1"><label class="text-[10px] font-extrabold uppercase opacity-60 px-1">Category</label><select id="categorySelect" class="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-transparent px-3 py-1.5 text-xs font-bold"></select></div>
         <div class="space-y-1"><label class="text-[10px] font-extrabold uppercase opacity-60 px-1">Select Month</label><select id="monthSelect" class="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-transparent px-3 py-1.5 text-xs font-bold"></select></div>
+        <div class="space-y-1">
+          <label class="text-[10px] font-extrabold uppercase opacity-60 px-1">Comparison Mode</label>
+          <div class="grid grid-cols-2 gap-1 bg-slate-100 dark:bg-slate-800 p-1 rounded-xl">
+            <button id="btnModeMoM" onclick="setCompareMode('mom')" class="py-1 rounded-lg text-[11px] font-bold bg-[#5A4BDA] text-white cursor-pointer">MoM</button>
+            <button id="btnModeYoY" onclick="setCompareMode('yoy')" class="py-1 rounded-lg text-[11px] font-bold opacity-70 cursor-pointer">YoY</button>
+          </div>
+        </div>
         <nav class="space-y-1 pt-2 border-t border-slate-200 dark:border-slate-800">
           <button class="sb-nav-btn active" data-tab="oneview" onclick="switchTab('oneview')">⚡ Connected One View</button>
           <button class="sb-nav-btn" data-tab="mau" onclick="switchTab('mau')">👥 MAU Deep-Dive & Cross-Poll</button>
@@ -61,6 +68,7 @@
       </div>
 
       <div class="p-3 border-t border-slate-200 dark:border-slate-800 space-y-2">
+        <button onclick="copyBrief()" class="w-full py-1.5 rounded-xl bg-[#5A4BDA] text-white text-xs font-bold cursor-pointer">📋 Copy Brief</button>
         <button onclick="toggleTheme()" class="w-full py-1.5 rounded-xl border border-slate-300 dark:border-slate-700 text-xs font-semibold cursor-pointer">🌓 Dark / Light</button>
         <a id="sheetLink" href="#" target="_blank" class="block text-center w-full py-1.5 rounded-xl bg-[#1D1D1F] text-white text-xs font-bold">Open One View Sheet ↗</a>
       </div>
@@ -95,9 +103,21 @@
             <div class="mac-card p-4"><div class="text-[11px] opacity-70 font-semibold">MAU (Cross-Poll %)</div><div id="kpiMau" class="text-xl font-extrabold mt-1">0</div><div id="kpiMauDelta" class="text-xs font-bold mt-1">—</div></div>
           </div>
 
+          <div class="grid grid-cols-1 lg:grid-cols-3 gap-4">
+            <div class="mac-card p-4 sm:p-5 lg:col-span-2">
+              <h3 class="text-sm font-extrabold mb-1">MoM D30 Revenue Driver Bridge (₹)</h3>
+              <p class="text-[11px] opacity-65 mb-2">Breaks net MoM D30 revenue change into <strong>Volume (Signups)</strong>, <strong>D30 Conv %</strong>, and <strong>ARPU</strong>.</p>
+              <div class="h-60"><canvas id="revBridgeChart"></canvas></div>
+            </div>
+            <div class="mac-card p-4 sm:p-5">
+              <h3 class="text-sm font-extrabold mb-2">Role-Specific Action Queue</h3>
+              <div id="actionQueue" class="space-y-2 text-xs"></div>
+            </div>
+          </div>
+
           <div class="mac-card p-4 sm:p-5">
-            <h3 class="text-sm font-extrabold mb-1">MoM Signups vs. Leads vs. Transactions (with Market Trigger Markers)</h3>
-            <p class="text-[11px] opacity-65 mb-2">Vertical dashed lines mark months with logged headlines in <code>Market_Triggers</code>.</p>
+            <h3 class="text-sm font-extrabold mb-1">MoM Signups vs. Leads vs. Transactions (with Market Signal Markers)</h3>
+            <p class="text-[11px] opacity-65 mb-2">Vertical dashed lines mark months with high-signal events from <code>Market_Triggers</code>.</p>
             <div class="h-72"><canvas id="trendChart"></canvas></div>
           </div>
 
@@ -186,7 +206,8 @@
 
         <section id="tab-triggers" class="tab-panel hidden space-y-4">
           <div class="mac-card p-4 sm:p-5">
-            <h3 class="text-sm font-extrabold">Market Triggers — Selected Month</h3>
+            <h3 class="text-sm font-extrabold">High-Signal Market Triggers — Selected Month</h3>
+            <p class="text-[11px] opacity-65">Deduplicated and filtered to remove generic prep-tip articles.</p>
             <div id="triggersList" class="space-y-2 text-xs mt-3"></div>
           </div>
           <div class="mac-card p-4 sm:p-5">
@@ -203,10 +224,36 @@
     const GOOGLE_CLIENT_ID = "264163058670-2eu0cojsfpv4j81j191ufm97bfao08a9.apps.googleusercontent.com";
     const SHEET_URL = "https://docs.google.com/spreadsheets/d/1-p1dVeS_J3f99w-cGkos3XSgUJE1Xe-2-QSx0BMB4N8/edit";
     const PAL = ['#5A4BDA','#10B981','#F59E0B','#EF4444','#3B82F6','#8B5CF6','#06B6D4','#64748B'];
-    let manifestData = null, catData = null, charts = {};
+    let manifestData = null, catData = null, charts = {}, compareMode = 'mom';
 
     function toggleTheme(){ const d = document.documentElement.classList.toggle('dark'); localStorage.setItem('sv_theme', d ? 'dark' : 'light'); if (catData) renderAll(); }
     if (localStorage.getItem('sv_theme') === 'dark') document.documentElement.classList.add('dark');
+
+    function setCompareMode(mode){
+      compareMode = mode;
+      document.getElementById('btnModeMoM').className = mode==='mom' ? 'py-1 rounded-lg text-[11px] font-bold bg-[#5A4BDA] text-white cursor-pointer' : 'py-1 rounded-lg text-[11px] font-bold opacity-70 cursor-pointer';
+      document.getElementById('btnModeYoY').className = mode==='yoy' ? 'py-1 rounded-lg text-[11px] font-bold bg-[#5A4BDA] text-white cursor-pointer' : 'py-1 rounded-lg text-[11px] font-bold opacity-70 cursor-pointer';
+      if (catData) renderAll();
+    }
+
+    function copyBrief(){
+      if (!catData) return;
+      const m = document.getElementById('monthSelect').value;
+      const cur = catData.monthly[m];
+      if (!cur) return;
+      const d = (compareMode === 'yoy' && cur.has_yoy) ? cur.yoy_deltas : cur.deltas;
+      const lbl = (compareMode === 'yoy' && cur.has_yoy) ? 'YoY' : 'MoM';
+      const lines = [
+        `*Sarvagya — ${catData.category} (${m} | ${lbl})*`,
+        `• Signups: ${cur.signups.toLocaleString()} (${d.signups_pct>=0?'+':''}${d.signups_pct}%) | D30 Conv: ${cur.d30_rate}%`,
+        `• Txns: ${cur.total_txns.toLocaleString()} (${d.txns_pct>=0?'+':''}${d.txns_pct}%) | MAU: ${cur.mau_total.toLocaleString()}`,
+        `• Leads: ${cur.leads.toLocaleString()} | CPL: ₹${cur.cpl} | Connect: ${cur.connect_rate}%`,
+        cur.triggers?.length ? `• Top Trigger: [${cur.triggers[0].signal_tag}] ${cur.triggers[0].headline}` : '',
+        cur.actions?.length ? `• Priority Action (${cur.actions[0].owner}): ${cur.actions[0].action}` : '',
+      ].filter(Boolean).join('\n');
+      navigator.clipboard.writeText(lines);
+      alert('Copied Executive Brief to clipboard!');
+    }
 
     function decodeJwt(t){ try{ return JSON.parse(atob(t.split('.')[1].replace(/-/g,'+').replace(/_/g,'/'))); } catch{ return null; } }
     function handleCredential(r){
@@ -252,7 +299,7 @@
       renderAll();
     }
 
-    const fmtDelta = (v, unit)=> v>0 ? `<span class="text-emerald-500">+${v}${unit} MoM</span>` : v<0 ? `<span class="text-rose-500">${v}${unit} MoM</span>` : `<span class="opacity-50">0${unit} MoM</span>`;
+    const fmtDelta = (v, unit, lbl)=> v>0 ? `<span class="text-emerald-500">+${v}${unit} ${lbl}</span>` : v<0 ? `<span class="text-rose-500">${v}${unit} ${lbl}</span>` : `<span class="opacity-50">0${unit} ${lbl}</span>`;
     const mkChart = (id, cfg)=>{ if (charts[id]) charts[id].destroy(); charts[id] = new Chart(document.getElementById(id), cfg); };
     const pct = (a, b)=> b > 0 ? ((a / b) * 100).toFixed(1) : '0.0';
 
@@ -261,10 +308,12 @@
       months.forEach(m => {
         const ts = catData.monthly[m]?.triggers || [];
         if (!ts.length) return;
+        const topTag = ts[0].signal_tag || 'Signal';
         anns[`tr_${m}`] = {
           type: 'line', scaleID: 'x', value: m,
-          borderColor: 'rgba(90,75,218,0.55)', borderWidth: 1.5, borderDash: [4, 4],
-          label: { display: true, content: `${ts.length} news`, position: 'start', backgroundColor: '#5A4BDA', color: '#fff', font: { size: 9 } }
+          borderColor: topTag==='Postponement' ? 'rgba(239,68,68,0.6)' : 'rgba(90,75,218,0.5)',
+          borderWidth: 1.5, borderDash: [4, 4],
+          label: { display: true, content: topTag, position: 'start', backgroundColor: topTag==='Postponement' ? '#EF4444' : '#5A4BDA', color: '#fff', font: { size: 9 } }
         };
       });
       return anns;
@@ -277,8 +326,12 @@
       if (!cur) return;
       const ms = catData.months;
 
-      document.getElementById('pageSub').textContent = `${catData.category} • ${m}`;
-      document.getElementById('ovHeadline').textContent = `${catData.category} — ${m} Cross-Tab Synthesis`;
+      const useYoY = compareMode === 'yoy' && cur.has_yoy;
+      const d = useYoY ? cur.yoy_deltas : cur.deltas;
+      const modeLbl = useYoY ? 'YoY' : (compareMode === 'yoy' ? 'MoM (no YoY)' : 'MoM');
+
+      document.getElementById('pageSub').textContent = `${catData.category} • ${m} • ${modeLbl}`;
+      document.getElementById('ovHeadline').textContent = `${catData.category} — ${m} Cross-Tab Synthesis (${modeLbl})`;
       document.getElementById('ovDiagnostics').innerHTML = (cur.diagnostics||[]).map(f=>{
         const cls = f.level==='danger' ? 'bg-rose-500/10 border-rose-500/30 text-rose-700 dark:text-rose-300'
                   : f.level==='warn' ? 'bg-amber-500/10 border-amber-500/30 text-amber-700 dark:text-amber-300'
@@ -288,16 +341,42 @@
       }).join('') || '<div class="opacity-60">Stable month — no anomaly flags.</div>';
 
       document.getElementById('kpiSignups').textContent = cur.signups.toLocaleString();
-      document.getElementById('kpiSignupsDelta').innerHTML = fmtDelta(cur.deltas.signups_pct, '%');
+      document.getElementById('kpiSignupsDelta').innerHTML = fmtDelta(d.signups_pct, '%', modeLbl);
       document.getElementById('kpiTxns').textContent = cur.total_txns.toLocaleString();
-      document.getElementById('kpiTxnsDelta').innerHTML = fmtDelta(cur.deltas.txns_pct, '%');
+      document.getElementById('kpiTxnsDelta').innerHTML = fmtDelta(d.txns_pct, '%', modeLbl);
       document.getElementById('kpiLeads').textContent = cur.leads.toLocaleString();
-      document.getElementById('kpiCpl').innerHTML = `CPL ₹${cur.cpl} • ${fmtDelta(cur.deltas.cpl_pct, '%')}`;
+      document.getElementById('kpiCpl').innerHTML = `CPL ₹${cur.cpl} • ${fmtDelta(d.cpl_pct, '%', modeLbl)}`;
       document.getElementById('kpiConnect').textContent = `${cur.connect_rate}%`;
-      document.getElementById('kpiConnectDelta').innerHTML = fmtDelta(cur.deltas.connect_pp, ' pp');
+      document.getElementById('kpiConnectDelta').innerHTML = fmtDelta(d.connect_pp, ' pp', modeLbl);
       document.getElementById('kpiMau').textContent = cur.mau_total.toLocaleString();
-      document.getElementById('kpiMauDelta').innerHTML = `${cur.mau_segments.cross_poll_pct}% diff cohort • ${fmtDelta(cur.deltas.mau_pct, '%')}`;
+      document.getElementById('kpiMauDelta').innerHTML = `${cur.mau_segments.cross_poll_pct}% diff cohort • ${fmtDelta(d.mau_pct, '%', modeLbl)}`;
 
+      // Revenue Driver Bridge
+      const rb = cur.rev_bridge || { vol_eff:0, conv_eff:0, arpu_eff:0, net:0 };
+      mkChart('revBridgeChart', {
+        type: 'bar',
+        data: {
+          labels: ['Volume (Signups)', 'D30 Conv %', 'ARPU', 'Net Δ Rev'],
+          datasets: [{
+            data: [rb.vol_eff, rb.conv_eff, rb.arpu_eff, rb.net],
+            backgroundColor: [rb.vol_eff>=0?'#10B981':'#EF4444', rb.conv_eff>=0?'#10B981':'#EF4444', rb.arpu_eff>=0?'#10B981':'#EF4444', '#5A4BDA'],
+            borderRadius: 6
+          }]
+        },
+        options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { display: false } } }
+      });
+
+      // Role-Specific Action Queue
+      document.getElementById('actionQueue').innerHTML = (cur.actions||[]).map(a=>`
+        <div class="rounded-xl border border-slate-200 dark:border-slate-700 p-2.5 space-y-1">
+          <div class="flex justify-between font-bold">
+            <span class="text-[#5A4BDA]">${a.owner}</span>
+            <span class="px-1.5 py-0.5 rounded text-[10px] ${a.priority==='High'?'bg-rose-500/15 text-rose-600':'bg-amber-500/15 text-amber-600'}">${a.priority}</span>
+          </div>
+          <p class="opacity-85">${a.action}</p>
+        </div>`).join('') || '<div class="opacity-60">No urgent action items flagged for this month.</div>';
+
+      // Main trend chart with Trigger Annotations
       mkChart('trendChart', {
         type: 'line',
         data: { labels: ms, datasets: [
@@ -374,6 +453,7 @@
       document.getElementById('bnRatio').textContent = `${cur.buy_now_repeat}x`;
       mkChart('attrChart', { type:'bar', data:{ labels:(cur.attr_rows||[]).map(a=>a.source), datasets:[ {label:'Leads', data:(cur.attr_rows||[]).map(a=>a.leads), backgroundColor:'#5A4BDA'}, {label:'Conversions', data:(cur.attr_rows||[]).map(a=>a.conversions), backgroundColor:'#10B981'} ] }, options:{ indexAxis:'y', responsive:true, maintainAspectRatio:false } });
 
+      const tagColor = tag => tag==='Postponement' ? 'bg-rose-500/15 text-rose-600' : tag==='Notification'||tag==='Result' ? 'bg-emerald-500/15 text-emerald-600' : 'bg-[#EEF0FF] text-[#5A4BDA]';
       const cardHtml = (t, mo) => {
         const src = t.source || 'Market News';
         const dt = t.published_date || mo;
@@ -381,7 +461,7 @@
         return `<div class="rounded-xl border border-slate-300 dark:border-slate-700 p-3 space-y-1">
           <div class="flex items-start justify-between gap-2">
             <span class="font-bold leading-snug">${t.headline || 'Untitled trigger'}</span>
-            <span class="shrink-0 px-2 py-0.5 rounded-full bg-[#EEF0FF] text-[#5A4BDA] text-[10px] font-bold">${mo}</span>
+            <span class="shrink-0 px-2 py-0.5 rounded-full text-[10px] font-bold ${tagColor(t.signal_tag)}">${t.signal_tag || 'News'} • ${mo}</span>
           </div>
           <div class="flex items-center justify-between text-[11px] opacity-75">
             <span>${src} • ${dt}</span>
@@ -389,7 +469,7 @@
           </div>
         </div>`;
       };
-      document.getElementById('triggersList').innerHTML = (cur.triggers||[]).map(t=>cardHtml(t, m)).join('') || '<div class="opacity-60">No triggers logged for this month.</div>';
+      document.getElementById('triggersList').innerHTML = (cur.triggers||[]).map(t=>cardHtml(t, m)).join('') || '<div class="opacity-60">No high-signal triggers logged for this month.</div>';
       const allT = ms.slice().reverse().flatMap(mo => (catData.monthly[mo].triggers||[]).map(t => cardHtml(t, mo)));
       document.getElementById('allTriggersList').innerHTML = allT.join('') || '<div class="opacity-60">No triggers found in Market_Triggers tab.</div>';
     }
