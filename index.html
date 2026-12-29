@@ -98,7 +98,7 @@
 
           <div class="mac-card p-4 sm:p-5">
             <h3 class="text-sm font-extrabold mb-1">MoM Signups vs. Leads vs. Transactions (with Market Trigger Markers)</h3>
-            <p class="text-[11px] opacity-65 mb-2">Vertical dashed lines mark logged notifications, exams, results & postponements from <code>Market_Triggers</code>.</p>
+            <p class="text-[11px] opacity-65 mb-2">Vertical dashed lines mark months with logged news/headlines in <code>Market_Triggers</code>.</p>
             <div class="h-72"><canvas id="trendChart"></canvas></div>
           </div>
 
@@ -268,7 +268,7 @@
       months.forEach(m => {
         const ts = catData.monthly[m]?.triggers || [];
         if (!ts.length) return;
-        const lbl = (ts[0].trigger_type || 'Event').slice(0, 12);
+        const lbl = `${ts.length} news`;
         anns[`tr_${m}`] = {
           type: 'line', scaleID: 'x', value: m,
           borderColor: 'rgba(90,75,218,0.55)', borderWidth: 1.5, borderDash: [4, 4],
@@ -390,10 +390,24 @@
       document.getElementById('bnRatio').textContent = `${cur.buy_now_repeat}x`;
       mkChart('attrChart', { type:'bar', data:{ labels:(cur.attr_rows||[]).map(a=>a.source), datasets:[ {label:'Leads', data:(cur.attr_rows||[]).map(a=>a.leads), backgroundColor:'#5A4BDA'}, {label:'Conversions', data:(cur.attr_rows||[]).map(a=>a.conversions), backgroundColor:'#10B981'} ] }, options:{ indexAxis:'y', responsive:true, maintainAspectRatio:false } });
 
-      // Triggers
-      const cardHtml = (t, mo) => `<div class="rounded-xl border border-slate-300 dark:border-slate-700 p-3"><div class="flex justify-between font-bold"><span>[${mo}] ${t.exam_name||catData.category} — ${t.trigger_type||'Event'}</span><span class="px-2 py-0.5 rounded-full bg-[#EEF0FF] text-[#5A4BDA] text-[10px]">${t.expected_impact||'Logged'}</span></div><p class="mt-1 opacity-80">${t.market_nuance||''}</p></div>`;
+      // Triggers (rendered from month_key, exam_fin, headline, source, published_date, url)
+      const cardHtml = (t, mo) => {
+        const src = t.source || 'Market News';
+        const dt = t.published_date || mo;
+        const link = t.url && t.url.startsWith('http') ? `<a href="${t.url}" target="_blank" rel="noopener" class="text-[#5A4BDA] font-semibold hover:underline">Read source ↗</a>` : '';
+        return `<div class="rounded-xl border border-slate-300 dark:border-slate-700 p-3 space-y-1">
+          <div class="flex items-start justify-between gap-2">
+            <span class="font-bold leading-snug">${t.headline || 'Untitled trigger'}</span>
+            <span class="shrink-0 px-2 py-0.5 rounded-full bg-[#EEF0FF] text-[#5A4BDA] text-[10px] font-bold">${mo}</span>
+          </div>
+          <div class="flex items-center justify-between text-[11px] opacity-75">
+            <span>${src} • ${dt}</span>
+            ${link}
+          </div>
+        </div>`;
+      };
       document.getElementById('triggersList').innerHTML = (cur.triggers||[]).map(t=>cardHtml(t, m)).join('') || '<div class="opacity-60">No triggers logged for this month.</div>';
-      const allT = ms.flatMap(mo => (catData.monthly[mo].triggers||[]).map(t => cardHtml(t, mo)));
+      const allT = ms.slice().reverse().flatMap(mo => (catData.monthly[mo].triggers||[]).map(t => cardHtml(t, mo)));
       document.getElementById('allTriggersList').innerHTML = allT.join('') || '<div class="opacity-60">No triggers found in Market_Triggers tab.</div>';
     }
 
