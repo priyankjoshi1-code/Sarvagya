@@ -80,7 +80,6 @@
 
       <main class="flex-1 max-w-[1400px] w-full mx-auto p-4 sm:p-6 space-y-5">
 
-        <!-- 1. CONNECTED ONE VIEW -->
         <section id="tab-oneview" class="tab-panel space-y-5">
           <div class="mac-card p-5 border-l-4 border-l-[#5A4BDA]">
             <div class="text-[10px] font-extrabold uppercase tracking-wider text-[#5A4BDA]">Selected Month Synthesis</div>
@@ -98,7 +97,7 @@
 
           <div class="mac-card p-4 sm:p-5">
             <h3 class="text-sm font-extrabold mb-1">MoM Signups vs. Leads vs. Transactions (with Market Trigger Markers)</h3>
-            <p class="text-[11px] opacity-65 mb-2">Vertical dashed lines mark months with logged news/headlines in <code>Market_Triggers</code>.</p>
+            <p class="text-[11px] opacity-65 mb-2">Vertical dashed lines mark months with logged headlines in <code>Market_Triggers</code>.</p>
             <div class="h-72"><canvas id="trendChart"></canvas></div>
           </div>
 
@@ -108,7 +107,6 @@
           </div>
         </section>
 
-        <!-- 2. MAU DEEP-DIVE -->
         <section id="tab-mau" class="tab-panel hidden space-y-5">
           <div class="grid grid-cols-2 lg:grid-cols-4 gap-3">
             <div class="mac-card p-4"><div class="text-xs opacity-70">Total MAU</div><div id="mauTot" class="text-xl font-extrabold mt-1">0</div></div>
@@ -132,7 +130,6 @@
           <div class="mac-card p-4 sm:p-5"><h3 class="text-sm font-extrabold mb-2">MAU by Signup Age (0M, 1M, ...)</h3><div class="h-56"><canvas id="mauAgeChart"></canvas></div></div>
         </section>
 
-        <!-- 3. AGRASAR -->
         <section id="tab-agrasar" class="tab-panel hidden space-y-5">
           <div class="grid grid-cols-2 lg:grid-cols-4 gap-3">
             <div class="mac-card p-4"><div class="text-xs opacity-70">Paid Signups (Conv %)</div><div id="agPaid" class="text-xl font-extrabold mt-1">0</div></div>
@@ -147,7 +144,6 @@
           <div class="mac-card p-4 sm:p-5"><h3 class="text-sm font-extrabold mb-2">Monthly D30 Paid Conversion % Trend</h3><div class="h-56"><canvas id="agrasarChart"></canvas></div></div>
         </section>
 
-        <!-- 4. PARINAM -->
         <section id="tab-parinam" class="tab-panel hidden space-y-5">
           <div class="grid grid-cols-2 lg:grid-cols-4 gap-3">
             <div class="mac-card p-4"><div class="text-xs opacity-70">P2P Primary</div><div id="paP2pP" class="text-xl font-extrabold mt-1">0</div></div>
@@ -161,7 +157,6 @@
           </div>
         </section>
 
-        <!-- 5. LEADGEN & FRT -->
         <section id="tab-leadgen" class="tab-panel hidden space-y-5">
           <div class="grid grid-cols-2 lg:grid-cols-4 gap-3">
             <div class="mac-card p-4"><div class="text-xs opacity-70">Campaign Spend</div><div id="lgSpend" class="text-xl font-extrabold mt-1">₹0</div></div>
@@ -180,7 +175,6 @@
           <div class="mac-card p-4 sm:p-5"><h3 class="text-sm font-extrabold mb-2">Hourly Lead Inflow vs Connected (IST)</h3><div class="h-60"><canvas id="inflowChart"></canvas></div></div>
         </section>
 
-        <!-- 6. ATTRIBUTION -->
         <section id="tab-attribution" class="tab-panel hidden space-y-5">
           <div class="grid grid-cols-3 gap-3">
             <div class="mac-card p-4"><div class="text-xs opacity-70">Unique Buy Now Users</div><div id="bnUniq" class="text-xl font-extrabold mt-1">0</div></div>
@@ -190,7 +184,6 @@
           <div class="mac-card p-4 sm:p-5"><h3 class="text-sm font-extrabold mb-2">Top Attributed Sources (Leads vs. Conversions)</h3><div class="h-72"><canvas id="attrChart"></canvas></div></div>
         </section>
 
-        <!-- 7. MARKET TRIGGERS -->
         <section id="tab-triggers" class="tab-panel hidden space-y-4">
           <div class="mac-card p-4 sm:p-5">
             <h3 class="text-sm font-extrabold">Market Triggers — Selected Month</h3>
@@ -268,11 +261,10 @@
       months.forEach(m => {
         const ts = catData.monthly[m]?.triggers || [];
         if (!ts.length) return;
-        const lbl = `${ts.length} news`;
         anns[`tr_${m}`] = {
           type: 'line', scaleID: 'x', value: m,
           borderColor: 'rgba(90,75,218,0.55)', borderWidth: 1.5, borderDash: [4, 4],
-          label: { display: true, content: lbl, position: 'start', backgroundColor: '#5A4BDA', color: '#fff', font: { size: 9 } }
+          label: { display: true, content: `${ts.length} news`, position: 'start', backgroundColor: '#5A4BDA', color: '#fff', font: { size: 9 } }
         };
       });
       return anns;
@@ -295,7 +287,6 @@
         return `<div class="rounded-xl border p-3 ${cls}"><strong>${f.area}:</strong> ${f.msg}</div>`;
       }).join('') || '<div class="opacity-60">Stable month — no anomaly flags.</div>';
 
-      // KPIs
       document.getElementById('kpiSignups').textContent = cur.signups.toLocaleString();
       document.getElementById('kpiSignupsDelta').innerHTML = fmtDelta(cur.deltas.signups_pct, '%');
       document.getElementById('kpiTxns').textContent = cur.total_txns.toLocaleString();
@@ -307,7 +298,6 @@
       document.getElementById('kpiMau').textContent = cur.mau_total.toLocaleString();
       document.getElementById('kpiMauDelta').innerHTML = `${cur.mau_segments.cross_poll_pct}% diff cohort • ${fmtDelta(cur.deltas.mau_pct, '%')}`;
 
-      // Main trend chart with Trigger Annotations
       mkChart('trendChart', {
         type: 'line',
         data: { labels: ms, datasets: [
@@ -318,7 +308,6 @@
         options: { responsive: true, maintainAspectRatio: false, plugins: { annotation: { annotations: buildTriggerAnnotations(ms) } } }
       });
 
-      // Highs & Lows Grid
       document.getElementById('highsLowsGrid').innerHTML = (catData.highs_lows||[]).map(h=>`
         <div class="rounded-xl border border-slate-200 dark:border-slate-700 p-3.5 space-y-2">
           <div class="font-extrabold text-[#5A4BDA]">${h.metric}</div>
@@ -332,7 +321,6 @@
           </div>
         </div>`).join('');
 
-      // MAU Deep-Dive
       const sg = cur.mau_segments; const sgTot = sg.new_signup + sg.cur_paid + sg.prev_paid + sg.non_paid;
       document.getElementById('mauTot').textContent = cur.mau_total.toLocaleString();
       document.getElementById('mauNewPct').textContent = `${pct(sg.new_signup, sgTot)}%`;
@@ -353,7 +341,6 @@
       mkChart('mauSegConvChart', { type:'bar', data:{ labels:(cur.mau_seg_conv||[]).map(x=>x.seg), datasets:[ {label:'Overall Conv %', data:(cur.mau_seg_conv||[]).map(x=>x.ovrl_pct), backgroundColor:'#5A4BDA'}, {label:'Same-Cohort Conv %', data:(cur.mau_seg_conv||[]).map(x=>x.same_pct), backgroundColor:'#10B981'} ] }, options:{ responsive:true, maintainAspectRatio:false } });
       mkChart('mauAgeChart', { type:'bar', data:{ labels:(cur.mau_age||[]).map(x=>x.bucket), datasets:[{ label:'Users', data:(cur.mau_age||[]).map(x=>x.users), backgroundColor:'#818CF8', borderRadius:4 }] }, options:{ responsive:true, maintainAspectRatio:false, plugins:{legend:{display:false}} } });
 
-      // Agrasar
       document.getElementById('agPaid').textContent = `${cur.paid_signups.toLocaleString()} (${cur.paid_cnvt_rate}%)`;
       document.getElementById('agOrg').textContent = `${cur.org_signups.toLocaleString()} (${cur.org_cnvt_rate}%)`;
       document.getElementById('agD30').textContent = cur.d30_paid.toLocaleString();
@@ -363,7 +350,6 @@
       mkChart('agRevRampChart', { type:'bar', data:{ labels:cc.map(c=>c.day), datasets:[{ label:'Revenue (₹)', data:cc.map(c=>c.revenue), backgroundColor:'#10B981', borderRadius:4 }] }, options:{ responsive:true, maintainAspectRatio:false, plugins:{legend:{display:false}} } });
       mkChart('agrasarChart', { type:'bar', data:{ labels:ms, datasets:[{ label:'D30 Paid %', data:ms.map(x=>catData.monthly[x].d30_rate), backgroundColor:'#5A4BDA', borderRadius:6 }] }, options:{ responsive:true, maintainAspectRatio:false } });
 
-      // Parinam
       document.getElementById('paP2pP').textContent = cur.p2p_primary.toLocaleString();
       document.getElementById('paP2pU').textContent = cur.p2p_upgrade.toLocaleString();
       document.getElementById('paF2p').textContent = cur.f2p_orders.toLocaleString();
@@ -371,7 +357,6 @@
       mkChart('parinamChart', { type:'bar', data:{ labels:ms, datasets:[ {label:'P2P Primary', data:ms.map(x=>catData.monthly[x].p2p_primary), backgroundColor:'#5A4BDA'}, {label:'P2P Upgrade', data:ms.map(x=>catData.monthly[x].p2p_upgrade), backgroundColor:'#818CF8'}, {label:'F2P', data:ms.map(x=>catData.monthly[x].f2p_orders), backgroundColor:'#10B981'}, {label:'I2P', data:ms.map(x=>catData.monthly[x].i2p_orders), backgroundColor:'#F59E0B'} ] }, options:{ responsive:true, maintainAspectRatio:false, scales:{ x:{stacked:true}, y:{stacked:true} } } });
       mkChart('parinamCohortDonut', { type:'doughnut', data:{ labels:(cur.pa_cohorts||[]).map(x=>x.name), datasets:[{ data:(cur.pa_cohorts||[]).map(x=>x.txns), backgroundColor:PAL, borderWidth:0 }] }, options:{ responsive:true, maintainAspectRatio:false, cutout:'58%' } });
 
-      // Leadgen & FRT
       document.getElementById('lgSpend').textContent = `₹${cur.spend.toLocaleString()}`;
       document.getElementById('lgCpl').textContent = `₹${cur.cpl}`;
       document.getElementById('lgDialConn').textContent = `${cur.dialed.toLocaleString()} / ${cur.connected.toLocaleString()}`;
@@ -384,13 +369,11 @@
       const ih = catData.inflow_hours || [];
       mkChart('inflowChart', { type:'bar', data:{ labels:ih.map(h=>`${h.hour}:00`), datasets:[ {label:'Created', data:ih.map(h=>h.created), backgroundColor:'#5A4BDA'}, {label:'Connected', data:ih.map(h=>h.connected), backgroundColor:'#10B981'}, {label:'Converted', data:ih.map(h=>h.converted), backgroundColor:'#F59E0B'} ] }, options:{ responsive:true, maintainAspectRatio:false } });
 
-      // Attribution
       document.getElementById('bnUniq').textContent = cur.buy_now_unique.toLocaleString();
       document.getElementById('bnTot').textContent = cur.buy_now_total.toLocaleString();
       document.getElementById('bnRatio').textContent = `${cur.buy_now_repeat}x`;
       mkChart('attrChart', { type:'bar', data:{ labels:(cur.attr_rows||[]).map(a=>a.source), datasets:[ {label:'Leads', data:(cur.attr_rows||[]).map(a=>a.leads), backgroundColor:'#5A4BDA'}, {label:'Conversions', data:(cur.attr_rows||[]).map(a=>a.conversions), backgroundColor:'#10B981'} ] }, options:{ indexAxis:'y', responsive:true, maintainAspectRatio:false } });
 
-      // Triggers (rendered from month_key, exam_fin, headline, source, published_date, url)
       const cardHtml = (t, mo) => {
         const src = t.source || 'Market News';
         const dt = t.published_date || mo;
