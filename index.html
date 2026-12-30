@@ -3,17 +3,17 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0" />
-  <title>Sarvagya — Interactive Category War Room</title>
+  <title>Sarvagya — 5-Stage Category Intelligence</title>
   <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
   <script src="https://cdn.jsdelivr.net/npm/chart.js@4.6.2/dist/chart.umd.min.js"></script>
   <script src="https://accounts.google.com/gsi/client" async defer></script>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <style>
-    :root { --pw-indigo:#5A4BDA; --pw-indigo-soft:#EEF0FF; --bg-page:#F2F3F7; --bg-card:#FFFFFF; --border-card:#CBD5E1; --text-primary:#1D1D1F; --text-secondary:#64748B; --sb-w:260px; }
+    :root { --pw-indigo:#5A4BDA; --pw-indigo-soft:#EEF0FF; --bg-page:#F2F3F7; --bg-card:#FFFFFF; --border-card:#CBD5E1; --text-primary:#1D1D1F; --text-secondary:#64748B; --sb-w:268px; }
     html.dark { --pw-indigo:#818CF8; --pw-indigo-soft:rgba(99,102,241,0.22); --bg-page:#0B0D12; --bg-card:#161A23; --border-card:rgba(255,255,255,0.16); --text-primary:#F5F5F7; --text-secondary:#9CA3AF; }
     body { font-family:-apple-system,BlinkMacSystemFont,'Inter',sans-serif; background:var(--bg-page); color:var(--text-primary); }
     .mac-card { background:var(--bg-card); border:1.5px solid var(--border-card); border-radius:16px; box-shadow:0 1px 4px rgba(15,23,42,0.05); }
-    .sb-nav-btn { width:100%; display:flex; align-items:center; gap:9px; padding:8px 11px; border-radius:10px; font-size:12.5px; font-weight:600; color:var(--text-secondary); cursor:pointer; }
+    .sb-nav-btn { width:100%; display:flex; align-items:center; gap:9px; padding:8px 11px; border-radius:10px; font-size:12px; font-weight:600; color:var(--text-secondary); cursor:pointer; text-align:left; }
     .sb-nav-btn:hover { background:rgba(90,75,218,0.08); color:var(--text-primary); }
     .sb-nav-btn.active { background:var(--pw-indigo-soft); color:var(--pw-indigo); font-weight:700; }
     @media (min-width:1024px){ #mainColumn{ margin-left:var(--sb-w); } }
@@ -27,7 +27,7 @@
       <div class="mx-auto w-12 h-12 rounded-2xl bg-[#1D1D1F] text-white flex items-center justify-center font-extrabold text-lg">S</div>
       <div>
         <span class="px-2.5 py-0.5 rounded-full bg-[#EEF0FF] text-[#5A4BDA] text-[10px] font-extrabold uppercase tracking-wider">PW Internal Access</span>
-        <h2 class="text-xl font-extrabold mt-2">Sarvagya War Room</h2>
+        <h2 class="text-xl font-extrabold mt-2">Sarvagya Category Engine</h2>
         <p class="text-xs text-slate-500 mt-1">Sign in with your <strong>@pw.live</strong> Google Workspace account.</p>
       </div>
       <div id="authErrorBox" class="hidden rounded-2xl bg-rose-50 border border-rose-200 p-3 text-xs text-rose-800"></div>
@@ -36,7 +36,7 @@
   </div>
 
   <div id="protectedAppShell" class="hidden min-h-screen">
-    <aside id="appSidebar" class="fixed top-0 bottom-0 left-0 z-40 w-[260px] flex flex-col bg-white dark:bg-[#161A23] border-r border-slate-200 dark:border-slate-800 transition-transform">
+    <aside id="appSidebar" class="fixed top-0 bottom-0 left-0 z-40 w-[268px] flex flex-col bg-white dark:bg-[#161A23] border-r border-slate-200 dark:border-slate-800 transition-transform">
       <div class="h-14 px-4 border-b border-slate-200 dark:border-slate-800 flex items-center justify-between">
         <div class="flex items-center gap-2.5">
           <div class="w-8 h-8 rounded-xl bg-[#1D1D1F] text-white flex items-center justify-center font-extrabold text-xs">S</div>
@@ -47,9 +47,9 @@
 
       <div class="flex-1 overflow-y-auto p-3 space-y-2.5">
         <div><label class="text-[10px] font-extrabold uppercase opacity-60 px-1">Category</label><select id="categorySelect" class="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-transparent px-2.5 py-1.5 text-xs font-bold"></select></div>
-        <div><label class="text-[10px] font-extrabold uppercase opacity-60 px-1">Month</label><select id="monthSelect" class="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-transparent px-2.5 py-1.5 text-xs font-bold"></select></div>
-        <div><label class="text-[10px] font-extrabold uppercase opacity-60 px-1">Leader Filter</label><select id="leaderFilter" class="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-transparent px-2.5 py-1.5 text-xs font-semibold"><option value="ALL">All Leaders</option></select></div>
-        <div><label class="text-[10px] font-extrabold uppercase opacity-60 px-1">Source Filter</label><select id="sourceFilter" class="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-transparent px-2.5 py-1.5 text-xs font-semibold"><option value="ALL">All Sources</option></select></div>
+        <div><label class="text-[10px] font-extrabold uppercase opacity-60 px-1">Focus Month</label><select id="monthSelect" class="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-transparent px-2.5 py-1.5 text-xs font-bold"></select></div>
+        <div><label class="text-[10px] font-extrabold uppercase opacity-60 px-1">Leader</label><select id="leaderFilter" class="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-transparent px-2.5 py-1.5 text-xs font-semibold"><option value="ALL">All Leaders</option></select></div>
+        <div><label class="text-[10px] font-extrabold uppercase opacity-60 px-1">Source</label><select id="sourceFilter" class="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-transparent px-2.5 py-1.5 text-xs font-semibold"><option value="ALL">All Sources</option></select></div>
         <div><label class="text-[10px] font-extrabold uppercase opacity-60 px-1">Platform (MAU)</label><select id="platformFilter" class="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-transparent px-2.5 py-1.5 text-xs font-semibold"><option value="ALL">All Platforms</option></select></div>
         <div class="grid grid-cols-2 gap-1 bg-slate-100 dark:bg-slate-800 p-1 rounded-xl">
           <button id="btnModeMoM" onclick="setCompareMode('mom')" class="py-1 rounded-lg text-[11px] font-bold bg-[#5A4BDA] text-white cursor-pointer">MoM</button>
@@ -57,16 +57,16 @@
         </div>
 
         <nav class="space-y-1 pt-2 border-t border-slate-200 dark:border-slate-800">
-          <button class="sb-nav-btn active" data-tab="overview" onclick="switchTab('overview')">⚡ Executive One View</button>
-          <button class="sb-nav-btn" data-tab="warroom" onclick="switchTab('warroom')">🎯 Leadgen & FRT War Room</button>
-          <button class="sb-nav-btn" data-tab="cohorts" onclick="switchTab('cohorts')">📈 Agrasar LTV & Parinam</button>
-          <button class="sb-nav-btn" data-tab="mau" onclick="switchTab('mau')">👥 MAU Matrix & Cross-Poll</button>
-          <button class="sb-nav-btn" data-tab="triggers" onclick="switchTab('triggers')">📅 Market Triggers</button>
+          <button class="sb-nav-btn active" data-tab="bridge" onclick="switchTab('bridge')">1. Market & Spend Bridge</button>
+          <button class="sb-nav-btn" data-tab="calling" onclick="switchTab('calling')">2. Calling & Bottlenecks</button>
+          <button class="sb-nav-btn" data-tab="leaks" onclick="switchTab('leaks')">3. Unconverted Leak Auditor</button>
+          <button class="sb-nav-btn" data-tab="persona" onclick="switchTab('persona')">4. Audience Persona Matrix</button>
+          <button class="sb-nav-btn" data-tab="cohorts" onclick="switchTab('cohorts')">5. Cohort LTV & Parinam</button>
         </nav>
       </div>
 
       <div class="p-3 border-t border-slate-200 dark:border-slate-800 space-y-2">
-        <button onclick="copyBrief()" class="w-full py-1.5 rounded-xl bg-[#5A4BDA] text-white text-xs font-bold cursor-pointer">📋 Copy Brief</button>
+        <button onclick="copyBrief()" class="w-full py-1.5 rounded-xl bg-[#5A4BDA] text-white text-xs font-bold cursor-pointer">📋 Copy Executive Brief</button>
         <button onclick="toggleTheme()" class="w-full py-1.5 rounded-xl border border-slate-300 dark:border-slate-700 text-xs font-semibold cursor-pointer">🌓 Dark / Light</button>
         <a id="sheetLink" href="#" target="_blank" class="block text-center w-full py-1.5 rounded-xl bg-[#1D1D1F] text-white text-xs font-bold">Open One View Sheet ↗</a>
       </div>
@@ -76,7 +76,7 @@
       <header class="sticky top-0 z-30 h-14 px-4 sm:px-6 bg-white/90 dark:bg-[#0F1219]/90 backdrop-blur border-b border-slate-200 dark:border-slate-800 flex items-center justify-between">
         <div class="flex items-center gap-3">
           <button onclick="document.getElementById('appSidebar').classList.add('mobile-open')" class="lg:hidden text-lg">☰</button>
-          <div><h1 id="pageTitle" class="text-sm sm:text-base font-extrabold">Executive One View</h1><p id="pageSub" class="text-[11px] opacity-65">Loading...</p></div>
+          <div><h1 id="pageTitle" class="text-sm sm:text-base font-extrabold">1. Market & Spend Bridge</h1><p id="pageSub" class="text-[11px] opacity-65">Loading...</p></div>
         </div>
         <div class="flex items-center gap-2 bg-slate-900 text-white rounded-full pl-3 pr-1.5 py-1 text-[11px]">
           <span id="userDisplay" class="font-semibold">Staff</span>
@@ -86,49 +86,61 @@
 
       <main class="flex-1 max-w-[1440px] w-full mx-auto p-4 sm:p-6 space-y-5">
 
-        <!-- 1. EXECUTIVE ONE VIEW -->
-        <section id="tab-overview" class="tab-panel space-y-5">
+        <!-- STAGE 1: MARKET & SPEND BRIDGE -->
+        <section id="tab-bridge" class="tab-panel space-y-5">
           <div class="grid grid-cols-2 lg:grid-cols-5 gap-3">
             <div class="mac-card p-4"><div class="text-[11px] opacity-70 font-semibold">Signups (Agrasar)</div><div id="kpiSignups" class="text-xl font-extrabold mt-1">0</div><div id="kpiSignupsDelta" class="text-xs font-bold mt-1">—</div></div>
             <div class="mac-card p-4"><div class="text-[11px] opacity-70 font-semibold">D30 Revenue</div><div id="kpiD30Rev" class="text-xl font-extrabold mt-1">₹0</div><div id="kpiD30Rate" class="text-xs font-bold mt-1">—</div></div>
+            <div class="mac-card p-4"><div class="text-[11px] opacity-70 font-semibold">Spend / CPL</div><div id="kpiSpend" class="text-xl font-extrabold mt-1">₹0</div><div id="kpiCpl" class="text-xs font-bold mt-1">—</div></div>
             <div class="mac-card p-4"><div class="text-[11px] opacity-70 font-semibold">Transactions (Parinam)</div><div id="kpiTxns" class="text-xl font-extrabold mt-1">0</div><div id="kpiTxnsDelta" class="text-xs font-bold mt-1">—</div></div>
-            <div class="mac-card p-4"><div class="text-[11px] opacity-70 font-semibold">Leads / CPL</div><div id="kpiLeads" class="text-xl font-extrabold mt-1">0</div><div id="kpiCpl" class="text-xs font-bold mt-1">—</div></div>
             <div class="mac-card p-4"><div class="text-[11px] opacity-70 font-semibold">MAU (Cross-Poll %)</div><div id="kpiMau" class="text-xl font-extrabold mt-1">0</div><div id="kpiMauSub" class="text-xs font-bold mt-1">—</div></div>
+          </div>
+
+          <div class="mac-card p-4 sm:p-5 space-y-3">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div>
+                <h3 class="text-sm font-extrabold">YoY Window Comparison (e.g., Apr–Nov 2025 vs. Apr–Nov 2026)</h3>
+                <p class="text-[11px] opacity-65">Compare the exact same month span year-over-year to isolate spend vs. notification shifts.</p>
+              </div>
+              <div class="flex items-center gap-2 text-xs">
+                <select id="yoyStartMonth" class="rounded-lg border border-slate-300 dark:border-slate-700 bg-transparent px-2 py-1 font-semibold"></select>
+                <span class="opacity-60">to</span>
+                <select id="yoyEndMonth" class="rounded-lg border border-slate-300 dark:border-slate-700 bg-transparent px-2 py-1 font-semibold"></select>
+              </div>
+            </div>
+            <div id="yoyWindowSummary" class="grid grid-cols-2 md:grid-cols-4 gap-3 text-xs"></div>
           </div>
 
           <div class="grid grid-cols-1 lg:grid-cols-3 gap-4">
             <div class="mac-card p-4 sm:p-5 lg:col-span-2">
-              <h3 class="text-sm font-extrabold mb-1">MoM D30 Revenue Driver Bridge (₹)</h3>
-              <p class="text-[11px] opacity-65 mb-2">Decomposes revenue shift into <strong>Volume</strong>, <strong>D30 Conv %</strong>, and <strong>ARPU</strong> under active filters.</p>
+              <h3 class="text-sm font-extrabold mb-1">D30 Revenue Driver Bridge (₹)</h3>
+              <p class="text-[11px] opacity-65 mb-2">Decomposes revenue change into <strong>Volume (Signups)</strong>, <strong>D30 Conv %</strong>, and <strong>ARPU</strong>.</p>
               <div class="h-60"><canvas id="revBridgeChart"></canvas></div>
             </div>
             <div class="mac-card p-4 sm:p-5">
-              <h3 class="text-sm font-extrabold mb-2">Top Signals & Triggers (Selected Month)</h3>
-              <div id="ovTriggers" class="space-y-2 text-xs"></div>
+              <h3 class="text-sm font-extrabold mb-2">Market Triggers (Focus Month)</h3>
+              <div id="ovTriggers" class="space-y-2 text-xs max-h-60 overflow-y-auto"></div>
             </div>
           </div>
 
           <div class="mac-card p-4 sm:p-5">
-            <h3 class="text-sm font-extrabold mb-2">Signups vs. Leads vs. Transactions Trend</h3>
+            <h3 class="text-sm font-extrabold mb-2">Signups vs. Leads vs. Spend Trend</h3>
             <div class="h-64"><canvas id="trendChart"></canvas></div>
           </div>
         </section>
 
-        <!-- 2. LEADGEN & FRT WAR ROOM -->
-        <section id="tab-warroom" class="tab-panel hidden space-y-5">
+        <!-- STAGE 2: CALLING EFFICIENCY & BOTTLENECKS -->
+        <section id="tab-calling" class="tab-panel hidden space-y-5">
           <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
             <div class="mac-card p-4 sm:p-5">
               <h3 class="text-sm font-extrabold mb-1">Campaign ROI Matrix (Leads vs. Conv %)</h3>
-              <p class="text-[11px] opacity-65 mb-2">Bottom-right = high-volume low-converting campaigns.</p>
               <div class="h-64"><canvas id="campScatterChart"></canvas></div>
             </div>
             <div class="mac-card p-4 sm:p-5">
               <h3 class="text-sm font-extrabold mb-1">Speed-to-Lead (FRT) Decay Curve</h3>
-              <p class="text-[11px] opacity-65 mb-2">Connect % and Conv % across dialed response-time buckets.</p>
               <div class="h-64"><canvas id="frtDecayChart"></canvas></div>
             </div>
           </div>
-
           <div class="mac-card p-4 sm:p-5 overflow-x-auto">
             <h3 class="text-sm font-extrabold mb-2">Leader Calling Efficiency Leaderboard</h3>
             <table class="min-w-full text-xs">
@@ -138,55 +150,37 @@
               <tbody id="leaderTableBody"></tbody>
             </table>
           </div>
-
-          <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
-            <div class="mac-card p-4 sm:p-5">
-              <h3 class="text-sm font-extrabold mb-2">Non-Signup Leaky Bucket by Source</h3>
-              <div class="h-60"><canvas id="nsSourceChart"></canvas></div>
-            </div>
-            <div class="mac-card p-4 sm:p-5">
-              <h3 class="text-sm font-extrabold mb-2">Top Attributed Sources (Leads vs. Conversions)</h3>
-              <div class="h-60"><canvas id="attrChart"></canvas></div>
-            </div>
-          </div>
-
           <div class="mac-card p-4 sm:p-5 overflow-x-auto">
             <h3 class="text-sm font-extrabold mb-1">7×24 Lead Inflow Heatmap (IST)</h3>
-            <p class="text-[11px] opacity-65 mb-3">Darker indigo = higher lead creation volume. Hover any cell for Created / Connected / Converted.</p>
+            <p class="text-[11px] opacity-65 mb-3">Hover any cell for Created / Connected / Converted to catch uncalled peak hours.</p>
             <div id="inflowHeatmap" class="min-w-[680px]"></div>
           </div>
         </section>
 
-        <!-- 3. AGRASAR COHORTS & PARINAM -->
-        <section id="tab-cohorts" class="tab-panel hidden space-y-5">
+        <!-- STAGE 3: UNCONVERTED LEAK AUDITOR -->
+        <section id="tab-leaks" class="tab-panel hidden space-y-5">
           <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
             <div class="mac-card p-4 sm:p-5">
-              <h3 class="text-sm font-extrabold mb-1">D0 → D720 Cumulative Conversion % (Overall vs. Same-Cohort)</h3>
-              <div class="h-64"><canvas id="cohortConvChart"></canvas></div>
+              <h3 class="text-sm font-extrabold mb-2">Non-Signup Leaky Bucket by Source</h3>
+              <div class="h-64"><canvas id="nsSourceChart"></canvas></div>
             </div>
             <div class="mac-card p-4 sm:p-5">
-              <h3 class="text-sm font-extrabold mb-1">D0 → D720 LTV per Signup (₹)</h3>
-              <div class="h-64"><canvas id="cohortLtvChart"></canvas></div>
+              <h3 class="text-sm font-extrabold mb-2">Top Attributed Sources (Leads vs. Conversions)</h3>
+              <div class="h-64"><canvas id="attrChart"></canvas></div>
             </div>
           </div>
-          <div class="grid grid-cols-1 lg:grid-cols-3 gap-4">
-            <div class="mac-card p-4 sm:p-5 lg:col-span-2">
-              <h3 class="text-sm font-extrabold mb-2">Parinam Transactions Mix (Renewals vs. New Growth)</h3>
-              <div class="h-64"><canvas id="parinamChart"></canvas></div>
-            </div>
-            <div class="mac-card p-4 sm:p-5">
-              <h3 class="text-sm font-extrabold mb-2">Buy Now Clicks Trend (Unique vs. Total)</h3>
-              <div class="h-64"><canvas id="buyNowChart"></canvas></div>
-            </div>
+          <div class="mac-card p-4 sm:p-5">
+            <h3 class="text-sm font-extrabold mb-2">Full Category Market Trigger Log</h3>
+            <div id="allTriggersList" class="space-y-2 text-xs max-h-96 overflow-y-auto"></div>
           </div>
         </section>
 
-        <!-- 4. MAU MATRIX & CROSS-POLLINATION -->
-        <section id="tab-mau" class="tab-panel hidden space-y-5">
+        <!-- STAGE 4: AUDIENCE PERSONA & BEHAVIOR MATRIX -->
+        <section id="tab-persona" class="tab-panel hidden space-y-5">
+          <div class="mac-card p-4 border-l-4 border-l-[#5A4BDA] text-xs" id="personaHeadline"></div>
           <div class="grid grid-cols-1 lg:grid-cols-3 gap-4">
             <div class="mac-card p-4 sm:p-5 lg:col-span-2">
               <h3 class="text-sm font-extrabold mb-1">MAU Share % vs. Conversion Share % by User Segment</h3>
-              <p class="text-[11px] opacity-65 mb-2">Spots segments with huge active traffic but weak conversion yield.</p>
               <div class="h-64"><canvas id="mauSegMatrixChart"></canvas></div>
             </div>
             <div class="mac-card p-4 sm:p-5">
@@ -201,15 +195,15 @@
           <div class="mac-card p-4 sm:p-5"><h3 class="text-sm font-extrabold mb-2">MAU by Signup Age (0M, 1M, ...)</h3><div class="h-56"><canvas id="mauAgeChart"></canvas></div></div>
         </section>
 
-        <!-- 5. MARKET TRIGGERS -->
-        <section id="tab-triggers" class="tab-panel hidden space-y-4">
-          <div class="mac-card p-4 sm:p-5">
-            <h3 class="text-sm font-extrabold">High-Signal Triggers — Selected Month</h3>
-            <div id="triggersList" class="space-y-2 text-xs mt-3"></div>
+        <!-- STAGE 5: COHORT LONGEVITY & PARINAM ENGINE -->
+        <section id="tab-cohorts" class="tab-panel hidden space-y-5">
+          <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
+            <div class="mac-card p-4 sm:p-5"><h3 class="text-sm font-extrabold mb-1">D0 → D720 Cumulative Conversion % (Overall vs. Same-Cohort)</h3><div class="h-64"><canvas id="cohortConvChart"></canvas></div></div>
+            <div class="mac-card p-4 sm:p-5"><h3 class="text-sm font-extrabold mb-1">D0 → D720 LTV per Signup (₹)</h3><div class="h-64"><canvas id="cohortLtvChart"></canvas></div></div>
           </div>
-          <div class="mac-card p-4 sm:p-5">
-            <h3 class="text-sm font-extrabold">Full Category Trigger Timeline</h3>
-            <div id="allTriggersList" class="space-y-2 text-xs mt-3"></div>
+          <div class="grid grid-cols-1 lg:grid-cols-3 gap-4">
+            <div class="mac-card p-4 sm:p-5 lg:col-span-2"><h3 class="text-sm font-extrabold mb-2">Parinam Transactions Mix (Renewals vs. New Growth)</h3><div class="h-64"><canvas id="parinamChart"></canvas></div></div>
+            <div class="mac-card p-4 sm:p-5"><h3 class="text-sm font-extrabold mb-2">Buy Now Clicks Trend (Unique vs. Total)</h3><div class="h-64"><canvas id="buyNowChart"></canvas></div></div>
           </div>
         </section>
 
@@ -220,7 +214,7 @@
   <script>
     const GOOGLE_CLIENT_ID = "264163058670-2eu0cojsfpv4j81j191ufm97bfao08a9.apps.googleusercontent.com";
     const SHEET_URL = "https://docs.google.com/spreadsheets/d/1-p1dVeS_J3f99w-cGkos3XSgUJE1Xe-2-QSx0BMB4N8/edit";
-    const PAL = ['#5A4BDA','#10B981','#F59E0B','#EF4444','#3B82F6','#8B5CF6','#06B6D4','#64748B'];
+    const MONTH_NAMES = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
     let manifestData = null, catData = null, charts = {}, compareMode = 'mom';
 
     function toggleTheme(){ const d = document.documentElement.classList.toggle('dark'); localStorage.setItem('sv_theme', d ? 'dark' : 'light'); if (catData) renderAll(); }
@@ -251,7 +245,7 @@
       document.querySelectorAll('.sb-nav-btn').forEach(b=>b.classList.toggle('active', b.dataset.tab === tab));
       document.querySelectorAll('.tab-panel').forEach(p=>p.classList.add('hidden'));
       document.getElementById(`tab-${tab}`).classList.remove('hidden');
-      const names = { overview:'Executive One View', warroom:'Leadgen & FRT War Room', cohorts:'Agrasar LTV & Parinam', mau:'MAU Matrix & Cross-Pollination', triggers:'Market Triggers' };
+      const names = { bridge:'1. Market & Spend Bridge', calling:'2. Calling & Bottlenecks', leaks:'3. Unconverted Leak Auditor', persona:'4. Audience Persona Matrix', cohorts:'5. Cohort LTV & Parinam' };
       document.getElementById('pageTitle').textContent = names[tab] || tab;
       document.getElementById('appSidebar').classList.remove('mobile-open');
     }
@@ -263,26 +257,26 @@
       const sel = document.getElementById('categorySelect');
       sel.innerHTML = manifestData.categories.map(c=>`<option value="${c.slug}">${c.name}</option>`).join('');
       sel.onchange = ()=>loadCat(sel.value);
+
+      const sSel = document.getElementById('yoyStartMonth'), eSel = document.getElementById('yoyEndMonth');
+      MONTH_NAMES.forEach((mn, idx)=>{ const v = String(idx+1).padStart(2,'0'); sSel.innerHTML += `<option value="${v}">${mn}</option>`; eSel.innerHTML += `<option value="${v}">${mn}</option>`; });
+      sSel.value = '04'; eSel.value = '11';
+      sSel.onchange = renderAll; eSel.onchange = renderAll;
+
       if (manifestData.categories.length) await loadCat(manifestData.categories[0].slug);
     }
 
     async function loadCat(slug){
       const res = await fetch(`data/${slug}.json?v=${Date.now()}`, { cache: 'no-store' });
       catData = await res.json();
-      const fill = (id, label, arr) => {
-        const el = document.getElementById(id);
-        el.innerHTML = `<option value="ALL">${label}</option>` + arr.map(v=>`<option value="${v}">${v}</option>`).join('');
-        el.onchange = renderAll;
-      };
+      const fill = (id, label, arr) => { const el = document.getElementById(id); el.innerHTML = `<option value="ALL">${label}</option>` + arr.map(v=>`<option value="${v}">${v}</option>`).join(''); el.onchange = renderAll; };
       fill('leaderFilter', 'All Leaders', catData.dims.leaders || []);
       fill('sourceFilter', 'All Sources', catData.dims.sources || []);
       fill('platformFilter', 'All Platforms', catData.dims.platforms || []);
 
       const ms = document.getElementById('monthSelect');
       ms.innerHTML = catData.months.map(m=>`<option value="${m}">${m}</option>`).join('');
-      // Default to latest month that has both Agrasar signups and Leadgen rows
-      const agM = new Set(catData.agrasar_facts.map(x=>x.m));
-      const lgM = new Set(catData.leadgen_facts.map(x=>x.m));
+      const agM = new Set(catData.agrasar_facts.map(x=>x.m)), lgM = new Set(catData.leadgen_facts.map(x=>x.m));
       const complete = catData.months.filter(m=>agM.has(m) && lgM.has(m));
       ms.value = complete.length ? complete[complete.length-1] : (catData.months[catData.months.length-1] || '');
       ms.onchange = renderAll;
@@ -294,22 +288,19 @@
     const fmtDelta = (cur, ref, unit, lbl) => {
       if (!ref || ref <= 0) return `<span class="opacity-50">—</span>`;
       const pct = ((cur - ref) / ref) * 100;
-      const cls = pct >= 0 ? 'text-emerald-500' : 'text-rose-500';
-      return `<span class="${cls}">${pct>=0?'+':''}${pct.toFixed(1)}${unit} ${lbl}</span>`;
+      return `<span class="${pct>=0?'text-emerald-500':'text-rose-500'}">${pct>=0?'+':''}${pct.toFixed(1)}${unit} ${lbl}</span>`;
     };
 
     function copyBrief(){
       if (!catData) return;
       const m = document.getElementById('monthSelect').value;
-      const ldr = document.getElementById('leaderFilter').value;
-      const src = document.getElementById('sourceFilter').value;
       const s = document.getElementById('kpiSignups').textContent;
       const rev = document.getElementById('kpiD30Rev').textContent;
       const tx = document.getElementById('kpiTxns').textContent;
-      const ld = document.getElementById('kpiLeads').textContent;
+      const sp = document.getElementById('kpiSpend').textContent;
       const mau = document.getElementById('kpiMau').textContent;
-      navigator.clipboard.writeText(`*Sarvagya — ${catData.category} (${m} | Leader: ${ldr} | Source: ${src})*\n• Signups: ${s} | D30 Rev: ${rev}\n• Parinam Txns: ${tx} | Leads: ${ld} | MAU: ${mau}`);
-      alert('Copied brief to clipboard!');
+      navigator.clipboard.writeText(`*Sarvagya — ${catData.category} (${m})*\n• Signups: ${s} | D30 Rev: ${rev}\n• Spend: ${sp} | Txns: ${tx} | MAU: ${mau}`);
+      alert('Copied Executive Brief to clipboard!');
     }
 
     function renderAll(){
@@ -325,26 +316,23 @@
       const yoyM = `${parseInt(yr)-1}-${mo}`;
       const refM = (compareMode === 'yoy' && catData.months.includes(yoyM)) ? yoyM : prevM;
       const refLbl = (compareMode === 'yoy' && catData.months.includes(yoyM)) ? 'YoY' : 'MoM';
-
       document.getElementById('pageSub').textContent = `${catData.category} • ${m} • ${ldrF} • ${srcF} • ${refLbl}`;
 
-      const fAg = mo => catData.agrasar_facts.filter(r => r.m===mo && (ldrF==='ALL'||r.ldr===ldrF) && (srcF==='ALL'||r.src===srcF));
-      const fLg = mo => catData.leadgen_facts.filter(r => r.m===mo && (ldrF==='ALL'||r.ldr===ldrF) && (srcF==='ALL'||r.src===srcF));
-      const fCost = mo => catData.costing_facts.filter(r => r.m===mo && (ldrF==='ALL'||r.ldr===ldrF) && (srcF==='ALL'||r.src===srcF));
-      const fPa = mo => catData.parinam_facts.filter(r => r.m===mo);
-      const fMau = mo => catData.mau_comp_facts.filter(r => r.m===mo && (pfF==='ALL'||r.pf===pfF));
+      const fAg = x => catData.agrasar_facts.filter(r => r.m===x && (ldrF==='ALL'||r.ldr===ldrF) && (srcF==='ALL'||r.src===srcF));
+      const fLg = x => catData.leadgen_facts.filter(r => r.m===x && (ldrF==='ALL'||r.ldr===ldrF) && (srcF==='ALL'||r.src===srcF));
+      const fCost = x => catData.costing_facts.filter(r => r.m===x && (ldrF==='ALL'||r.ldr===ldrF) && (srcF==='ALL'||r.src===srcF));
+      const fPa = x => catData.parinam_facts.filter(r => r.m===x);
+      const fMau = x => catData.mau_comp_facts.filter(r => r.m===x && (pfF==='ALL'||r.pf===pfF));
 
       const agCur = fAg(m), agRef = refM ? fAg(refM) : [];
-      const lgCur = fLg(m), costCur = fCost(m), costRef = refM ? fCost(refM) : [];
+      const lgCur = fLg(m), costCur = fCost(m);
       const paCur = fPa(m), paRef = refM ? fPa(refM) : [];
       const mauCur = fMau(m);
 
       const sCur = sum(agCur, x=>x.s), sRef = sum(agRef, x=>x.s);
       const d30pCur = sum(agCur, x=>x.d30p), d30rCur = sum(agCur, x=>x.d30r);
       const d30pRef = sum(agRef, x=>x.d30p), d30rRef = sum(agRef, x=>x.d30r);
-      const lCur = sum(costCur, x=>x.l) || sum(lgCur, x=>x.l);
-      const spCur = sum(costCur, x=>x.cost);
-      const cplCur = lCur > 0 ? (spCur / lCur) : 0;
+      const lCur = sum(costCur, x=>x.l) || sum(lgCur, x=>x.l), spCur = sum(costCur, x=>x.cost);
       const tCur = sum(paCur, x=>x.p2pp+x.p2pu+x.f2p+x.i2p), tRef = sum(paRef, x=>x.p2pp+x.p2pu+x.f2p+x.i2p);
       const mTot = sum(mauCur, x=>x.mau), mSame = sum(mauCur, x=>x.same), mDiff = sum(mauCur, x=>x.diff);
 
@@ -352,44 +340,60 @@
       document.getElementById('kpiSignupsDelta').innerHTML = fmtDelta(sCur, sRef, '%', refLbl);
       document.getElementById('kpiD30Rev').textContent = `₹${Math.round(d30rCur).toLocaleString()}`;
       document.getElementById('kpiD30Rate').textContent = `D30 Conv: ${sCur>0?((d30pCur/sCur)*100).toFixed(2):'0.00'}%`;
+      document.getElementById('kpiSpend').textContent = `₹${Math.round(spCur).toLocaleString()}`;
+      document.getElementById('kpiCpl').textContent = `Leads: ${lCur.toLocaleString()} • CPL ₹${lCur>0?(spCur/lCur).toFixed(1):'0'}`;
       document.getElementById('kpiTxns').textContent = tCur.toLocaleString();
       document.getElementById('kpiTxnsDelta').innerHTML = fmtDelta(tCur, tRef, '%', refLbl);
-      document.getElementById('kpiLeads').textContent = lCur.toLocaleString();
-      document.getElementById('kpiCpl').textContent = `CPL ₹${cplCur.toFixed(1)}`;
       document.getElementById('kpiMau').textContent = mTot.toLocaleString();
       document.getElementById('kpiMauSub').textContent = `${(mSame+mDiff)>0?((mDiff/(mSame+mDiff))*100).toFixed(1):'0.0'}% diff cohort`;
+
+      // YoY Window Comparison (e.g., Apr-Nov 2025 vs Apr-Nov 2026)
+      const sm = document.getElementById('yoyStartMonth').value, em = document.getElementById('yoyEndMonth').value;
+      const curYr = parseInt(yr), prevYr = curYr - 1;
+      const inRange = (mk, y) => { const [yy, mm] = mk.split('-'); return parseInt(yy)===y && mm>=sm && mm<=em; };
+      const sumWin = (y) => {
+        const msY = catData.months.filter(mk => inRange(mk, y));
+        return {
+          s: sum(msY, x=>sum(fAg(x), r=>r.s)),
+          rev: sum(msY, x=>sum(fAg(x), r=>r.d30r)),
+          sp: sum(msY, x=>sum(fCost(x), r=>r.cost)),
+          tx: sum(msY, x=>sum(fPa(x), r=>r.p2pp+r.p2pu+r.f2p+r.i2p)),
+        };
+      };
+      const wCur = sumWin(curYr), wPrev = sumWin(prevYr);
+      const card = (lbl, cv, pv, pref='') => `<div class="rounded-xl bg-slate-100 dark:bg-slate-800 p-3">
+        <div class="opacity-65">${lbl}</div>
+        <div class="text-sm font-extrabold mt-0.5">${curYr}: ${pref}${Math.round(cv).toLocaleString()}</div>
+        <div class="text-[11px] opacity-75">${prevYr}: ${pref}${Math.round(pv).toLocaleString()} • ${fmtDelta(cv, pv, '%', 'YoY')}</div>
+      </div>`;
+      document.getElementById('yoyWindowSummary').innerHTML =
+        card('Signups', wCur.s, wPrev.s) +
+        card('D30 Revenue', wCur.rev, wPrev.rev, '₹') +
+        card('Leadgen Spend', wCur.sp, wPrev.sp, '₹') +
+        card('Parinam Txns', wCur.tx, wPrev.tx);
 
       // Revenue Driver Bridge
       const r0 = sRef>0?d30pRef/sRef:0, r1 = sCur>0?d30pCur/sCur:0;
       const arpu0 = d30pRef>0?d30rRef/d30pRef:0, arpu1 = d30pCur>0?d30rCur/d30pCur:0;
-      const volEff = Math.round((sCur - sRef) * r0 * arpu0);
-      const convEff = Math.round(sCur * (r1 - r0) * arpu0);
-      const arpuEff = Math.round(sCur * r1 * (arpu1 - arpu0));
-      const netEff = Math.round(d30rCur - d30rRef);
+      const volEff = Math.round((sCur - sRef) * r0 * arpu0), convEff = Math.round(sCur * (r1 - r0) * arpu0), arpuEff = Math.round(sCur * r1 * (arpu1 - arpu0)), netEff = Math.round(d30rCur - d30rRef);
       mkChart('revBridgeChart', { type:'bar', data:{ labels:['Volume (Signups)','D30 Conv %','ARPU',`Net Δ (${refLbl})`], datasets:[{ data:[volEff, convEff, arpuEff, netEff], backgroundColor:[volEff>=0?'#10B981':'#EF4444', convEff>=0?'#10B981':'#EF4444', arpuEff>=0?'#10B981':'#EF4444', '#5A4BDA'], borderRadius:6 }] }, options:{ responsive:true, maintainAspectRatio:false, plugins:{legend:{display:false}} } });
 
-      // Overview Triggers
       const mTrigs = catData.triggers.filter(t=>t.month===m);
       const tagCls = t => t==='Postponement'?'bg-rose-500/15 text-rose-600':(t==='Notification'||t==='Result')?'bg-emerald-500/15 text-emerald-600':'bg-[#EEF0FF] text-[#5A4BDA]';
-      document.getElementById('ovTriggers').innerHTML = mTrigs.slice(0,4).map(t=>`<div class="p-2.5 rounded-xl border border-slate-200 dark:border-slate-700"><span class="px-1.5 py-0.5 rounded text-[10px] font-bold ${tagCls(t.tag)}">${t.tag}</span> <span class="font-semibold">${t.headline}</span></div>`).join('') || '<div class="opacity-60">No high-signal triggers for this month.</div>';
+      document.getElementById('ovTriggers').innerHTML = mTrigs.slice(0,6).map(t=>`<div class="p-2 rounded-xl border border-slate-200 dark:border-slate-700"><span class="px-1.5 py-0.5 rounded text-[10px] font-bold ${tagCls(t.tag)}">${t.tag}</span> <span class="font-semibold">${t.headline}</span></div>`).join('') || '<div class="opacity-60">No high-signal triggers logged for this month.</div>';
 
-      // Trend Chart
       const ms = catData.months;
       mkChart('trendChart', { type:'line', data:{ labels:ms, datasets:[
         { label:'Signups', data:ms.map(x=>sum(fAg(x), r=>r.s)), borderColor:'#5A4BDA', tension:0.25 },
         { label:'Leads', data:ms.map(x=>sum(fCost(x), r=>r.l)||sum(fLg(x), r=>r.l)), borderColor:'#10B981', borderDash:[5,4], tension:0.25 },
-        { label:'Txns', data:ms.map(x=>sum(fPa(x), r=>r.p2pp+r.p2pu+r.f2p+r.i2p)), borderColor:'#F59E0B', tension:0.25 },
       ]}, options:{ responsive:true, maintainAspectRatio:false } });
 
-      // WAR ROOM: Campaign ROI Scatter
-      const campMap = {};
-      lgCur.forEach(r=>{ const k=r.camp; if(!campMap[k]) campMap[k]={l:0, cv:0}; campMap[k].l+=r.l; campMap[k].cv+=r.cv; });
+      // STAGE 2: CALLING & BOTTLENECKS
+      const campMap = {}; lgCur.forEach(r=>{ if(!campMap[r.camp]) campMap[r.camp]={l:0,cv:0}; campMap[r.camp].l+=r.l; campMap[r.camp].cv+=r.cv; });
       const campPts = Object.entries(campMap).filter(([,v])=>v.l>0).map(([k,v])=>({ x:v.l, y:+((v.cv/v.l)*100).toFixed(2), label:k }));
       mkChart('campScatterChart', { type:'scatter', data:{ datasets:[{ label:'Campaigns', data:campPts, backgroundColor:'#5A4BDA', pointRadius:6 }] }, options:{ responsive:true, maintainAspectRatio:false, plugins:{ tooltip:{ callbacks:{ label:c=>`${c.raw.label}: ${c.raw.x} leads, ${c.raw.y}% conv` } } }, scales:{ x:{title:{display:true,text:'Leads'}}, y:{title:{display:true,text:'Conv %'}} } } });
 
-      // WAR ROOM: FRT Decay
-      const frtCur = catData.frt_facts.filter(r=>r.m===m && (ldrF==='ALL'||r.ldr===ldrF));
-      const frtMap = {};
+      const frtCur = catData.frt_facts.filter(r=>r.m===m && (ldrF==='ALL'||r.ldr===ldrF)), frtMap = {};
       frtCur.forEach(r=>{ if(!frtMap[r.bkt]) frtMap[r.bkt]={d:0,cn:0,cv:0}; frtMap[r.bkt].d+=r.d; frtMap[r.bkt].cn+=r.cn; frtMap[r.bkt].cv+=r.cv; });
       const fBkts = Object.keys(frtMap);
       mkChart('frtDecayChart', { type:'bar', data:{ labels:fBkts, datasets:[
@@ -397,7 +401,6 @@
         { label:'Conv %', data:fBkts.map(k=>frtMap[k].d>0?+((frtMap[k].cv/frtMap[k].d)*100).toFixed(2):0), backgroundColor:'#10B981' },
       ]}, options:{ responsive:true, maintainAspectRatio:false } });
 
-      // WAR ROOM: Leader Leaderboard
       const ldrMap = {};
       catData.leadgen_facts.filter(r=>r.m===m && (srcF==='ALL'||r.src===srcF)).forEach(r=>{
         if(!ldrMap[r.ldr]) ldrMap[r.ldr]={l:0,d:0,cn:0,q:0,cv:0};
@@ -405,17 +408,27 @@
       });
       document.getElementById('leaderTableBody').innerHTML = Object.entries(ldrMap).sort((a,b)=>b[1].cv-a[1].cv).map(([k,v])=>`
         <tr class="border-b border-slate-200 dark:border-slate-800">
-          <td class="py-2 pr-3 font-bold">${k}</td>
-          <td class="py-2 px-2 text-right">${v.l.toLocaleString()}</td>
-          <td class="py-2 px-2 text-right">${v.d.toLocaleString()}</td>
-          <td class="py-2 px-2 text-right">${v.cn.toLocaleString()}</td>
+          <td class="py-2 pr-3 font-bold">${k}</td><td class="py-2 px-2 text-right">${v.l.toLocaleString()}</td>
+          <td class="py-2 px-2 text-right">${v.d.toLocaleString()}</td><td class="py-2 px-2 text-right">${v.cn.toLocaleString()}</td>
           <td class="py-2 px-2 text-right font-semibold">${v.d>0?((v.cn/v.d)*100).toFixed(1):'0.0'}%</td>
-          <td class="py-2 px-2 text-right">${v.q.toLocaleString()}</td>
-          <td class="py-2 px-2 text-right font-bold text-[#5A4BDA]">${v.cv.toLocaleString()}</td>
+          <td class="py-2 px-2 text-right">${v.q.toLocaleString()}</td><td class="py-2 px-2 text-right font-bold text-[#5A4BDA]">${v.cv.toLocaleString()}</td>
           <td class="py-2 pl-2 text-right font-bold text-emerald-500">${v.l>0?((v.cv/v.l)*100).toFixed(2):'0.00'}%</td>
-        </tr>`).join('') || '<tr><td colspan="8" class="py-4 text-center opacity-50">No leadgen rows for selected filters.</td></tr>';
+        </tr>`).join('') || '<tr><td colspan="8" class="py-4 text-center opacity-50">No leadgen rows.</td></tr>';
 
-      // WAR ROOM: Non-Signup Leaky Bucket & Attribution
+      const days = ['Mon','Tue','Wed','Thu','Fri','Sat','Sun'], cellMap = {}; let maxCr = 1;
+      catData.inflow_matrix.forEach(c=>{ cellMap[`${c.day}_${c.hr}`]=c; if(c.cr>maxCr) maxCr=c.cr; });
+      let hm = '<div class="grid grid-cols-[50px_repeat(24,minmax(0,1fr))] gap-0.5 text-[9px]"><div></div>';
+      for(let h=0;h<24;h++) hm += `<div class="text-center opacity-60">${h}</div>`;
+      days.forEach(dy=>{
+        hm += `<div class="font-bold flex items-center">${dy}</div>`;
+        for(let h=0;h<24;h++){
+          const c = cellMap[`${dy}_${h}`] || {cr:0,cn:0,cv:0}, op = c.cr>0 ? Math.max(0.12, c.cr/maxCr).toFixed(2) : 0;
+          hm += `<div title="${dy} ${h}:00 — Created:${c.cr}, Conn:${c.cn}, Conv:${c.cv}" class="h-6 rounded" style="background:${op>0?`rgba(90,75,218,${op})`:'rgba(148,163,184,0.12)'}"></div>`;
+        }
+      });
+      document.getElementById('inflowHeatmap').innerHTML = hm + '</div>';
+
+      // STAGE 3: LEAKS & ATTRIBUTION
       const nsCur = catData.nonsignup_facts.filter(r=>r.m===m && (srcF==='ALL'||r.src===srcF));
       mkChart('nsSourceChart', { type:'bar', data:{ labels:nsCur.map(r=>r.src), datasets:[
         { label:'7D Signup', data:nsCur.map(r=>r.s7), backgroundColor:'#10B981' },
@@ -425,28 +438,40 @@
       const attrCur = catData.attr_facts.filter(r=>r.m===m).sort((a,b)=>b.l-a.l).slice(0,10);
       mkChart('attrChart', { type:'bar', data:{ labels:attrCur.map(r=>r.src), datasets:[ {label:'Leads', data:attrCur.map(r=>r.l), backgroundColor:'#5A4BDA'}, {label:'Conv', data:attrCur.map(r=>r.cv), backgroundColor:'#10B981'} ]}, options:{ indexAxis:'y', responsive:true, maintainAspectRatio:false } });
 
-      // WAR ROOM: 7x24 Inflow Heatmap
-      const days = ['Mon','Tue','Wed','Thu','Fri','Sat','Sun'];
-      const cellMap = {}; let maxCr = 1;
-      catData.inflow_matrix.forEach(c=>{ const k=`${c.day}_${c.hr}`; cellMap[k]=c; if(c.cr>maxCr) maxCr=c.cr; });
-      let hm = '<div class="grid grid-cols-[50px_repeat(24,minmax(0,1fr))] gap-0.5 text-[9px]"><div></div>';
-      for(let h=0;h<24;h++) hm += `<div class="text-center opacity-60">${h}</div>`;
-      days.forEach(dy=>{
-        hm += `<div class="font-bold flex items-center">${dy}</div>`;
-        for(let h=0;h<24;h++){
-          const c = cellMap[`${dy}_${h}`] || {cr:0,cn:0,cv:0};
-          const op = c.cr>0 ? Math.max(0.12, c.cr/maxCr).toFixed(2) : 0;
-          hm += `<div title="${dy} ${h}:00 — Created:${c.cr}, Conn:${c.cn}, Conv:${c.cv}" class="h-6 rounded" style="background:${op>0?`rgba(90,75,218,${op})`:'rgba(148,163,184,0.12)'}"></div>`;
-        }
-      });
-      hm += '</div>';
-      document.getElementById('inflowHeatmap').innerHTML = hm;
+      const cardHtml = t => `<div class="rounded-xl border border-slate-300 dark:border-slate-700 p-3 space-y-1">
+        <div class="flex items-start justify-between gap-2"><span class="font-bold">${t.headline}</span><span class="shrink-0 px-2 py-0.5 rounded-full text-[10px] font-bold ${tagCls(t.tag)}">${t.tag} • ${t.month}</span></div>
+        <div class="flex justify-between text-[11px] opacity-75"><span>${t.source} • ${t.date}</span>${t.url?.startsWith('http')?`<a href="${t.url}" target="_blank" class="text-[#5A4BDA] font-semibold hover:underline">Read ↗</a>`:''}</div>
+      </div>`;
+      document.getElementById('allTriggersList').innerHTML = catData.triggers.slice().reverse().map(cardHtml).join('') || '<div class="opacity-60">No triggers found.</div>';
 
-      // COHORTS: D0->D720 Curve & LTV
+      // STAGE 4: AUDIENCE PERSONA
+      const sfMap = {}; mauCur.forEach(r=>{ sfMap[r.sf]=(sfMap[r.sf]||0)+r.mau; });
+      const sfArr = Object.entries(sfMap).sort((a,b)=>b[1]-a[1]).slice(0,8);
+      document.getElementById('personaHeadline').innerHTML =
+        `<strong>Ideal Audience Snapshot (${m}):</strong> Top landing surface is <strong>${sfArr[0]?.[0] || '—'}</strong> • <strong>${(mSame+mDiff)>0?((mDiff/(mSame+mDiff))*100).toFixed(1):'0.0'}%</strong> of active users come from adjacent exam cohorts (cross-pollination).`;
+
+      const ocTot = sum(mauCur, r=>r.oc) || 1;
+      const segs = [
+        { k:'New Signup', m:sum(mauCur,r=>r.new), c:sum(mauCur,r=>r.o_new) },
+        { k:'Current AY Paid', m:sum(mauCur,r=>r.cp), c:sum(mauCur,r=>r.o_cp) },
+        { k:'Prev AY Paid', m:sum(mauCur,r=>r.pp), c:sum(mauCur,r=>r.o_pp) },
+        { k:'Non-Paid', m:sum(mauCur,r=>r.np), c:sum(mauCur,r=>r.o_np) },
+      ];
+      mkChart('mauSegMatrixChart', { type:'bar', data:{ labels:segs.map(s=>s.k), datasets:[
+        { label:'MAU Share %', data:segs.map(s=>mTot>0?+((s.m/mTot)*100).toFixed(1):0), backgroundColor:'#5A4BDA' },
+        { label:'Conversion Share %', data:segs.map(s=>+((s.c/ocTot)*100).toFixed(1)), backgroundColor:'#10B981' },
+      ]}, options:{ responsive:true, maintainAspectRatio:false } });
+      mkChart('mauCrossDonut', { type:'doughnut', data:{ labels:['Same Cohort','Different Cohort'], datasets:[{ data:[mSame, mDiff], backgroundColor:['#5A4BDA','#10B981'], borderWidth:0 }] }, options:{ responsive:true, maintainAspectRatio:false, cutout:'62%' } });
+      mkChart('mauSurfaceChart', { type:'bar', data:{ labels:sfArr.map(x=>x[0]), datasets:[{ data:sfArr.map(x=>x[1]), backgroundColor:'#5A4BDA', borderRadius:4 }] }, options:{ indexAxis:'y', responsive:true, maintainAspectRatio:false, plugins:{legend:{display:false}} } });
+      const frMap = {}; catData.mau_freq_facts.filter(r=>r.m===m).forEach(r=>{ frMap[r.bkt]=(frMap[r.bkt]||0)+r.mau; });
+      const frKeys = Object.keys(frMap).sort();
+      mkChart('mauFreqChart', { type:'bar', data:{ labels:frKeys, datasets:[{ data:frKeys.map(k=>frMap[k]), backgroundColor:'#10B981', borderRadius:4 }] }, options:{ responsive:true, maintainAspectRatio:false, plugins:{legend:{display:false}} } });
+      const agArr = catData.mau_age_facts.filter(r=>r.m===m);
+      mkChart('mauAgeChart', { type:'bar', data:{ labels:agArr.map(x=>x.age), datasets:[{ data:agArr.map(x=>x.u), backgroundColor:'#818CF8', borderRadius:4 }] }, options:{ responsive:true, maintainAspectRatio:false, plugins:{legend:{display:false}} } });
+
+      // STAGE 5: COHORTS & PARINAM
       const cl = catData.cohort_labels;
-      const totP = cl.map((_,i)=>sum(agCur, r=>r.cp[i]||0));
-      const totS = cl.map((_,i)=>sum(agCur, r=>r.cs[i]||0));
-      const totR = cl.map((_,i)=>sum(agCur, r=>r.cr[i]||0));
+      const totP = cl.map((_,i)=>sum(agCur, r=>r.cp[i]||0)), totS = cl.map((_,i)=>sum(agCur, r=>r.cs[i]||0)), totR = cl.map((_,i)=>sum(agCur, r=>r.cr[i]||0));
       mkChart('cohortConvChart', { type:'line', data:{ labels:cl, datasets:[
         { label:'Overall Conv %', data:totP.map(v=>sCur>0?+((v/sCur)*100).toFixed(2):0), borderColor:'#5A4BDA', tension:0.25 },
         { label:'Same-Cohort Conv %', data:totS.map(v=>sCur>0?+((v/sCur)*100).toFixed(2):0), borderColor:'#10B981', borderDash:[4,4], tension:0.25 },
@@ -462,39 +487,6 @@
         { label:'Unique Users', data:ms.map(x=>sum(catData.buynow_facts.filter(r=>r.m===x), r=>r.uniq)), borderColor:'#5A4BDA', tension:0.25 },
         { label:'Total Clicks', data:ms.map(x=>sum(catData.buynow_facts.filter(r=>r.m===x), r=>r.tot)), borderColor:'#F59E0B', borderDash:[4,4], tension:0.25 },
       ]}, options:{ responsive:true, maintainAspectRatio:false } });
-
-      // MAU Matrix & Cross-Poll
-      const ocTot = sum(mauCur, r=>r.oc) || 1;
-      const segs = [
-        { k:'New Signup', m:sum(mauCur,r=>r.new), c:sum(mauCur,r=>r.o_new) },
-        { k:'Current AY Paid', m:sum(mauCur,r=>r.cp), c:sum(mauCur,r=>r.o_cp) },
-        { k:'Prev AY Paid', m:sum(mauCur,r=>r.pp), c:sum(mauCur,r=>r.o_pp) },
-        { k:'Non-Paid', m:sum(mauCur,r=>r.np), c:sum(mauCur,r=>r.o_np) },
-      ];
-      mkChart('mauSegMatrixChart', { type:'bar', data:{ labels:segs.map(s=>s.k), datasets:[
-        { label:'MAU Share %', data:segs.map(s=>mTot>0?+((s.m/mTot)*100).toFixed(1):0), backgroundColor:'#5A4BDA' },
-        { label:'Conversion Share %', data:segs.map(s=>+((s.c/ocTot)*100).toFixed(1)), backgroundColor:'#10B981' },
-      ]}, options:{ responsive:true, maintainAspectRatio:false } });
-      mkChart('mauCrossDonut', { type:'doughnut', data:{ labels:['Same Cohort','Different Cohort'], datasets:[{ data:[mSame, mDiff], backgroundColor:['#5A4BDA','#10B981'], borderWidth:0 }] }, options:{ responsive:true, maintainAspectRatio:false, cutout:'62%' } });
-
-      const sfMap = {}; mauCur.forEach(r=>{ sfMap[r.sf]=(sfMap[r.sf]||0)+r.mau; });
-      const sfArr = Object.entries(sfMap).sort((a,b)=>b[1]-a[1]).slice(0,8);
-      mkChart('mauSurfaceChart', { type:'bar', data:{ labels:sfArr.map(x=>x[0]), datasets:[{ data:sfArr.map(x=>x[1]), backgroundColor:'#5A4BDA', borderRadius:4 }] }, options:{ indexAxis:'y', responsive:true, maintainAspectRatio:false, plugins:{legend:{display:false}} } });
-
-      const frMap = {}; catData.mau_freq_facts.filter(r=>r.m===m).forEach(r=>{ frMap[r.bkt]=(frMap[r.bkt]||0)+r.mau; });
-      const frKeys = Object.keys(frMap).sort();
-      mkChart('mauFreqChart', { type:'bar', data:{ labels:frKeys, datasets:[{ data:frKeys.map(k=>frMap[k]), backgroundColor:'#10B981', borderRadius:4 }] }, options:{ responsive:true, maintainAspectRatio:false, plugins:{legend:{display:false}} } });
-
-      const agArr = catData.mau_age_facts.filter(r=>r.m===m);
-      mkChart('mauAgeChart', { type:'bar', data:{ labels:agArr.map(x=>x.age), datasets:[{ data:agArr.map(x=>x.u), backgroundColor:'#818CF8', borderRadius:4 }] }, options:{ responsive:true, maintainAspectRatio:false, plugins:{legend:{display:false}} } });
-
-      // TRIGGERS
-      const cardHtml = t => `<div class="rounded-xl border border-slate-300 dark:border-slate-700 p-3 space-y-1">
-        <div class="flex items-start justify-between gap-2"><span class="font-bold">${t.headline}</span><span class="shrink-0 px-2 py-0.5 rounded-full text-[10px] font-bold ${tagCls(t.tag)}">${t.tag} • ${t.month}</span></div>
-        <div class="flex justify-between text-[11px] opacity-75"><span>${t.source} • ${t.date}</span>${t.url?.startsWith('http')?`<a href="${t.url}" target="_blank" class="text-[#5A4BDA] font-semibold hover:underline">Read ↗</a>`:''}</div>
-      </div>`;
-      document.getElementById('triggersList').innerHTML = mTrigs.map(cardHtml).join('') || '<div class="opacity-60">No triggers for this month.</div>';
-      document.getElementById('allTriggersList').innerHTML = catData.triggers.slice().reverse().map(cardHtml).join('') || '<div class="opacity-60">No triggers found.</div>';
     }
 
     window.addEventListener('DOMContentLoaded', initAuth);
