@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0" />
-  <title>Sarvagya — Guided Category Narrative Engine</title>
+  <title>Sarvagya — Causal Storytelling Engine</title>
   <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
   <script src="https://cdn.jsdelivr.net/npm/chart.js@4.6.2/dist/chart.umd.min.js"></script>
   <script src="https://accounts.google.com/gsi/client" async defer></script>
@@ -21,7 +21,6 @@
     .chap-link:hover, .chap-link.active { background:var(--accent-soft); color:var(--accent); font-weight:700; }
     .badge-cov { font-size:10px; font-weight:700; padding:2px 8px; border-radius:999px; background:var(--accent-soft); color:var(--accent); }
 
-    /* Collapsible Left Sidebar */
     #appSidebar { width:var(--sb-w); background:var(--card); border-right:1.5px solid var(--border); transition:width 0.2s ease, transform 0.22s ease; }
     @media (min-width:1024px) {
       #appSidebar.collapsed { width:68px; }
@@ -35,40 +34,38 @@
       #appSidebar.mobile-open { transform:translateX(0); }
     }
 
-    /* Guided Voice Tour Spotlight + Magnifier */
-    #tourDimmer {
-      position:fixed; inset:0; z-index:55; pointer-events:none;
-      background:rgba(11,14,20,0.52); opacity:0; transition:opacity 0.35s ease;
-    }
+    #tourDimmer { position:fixed; inset:0; z-index:55; pointer-events:none; background:rgba(11,14,20,0.52); opacity:0; transition:opacity 0.35s ease; }
     body.tour-active #tourDimmer { opacity:1; }
     .tour-spotlight {
-      position:relative !important;
-      z-index:60 !important;
+      position:relative !important; z-index:60 !important;
       border-color:var(--accent) !important;
       box-shadow:0 0 0 4px rgba(90,75,218,0.32), 0 24px 60px rgba(0,0,0,0.38) !important;
-      transform:scale(1.022) !important;
+      transform:scale(1.018) !important;
     }
     #tourCaptionBar {
-      position:fixed; left:50%; bottom:18px; transform:translate(-50%, 140%);
-      width:min(760px, calc(100vw - 24px)); z-index:70;
-      background:rgba(20,23,31,0.96); color:#fff;
+      position:fixed; left:50%; bottom:16px; transform:translate(-50%, 145%);
+      width:min(820px, calc(100vw - 20px)); z-index:70;
+      background:rgba(18,21,29,0.97); color:#fff;
       backdrop-filter:blur(18px); border:1px solid rgba(255,255,255,0.18);
       border-radius:18px; padding:14px 18px;
-      box-shadow:0 20px 60px rgba(0,0,0,0.45);
+      box-shadow:0 20px 60px rgba(0,0,0,0.50);
       transition:transform 0.35s cubic-bezier(.22,1,.36,1);
     }
     body.tour-active #tourCaptionBar { transform:translate(-50%, 0); }
+    .scrubber-dot { padding:3px 9px; border-radius:999px; font-size:10px; font-weight:700; cursor:pointer; background:rgba(255,255,255,0.10); color:#CBD5E1; transition:all .15s; white-space:nowrap; }
+    .scrubber-dot:hover { background:rgba(255,255,255,0.22); color:#fff; }
+    .scrubber-dot.done { background:rgba(129,140,248,0.35); color:#E0E7FF; }
+    .scrubber-dot.active { background:#5A4BDA; color:#fff; box-shadow:0 0 0 2px rgba(129,140,248,0.55); }
   </style>
 </head>
 <body class="min-h-screen">
 
-  <!-- @PW.LIVE GOOGLE SSO GATE -->
   <div id="authGateOverlay" class="fixed inset-0 z-50 bg-slate-950/85 backdrop-blur-xl flex items-center justify-center p-4">
     <div class="bg-white text-slate-900 rounded-3xl max-w-md w-full p-7 shadow-2xl border border-slate-300 text-center space-y-5">
       <div class="mx-auto w-12 h-12 rounded-2xl bg-[#14171F] text-white flex items-center justify-center font-black text-lg">S</div>
       <div>
         <span class="px-2.5 py-0.5 rounded-full bg-[#EEF0FF] text-[#5A4BDA] text-[10px] font-extrabold uppercase tracking-wider">PW Internal Intelligence</span>
-        <h2 class="text-xl font-extrabold mt-2">Sarvagya Narrative Engine</h2>
+        <h2 class="text-xl font-extrabold mt-2">Sarvagya Storytelling Engine</h2>
         <p class="text-xs text-slate-500 mt-1">Sign in with your <strong>@pw.live</strong> Google Workspace account.</p>
       </div>
       <div id="authErrorBox" class="hidden rounded-2xl bg-rose-50 border border-rose-200 p-3 text-xs text-rose-800"></div>
@@ -76,41 +73,53 @@
     </div>
   </div>
 
-  <!-- MOBILE SIDEBAR BACKDROP -->
   <div id="mobileBackdrop" onclick="closeMobileSidebar()" class="fixed inset-0 z-40 bg-black/50 hidden lg:hidden"></div>
-
-  <!-- TOUR SPOTLIGHT DIMMER -->
   <div id="tourDimmer"></div>
 
-  <!-- FLOATING GUIDED VOICE TOUR BAR -->
+  <!-- CLICKABLE MEDIA-PLAYER BAR -->
   <div id="tourCaptionBar">
     <div class="flex items-start justify-between gap-3">
       <div class="min-w-0 flex-1 space-y-1">
-        <div class="flex items-center gap-2">
+        <div class="flex items-center gap-2 flex-wrap">
           <span id="tourStepBadge" class="px-2 py-0.5 rounded-full bg-[#5A4BDA] text-[10px] font-extrabold uppercase">Step 1 / 7</span>
-          <span id="tourStepTitle" class="text-xs font-extrabold text-indigo-200 truncate">State of the Category</span>
+          <span id="tourStepTitle" class="text-xs font-extrabold text-indigo-200 truncate">Why Numbers Moved</span>
         </div>
         <p id="tourCaptionText" class="text-xs sm:text-[13px] leading-relaxed text-slate-100"></p>
       </div>
-      <button onclick="stopTour()" class="shrink-0 w-7 h-7 rounded-full bg-white/10 hover:bg-white/20 text-xs font-bold cursor-pointer" title="Exit tour">✕</button>
+      <button onclick="stopTour()" class="shrink-0 w-7 h-7 rounded-full bg-white/10 hover:bg-white/20 text-xs font-bold cursor-pointer" title="Exit player">✕</button>
     </div>
-    <div class="mt-3 pt-2.5 border-t border-white/10 flex items-center justify-between gap-2">
-      <div class="flex-1 h-1.5 rounded-full bg-white/15 overflow-hidden">
+
+    <!-- Clickable Chapter Dots + Seek Bar -->
+    <div class="mt-3 space-y-2">
+      <div id="tourChapterDots" class="flex items-center gap-1.5 overflow-x-auto pb-0.5"></div>
+      <div id="tourSeekTrack" onclick="seekTourByClick(event)" class="h-2 rounded-full bg-white/15 cursor-pointer overflow-hidden" title="Click anywhere to jump">
         <div id="tourProgressBar" class="h-full bg-[#818CF8] transition-all duration-300" style="width:14%"></div>
       </div>
-      <div class="flex items-center gap-1.5 shrink-0">
+    </div>
+
+    <div class="mt-2.5 flex items-center justify-between gap-2 flex-wrap">
+      <div class="flex items-center gap-1.5 text-[11px] text-slate-300">
+        <label class="opacity-70">Speed:</label>
+        <select id="playerSpeedSelect" onchange="syncSpeed(this.value)" class="rounded-lg bg-white/10 border border-white/20 text-white px-2 py-0.5 text-[11px] font-bold cursor-pointer">
+          <option value="0.8">0.8×</option>
+          <option value="1" selected>1.0×</option>
+          <option value="1.15">1.15×</option>
+          <option value="1.3">1.3×</option>
+          <option value="1.5">1.5×</option>
+          <option value="1.75">1.75×</option>
+          <option value="2">2.0×</option>
+        </select>
+      </div>
+      <div class="flex items-center gap-1.5">
         <button onclick="tourPrev()" class="px-2.5 py-1 rounded-full bg-white/10 hover:bg-white/20 text-[11px] font-bold cursor-pointer">‹ Prev</button>
-        <button id="tourPauseBtn" onclick="tourTogglePause()" class="px-3 py-1 rounded-full bg-[#5A4BDA] hover:bg-indigo-500 text-[11px] font-bold cursor-pointer">Pause</button>
+        <button id="tourPauseBtn" onclick="tourTogglePause()" class="px-3.5 py-1 rounded-full bg-[#5A4BDA] hover:bg-indigo-500 text-[11px] font-bold cursor-pointer">Pause</button>
         <button onclick="tourNext()" class="px-2.5 py-1 rounded-full bg-white/10 hover:bg-white/20 text-[11px] font-bold cursor-pointer">Next ›</button>
       </div>
     </div>
   </div>
 
-  <!-- PROTECTED APP SHELL WITH COLLAPSIBLE LEFT SIDEBAR -->
   <div id="appShell" class="hidden min-h-screen">
-
     <aside id="appSidebar" class="fixed top-0 bottom-0 left-0 z-40 flex flex-col">
-      <!-- Brand Header -->
       <div class="h-14 px-3.5 border-b border-slate-200 dark:border-slate-800 flex items-center justify-between gap-2 sb-center">
         <div class="flex items-center gap-2.5 min-w-0">
           <div class="w-8 h-8 rounded-xl bg-[#14171F] text-white flex items-center justify-center font-black text-xs shrink-0">S</div>
@@ -119,26 +128,22 @@
             <div id="freshnessSub" class="text-[10px] font-bold text-emerald-600 truncate">● Live</div>
           </div>
         </div>
-        <button type="button" onclick="toggleSidebarCollapse()" class="hidden lg:inline-flex w-7 h-7 rounded-lg border border-slate-300 dark:border-slate-700 items-center justify-center text-xs cursor-pointer shrink-0 sb-hide" title="Collapse sidebar">‹</button>
+        <button type="button" onclick="toggleSidebarCollapse()" class="hidden lg:inline-flex w-7 h-7 rounded-lg border border-slate-300 dark:border-slate-700 items-center justify-center text-xs cursor-pointer shrink-0 sb-hide">‹</button>
         <button type="button" onclick="closeMobileSidebar()" class="lg:hidden w-7 h-7 rounded-lg border border-slate-300 flex items-center justify-center text-xs cursor-pointer">✕</button>
       </div>
 
-      <!-- Scrollable Controls + Nav -->
       <div class="flex-1 overflow-y-auto p-3 space-y-4">
-        <button type="button" onclick="toggleSidebarCollapse()" id="railExpandBtn" style="display:none;" class="w-full h-8 rounded-lg border border-slate-300 dark:border-slate-700 items-center justify-center text-sm cursor-pointer" title="Expand sidebar">›</button>
+        <button type="button" onclick="toggleSidebarCollapse()" id="railExpandBtn" style="display:none;" class="w-full h-8 rounded-lg border border-slate-300 dark:border-slate-700 items-center justify-center text-sm cursor-pointer">›</button>
 
-        <!-- Primary Action: Guided Voice Tour -->
-        <button type="button" onclick="startTour()" class="w-full flex items-center justify-center gap-2 sb-center py-2.5 px-3 rounded-xl bg-[#5A4BDA] hover:bg-indigo-600 text-white text-xs font-extrabold shadow-sm cursor-pointer transition" title="Play Guided Voice Briefing">
-          <span>▶</span><span class="sb-hide">Play Guided Briefing</span>
+        <button type="button" onclick="startTour()" class="w-full flex items-center justify-center gap-2 sb-center py-2.5 px-3 rounded-xl bg-[#5A4BDA] hover:bg-indigo-600 text-white text-xs font-extrabold shadow-sm cursor-pointer transition">
+          <span>▶</span><span class="sb-hide">Play Causal Briefing</span>
         </button>
 
-        <!-- Control 1: Category -->
         <div class="sb-hide space-y-1">
           <label class="text-[10px] font-extrabold uppercase tracking-wider opacity-60 px-1">Category</label>
           <select id="categorySelect" class="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-transparent px-3 py-2 text-xs font-extrabold text-[#5A4BDA]"></select>
         </div>
 
-        <!-- Control 2: Time Lens -->
         <div class="sb-hide space-y-1.5">
           <label class="text-[10px] font-extrabold uppercase tracking-wider opacity-60 px-1">Time Lens</label>
           <div class="grid grid-cols-2 gap-1 bg-slate-100 dark:bg-slate-800/80 p-1 rounded-xl border border-slate-200 dark:border-slate-700">
@@ -150,50 +155,59 @@
           <div id="subLensControls" class="hidden pt-1 flex items-center gap-1.5 text-xs"></div>
         </div>
 
-        <!-- Chapter Jump Links -->
         <nav class="space-y-1 pt-2 border-t border-slate-200 dark:border-slate-800">
           <div class="sb-hide text-[10px] font-extrabold uppercase tracking-wider opacity-60 px-1 pb-0.5">Story Chapters</div>
-          <a href="#ch1" onclick="closeMobileSidebar()" class="chap-link sb-center" title="1. State of Category"><span>📊</span><span class="sb-hide truncate">1. State of Category</span></a>
-          <a href="#ch2" onclick="closeMobileSidebar()" class="chap-link sb-center" title="2. Exam Cycles & Triggers"><span>📅</span><span class="sb-hide truncate">2. Exam Cycles & Triggers</span></a>
-          <a href="#ch3" onclick="closeMobileSidebar()" class="chap-link sb-center" title="3. Calling & Leak Autopsy"><span>📞</span><span class="sb-hide truncate">3. Calling & Leak Autopsy</span></a>
-          <a href="#ch4" onclick="closeMobileSidebar()" class="chap-link sb-center" title="4. Ideal Audience Persona"><span>👥</span><span class="sb-hide truncate">4. Ideal Audience Persona</span></a>
-          <a href="#ch5" onclick="closeMobileSidebar()" class="chap-link sb-center" title="5. Revenue Quality & Cohorts"><span>💰</span><span class="sb-hide truncate">5. Revenue Quality</span></a>
-          <a href="#ch6" onclick="closeMobileSidebar()" class="chap-link sb-center" title="6. 2027 Revenue Forecast"><span>🔮</span><span class="sb-hide truncate">6. 2027 Forecast</span></a>
+          <a href="#ch1" onclick="closeMobileSidebar()" class="chap-link sb-center"><span>📊</span><span class="sb-hide truncate">1. State of Category</span></a>
+          <a href="#ch2" onclick="closeMobileSidebar()" class="chap-link sb-center"><span>📅</span><span class="sb-hide truncate">2. Exam Cycles &amp; Triggers</span></a>
+          <a href="#ch3" onclick="closeMobileSidebar()" class="chap-link sb-center"><span>📞</span><span class="sb-hide truncate">3. Calling &amp; Leak Autopsy</span></a>
+          <a href="#ch4" onclick="closeMobileSidebar()" class="chap-link sb-center"><span>👥</span><span class="sb-hide truncate">4. Ideal Audience Persona</span></a>
+          <a href="#ch5" onclick="closeMobileSidebar()" class="chap-link sb-center"><span>💰</span><span class="sb-hide truncate">5. Revenue Quality</span></a>
+          <a href="#ch6" onclick="closeMobileSidebar()" class="chap-link sb-center"><span>🔮</span><span class="sb-hide truncate">6. 2027 Forecast</span></a>
         </nav>
       </div>
 
-      <!-- Footer Actions -->
       <div class="p-3 border-t border-slate-200 dark:border-slate-800 space-y-2">
         <button type="button" onclick="copyExecutiveMemo()" class="sb-hide w-full py-2 rounded-xl border border-slate-300 dark:border-slate-700 text-xs font-bold cursor-pointer hover:border-[#5A4BDA]">Copy Executive Memo</button>
         <div class="flex items-center gap-1.5 sb-center">
-          <button type="button" onclick="toggleTheme()" class="flex-1 py-2 rounded-xl border border-slate-300 dark:border-slate-700 text-xs font-semibold cursor-pointer" title="Dark / Light">🌓</button>
+          <button type="button" onclick="toggleTheme()" class="flex-1 py-2 rounded-xl border border-slate-300 dark:border-slate-700 text-xs font-semibold cursor-pointer">🌓</button>
           <a id="sheetLink" href="#" target="_blank" class="sb-hide flex-[2] text-center py-2 rounded-xl bg-[#14171F] text-white text-xs font-bold">Sheet ↗</a>
           <button type="button" onclick="logout()" class="sb-hide px-2.5 py-2 rounded-xl border border-slate-300 dark:border-slate-700 text-[11px] font-bold cursor-pointer">Exit</button>
         </div>
       </div>
     </aside>
 
-    <!-- MAIN CONTENT COLUMN -->
     <div id="mainColumn" class="min-h-screen flex flex-col">
-
-      <!-- Minimal Top Bar -->
-      <header class="sticky top-0 z-30 h-14 px-4 sm:px-6 backdrop-blur-xl bg-white/90 dark:bg-[#0E121A]/90 border-b border-slate-200 dark:border-slate-800 flex items-center justify-between gap-3">
+      <!-- TOP BAR WITH VOICE PICKER & SPEED PICKER -->
+      <header class="sticky top-0 z-30 min-h-14 py-2 px-4 sm:px-6 backdrop-blur-xl bg-white/90 dark:bg-[#0E121A]/90 border-b border-slate-200 dark:border-slate-800 flex flex-wrap items-center justify-between gap-2.5">
         <div class="flex items-center gap-3 min-w-0">
           <button type="button" onclick="openMobileSidebar()" class="lg:hidden w-9 h-9 rounded-xl border border-slate-300 dark:border-slate-700 flex items-center justify-center text-base cursor-pointer">☰</button>
           <div class="min-w-0">
-            <h1 id="topbarTitle" class="text-sm sm:text-base font-black truncate">Category Narrative Memo</h1>
+            <h1 id="topbarTitle" class="text-sm sm:text-base font-black truncate">Category Causal Story</h1>
             <p id="topbarSub" class="text-[11px] opacity-65 truncate">Full Story</p>
           </div>
         </div>
-        <button type="button" onclick="startTour()" class="shrink-0 inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-[#14171F] dark:bg-[#5A4BDA] text-white text-xs font-bold cursor-pointer">
-          <span>▶</span><span class="hidden sm:inline">Narrate &amp; Guide</span>
-        </button>
+        <div class="flex items-center gap-2 flex-wrap">
+          <select id="voiceSelect" onchange="onVoiceChange(this.value)" title="Select narrator voice" class="max-w-[160px] sm:max-w-[200px] rounded-full border border-slate-300 dark:border-slate-700 bg-transparent px-3 py-1 text-[11px] font-semibold cursor-pointer">
+            <option value="">Auto Voice</option>
+          </select>
+          <select id="speedSelect" onchange="syncSpeed(this.value)" title="Playback speed" class="rounded-full border border-slate-300 dark:border-slate-700 bg-transparent px-2.5 py-1 text-[11px] font-bold cursor-pointer">
+            <option value="0.8">0.8×</option>
+            <option value="1" selected>1.0×</option>
+            <option value="1.15">1.15×</option>
+            <option value="1.3">1.3×</option>
+            <option value="1.5">1.5×</option>
+            <option value="1.75">1.75×</option>
+            <option value="2">2.0×</option>
+          </select>
+          <button type="button" onclick="startTour()" class="shrink-0 inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-[#14171F] dark:bg-[#5A4BDA] text-white text-xs font-bold cursor-pointer">
+            <span>▶</span><span>Narrate &amp; Guide</span>
+          </button>
+        </div>
       </header>
 
-      <!-- VERTICAL STORYTELLING BODY -->
-      <main class="flex-1 max-w-[1220px] w-full mx-auto px-4 sm:px-6 py-7 space-y-12 pb-28">
+      <main class="flex-1 max-w-[1220px] w-full mx-auto px-4 sm:px-6 py-7 space-y-12 pb-36">
 
-        <!-- ==================== CHAPTER 1 ==================== -->
+        <!-- CHAPTER 1 -->
         <section id="ch1" class="scroll-mt-20 space-y-5">
           <div class="flex flex-wrap items-baseline justify-between gap-2">
             <div>
@@ -213,8 +227,11 @@
 
           <div class="grid grid-cols-1 lg:grid-cols-3 gap-4">
             <div id="spot-ch1-arc" class="card p-5 lg:col-span-2">
-              <h3 id="ch1MainChartTitle" class="text-sm font-extrabold mb-1">Paid vs. Organic Signups &amp; D30 Revenue Arc</h3>
-              <p class="text-[11px] opacity-65 mb-3">Shows whether top-of-funnel shifts came from Paid spend or Organic market demand.</p>
+              <div class="flex items-center justify-between flex-wrap gap-2 mb-1">
+                <h3 id="ch1MainChartTitle" class="text-sm font-extrabold">Paid vs. Organic Signups &amp; D30 Revenue Arc</h3>
+                <span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-indigo-500/15 text-[#5A4BDA]">Shaded = Notification Surge</span>
+              </div>
+              <p class="text-[11px] opacity-65 mb-3">Shaded bands mark verified notification-surge months so you can visually link spikes directly to exam cycles.</p>
               <div class="h-72"><canvas id="ch1ArcChart"></canvas></div>
             </div>
             <div class="card p-5">
@@ -225,11 +242,11 @@
           </div>
         </section>
 
-        <!-- ==================== CHAPTER 2 ==================== -->
+        <!-- CHAPTER 2 -->
         <section id="ch2" class="scroll-mt-20 space-y-5 pt-4 border-t border-slate-200 dark:border-slate-800">
           <div class="flex flex-wrap items-baseline justify-between gap-2">
             <div>
-              <span class="text-[11px] font-extrabold uppercase tracking-widest text-[#5A4BDA]">Chapter 02 • Seasonality &amp; External Shocks</span>
+              <span class="text-[11px] font-extrabold uppercase tracking-widest text-[#5A4BDA]">Chapter 02 • Filtered Exam Cycles</span>
               <h2 class="text-2xl font-black tracking-tight mt-0.5">The Market Pulse — How Exam Triggers Drive Demand</h2>
             </div>
             <span id="covTriggers" class="badge-cov">Market_Triggers</span>
@@ -243,17 +260,18 @@
           <div class="grid grid-cols-1 lg:grid-cols-3 gap-4">
             <div id="spot-ch2-chart" class="card p-5 lg:col-span-2">
               <h3 class="text-sm font-extrabold mb-1">Average Monthly Performance by Exam Regime</h3>
-              <p class="text-[11px] opacity-65 mb-3">Benchmarks average Signups &amp; D30 Conversion % across Notification, Exam, Result/Calendar, Disruption, and Quiet months.</p>
+              <p class="text-[11px] opacity-65 mb-3">Built from strictly filtered category-relevant headlines (Banking/unrelated exams excluded).</p>
               <div class="h-64"><canvas id="ch2RegimeChart"></canvas></div>
+              <div id="ch2RegimeMonths" class="mt-3 grid grid-cols-1 sm:grid-cols-2 gap-2 text-[11px]"></div>
             </div>
             <div class="card p-5 flex flex-col">
-              <h3 class="text-sm font-extrabold mb-2">High-Signal Market Events</h3>
-              <div id="ch2TriggersFeed" class="space-y-2 text-xs overflow-y-auto max-h-64 pr-1"></div>
+              <h3 class="text-sm font-extrabold mb-2">Verified High-Signal Market Events</h3>
+              <div id="ch2TriggersFeed" class="space-y-2 text-xs overflow-y-auto max-h-80 pr-1"></div>
             </div>
           </div>
         </section>
 
-        <!-- ==================== CHAPTER 3 ==================== -->
+        <!-- CHAPTER 3 -->
         <section id="ch3" class="scroll-mt-20 space-y-5 pt-4 border-t border-slate-200 dark:border-slate-800">
           <div class="flex flex-wrap items-baseline justify-between gap-2">
             <div>
@@ -272,43 +290,33 @@
           <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
             <div id="spot-ch3-dial" class="card p-5">
               <h3 class="text-sm font-extrabold mb-1">Lead Volume vs. Dial Rate % &amp; Connect Rate %</h3>
-              <p class="text-[11px] opacity-65 mb-3">Spots months where Leadgen surged while calling coverage broke down.</p>
               <div class="h-64"><canvas id="ch3DialGapChart"></canvas></div>
             </div>
             <div class="card p-5">
               <h3 class="text-sm font-extrabold mb-1">Speed-to-Lead Decay (FRT Buckets)</h3>
-              <p class="text-[11px] opacity-65 mb-3">Connect % and Conversion % across response-time buckets.</p>
               <div class="h-64"><canvas id="ch3FrtChart"></canvas></div>
             </div>
           </div>
 
           <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
             <div class="card p-5">
-              <div class="flex items-center justify-between mb-1">
-                <h3 class="text-sm font-extrabold">Non-Signup Leaky Bucket by Source</h3>
-                <span id="covNonSignup" class="badge-cov"></span>
-              </div>
-              <p class="text-[11px] opacity-65 mb-3">Leads who signed up within 7D vs. Post-7D vs. Never signed up at all.</p>
+              <div class="flex items-center justify-between mb-1"><h3 class="text-sm font-extrabold">Non-Signup Leaky Bucket by Source</h3><span id="covNonSignup" class="badge-cov"></span></div>
               <div class="h-60"><canvas id="ch3NsChart"></canvas></div>
             </div>
             <div class="card p-5">
-              <div class="flex items-center justify-between mb-1">
-                <h3 class="text-sm font-extrabold">Multi-Touch Conversion Lag (M+0 → M+3)</h3>
-                <span id="covAttr" class="badge-cov"></span>
-              </div>
-              <p class="text-[11px] opacity-65 mb-3">How much attributed revenue closes immediately vs. 1–3 months later.</p>
+              <div class="flex items-center justify-between mb-1"><h3 class="text-sm font-extrabold">Multi-Touch Conversion Lag (M+0 → M+3)</h3><span id="covAttr" class="badge-cov"></span></div>
               <div class="h-60"><canvas id="ch3AttrLagChart"></canvas></div>
             </div>
           </div>
 
           <div class="card p-5 overflow-x-auto">
-            <h3 class="text-sm font-extrabold mb-1">7×24 Lead Inflow Heatmap (IST) — Catching Unworked Peak Hours</h3>
-            <p class="text-[11px] opacity-65 mb-3">Darker indigo = heavier lead creation. Hover any cell for Created vs. Connected count.</p>
+            <h3 class="text-sm font-extrabold mb-1">7×24 Lead Inflow Heatmap (IST)</h3>
+            <p class="text-[11px] opacity-65 mb-3">Hover any cell for Created vs. Connected count.</p>
             <div id="ch3Heatmap" class="min-w-[680px]"></div>
           </div>
         </section>
 
-        <!-- ==================== CHAPTER 4 ==================== -->
+        <!-- CHAPTER 4 -->
         <section id="ch4" class="scroll-mt-20 space-y-5 pt-4 border-t border-slate-200 dark:border-slate-800">
           <div class="flex flex-wrap items-baseline justify-between gap-2">
             <div>
@@ -330,16 +338,8 @@
           </div>
 
           <div class="grid grid-cols-1 lg:grid-cols-3 gap-4">
-            <div class="card p-5 lg:col-span-2">
-              <h3 class="text-sm font-extrabold mb-1">MAU Share % vs. Conversion Share % Across All Segments</h3>
-              <p class="text-[11px] opacity-65 mb-3">Wide gap where Indigo &gt;&gt; Green = large free traffic pool under-monetizing.</p>
-              <div class="h-64"><canvas id="ch4SegChart"></canvas></div>
-            </div>
-            <div class="card p-5">
-              <h3 class="text-sm font-extrabold mb-1">Where Users Land (Surface Share %)</h3>
-              <p class="text-[11px] opacity-65 mb-3">Hover to see surface-level conversion rate.</p>
-              <div class="h-64"><canvas id="ch4SurfChart"></canvas></div>
-            </div>
+            <div class="card p-5 lg:col-span-2"><h3 class="text-sm font-extrabold mb-1">MAU Share % vs. Conversion Share %</h3><div class="h-64"><canvas id="ch4SegChart"></canvas></div></div>
+            <div class="card p-5"><h3 class="text-sm font-extrabold mb-1">Where Users Land (Surface Share %)</h3><div class="h-64"><canvas id="ch4SurfChart"></canvas></div></div>
           </div>
 
           <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
@@ -348,12 +348,12 @@
           </div>
         </section>
 
-        <!-- ==================== CHAPTER 5 ==================== -->
+        <!-- CHAPTER 5 -->
         <section id="ch5" class="scroll-mt-20 space-y-5 pt-4 border-t border-slate-200 dark:border-slate-800">
           <div class="flex flex-wrap items-baseline justify-between gap-2">
             <div>
               <span class="text-[11px] font-extrabold uppercase tracking-widest text-[#5A4BDA]">Chapter 05 • Renewal Dependency vs. Cohort Quality</span>
-              <h2 class="text-2xl font-black tracking-tight mt-0.5">Revenue Quality &amp; Cohort Health (Agrasar + Parinam)</h2>
+              <h2 class="text-2xl font-black tracking-tight mt-0.5">Revenue Quality &amp; Cohort Health</h2>
             </div>
             <span id="covParinam" class="badge-cov">Parinam + Agrasar</span>
           </div>
@@ -364,12 +364,12 @@
           </div>
 
           <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
-            <div class="card p-5"><h3 class="text-sm font-extrabold mb-1">Parinam Orders: New Buyers (F2P/I2P) vs. Renewals (P2P)</h3><div class="h-64"><canvas id="ch5ParinamChart"></canvas></div></div>
-            <div class="card p-5"><h3 class="text-sm font-extrabold mb-1">D30 Revenue per Signup (₹): Organic vs. Paid Quality</h3><div class="h-64"><canvas id="ch5RpsChart"></canvas></div></div>
+            <div class="card p-5"><h3 class="text-sm font-extrabold mb-1">Parinam Orders: F2P/I2P vs. P2P</h3><div class="h-64"><canvas id="ch5ParinamChart"></canvas></div></div>
+            <div class="card p-5"><h3 class="text-sm font-extrabold mb-1">D30 Revenue per Signup (₹): Organic vs. Paid</h3><div class="h-64"><canvas id="ch5RpsChart"></canvas></div></div>
           </div>
         </section>
 
-        <!-- ==================== CHAPTER 6 ==================== -->
+        <!-- CHAPTER 6 -->
         <section id="ch6" class="scroll-mt-20 space-y-5 pt-4 border-t border-slate-200 dark:border-slate-800">
           <div class="flex flex-wrap items-baseline justify-between gap-2">
             <div>
@@ -387,16 +387,8 @@
           <div id="ch6ForecastCards" class="grid grid-cols-1 md:grid-cols-3 gap-4"></div>
 
           <div class="grid grid-cols-1 lg:grid-cols-3 gap-4">
-            <div id="spot-ch6-chart" class="card p-5 lg:col-span-2">
-              <h3 class="text-sm font-extrabold mb-1">Projected Monthly Revenue: Baked-In Existing Cohorts vs. New Signups</h3>
-              <p class="text-[11px] opacity-65 mb-3">Indigo = already baked-in tail from Dec '26 and older cohorts; Green = new M+0 acquisition revenue needed.</p>
-              <div class="h-64"><canvas id="ch6ForecastChart"></canvas></div>
-            </div>
-            <div class="card p-5">
-              <h3 class="text-sm font-extrabold mb-1">Empirical Revenue Accrual Curve (₹ / Signup by Age)</h3>
-              <p class="text-[11px] opacity-65 mb-3">Trained on matured historical cohorts.</p>
-              <div class="h-64"><canvas id="ch6CurveChart"></canvas></div>
-            </div>
+            <div id="spot-ch6-chart" class="card p-5 lg:col-span-2"><h3 class="text-sm font-extrabold mb-1">Projected Revenue: Baked-In vs. New M+0</h3><div class="h-64"><canvas id="ch6ForecastChart"></canvas></div></div>
+            <div class="card p-5"><h3 class="text-sm font-extrabold mb-1">Empirical Revenue Accrual Curve (₹ / Signup)</h3><div class="h-64"><canvas id="ch6CurveChart"></canvas></div></div>
           </div>
         </section>
 
@@ -411,7 +403,7 @@
     let manifestData = null, data = null, charts = {}, currentLens = 'full';
     let yoyStart = '04', yoyEnd = '11', focusMonth = null;
 
-    // Collapsible Sidebar Controls
+    // Collapsible Sidebar
     function toggleSidebarCollapse() {
       const sb = document.getElementById('appSidebar');
       const isCol = sb.classList.toggle('collapsed');
@@ -420,14 +412,8 @@
       if (ex) ex.style.display = isCol ? 'flex' : 'none';
       localStorage.setItem('sv_sb_collapsed', isCol ? '1' : '0');
     }
-    function openMobileSidebar() {
-      document.getElementById('appSidebar').classList.add('mobile-open');
-      document.getElementById('mobileBackdrop').classList.remove('hidden');
-    }
-    function closeMobileSidebar() {
-      document.getElementById('appSidebar').classList.remove('mobile-open');
-      document.getElementById('mobileBackdrop').classList.add('hidden');
-    }
+    function openMobileSidebar() { document.getElementById('appSidebar').classList.add('mobile-open'); document.getElementById('mobileBackdrop').classList.remove('hidden'); }
+    function closeMobileSidebar() { document.getElementById('appSidebar').classList.remove('mobile-open'); document.getElementById('mobileBackdrop').classList.add('hidden'); }
     if (localStorage.getItem('sv_sb_collapsed') === '1' && window.innerWidth >= 1024) {
       document.addEventListener('DOMContentLoaded', () => {
         document.getElementById('appSidebar')?.classList.add('collapsed');
@@ -457,7 +443,6 @@
     const fmtINR = v => { const a = Math.abs(v||0), s = v<0?'-':''; return a>=1e7 ? `${s}₹${(a/1e7).toFixed(2)} Cr` : a>=1e5 ? `${s}₹${(a/1e5).toFixed(2)} L` : `${s}₹${Math.round(a).toLocaleString()}`; };
     const fmtNum = v => { const a = Math.abs(v||0); return a>=1e6 ? `${(v/1e6).toFixed(2)}M` : a>=1e3 ? `${(v/1e3).toFixed(1)}K` : Math.round(v||0).toLocaleString(); };
     const mdBold = s => String(s||'').replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>');
-    const stripMd = s => String(s||'').replace(/\*\*/g, '').replace(/₹/g, 'rupees ').replace(/%/g, ' percent ').replace(/\s+/g, ' ').trim();
     const mkChart = (id, cfg) => { if (charts[id]) charts[id].destroy(); charts[id] = new Chart(document.getElementById(id), cfg); };
     const pctDeltaHtml = (c, p, lbl) => {
       if (!p || p === 0) return `<span class="opacity-50">—</span>`;
@@ -466,36 +451,61 @@
     };
 
     // ============================================================
-    // GUIDED VOICE TOUR + SPOTLIGHT MAGNIFIER ENGINE
+    // VOICE & SPEED PICKER + CLICKABLE MEDIA-PLAYER TOUR
     // ============================================================
-    let tourSteps = [], tourIdx = 0, tourRunning = false, tourPaused = false, tourVoice = null;
+    let allVoices = [], selectedVoiceURI = '', tourSpeed = 1.0;
+    let tourSteps = [], tourIdx = 0, tourRunning = false, tourPaused = false;
 
-    function pickTourVoice() {
+    function populateVoices() {
       if (!('speechSynthesis' in window)) return;
-      const vs = window.speechSynthesis.getVoices();
-      tourVoice = vs.find(v => v.name.toLowerCase().includes('google uk english male'))
-               || vs.find(v => v.lang.toLowerCase() === 'en-gb')
-               || vs.find(v => v.lang.toLowerCase().startsWith('en')) || null;
+      allVoices = window.speechSynthesis.getVoices().filter(v => v.lang.toLowerCase().startsWith('en'));
+      if (!allVoices.length) allVoices = window.speechSynthesis.getVoices();
+      const sel = document.getElementById('voiceSelect');
+      if (!sel || !allVoices.length) return;
+      const saved = localStorage.getItem('sv_voice_uri') || '';
+      const def = allVoices.find(v => v.voiceURI === saved)
+               || allVoices.find(v => v.name.toLowerCase().includes('google uk english male'))
+               || allVoices.find(v => v.lang.toLowerCase() === 'en-in')
+               || allVoices.find(v => v.lang.toLowerCase() === 'en-gb')
+               || allVoices[0];
+      selectedVoiceURI = def ? def.voiceURI : '';
+      sel.innerHTML = allVoices.map(v => `<option value="${v.voiceURI}" ${v.voiceURI===selectedVoiceURI?'selected':''}>${v.name} (${v.lang})</option>`).join('');
     }
-    if ('speechSynthesis' in window) { pickTourVoice(); window.speechSynthesis.onvoiceschanged = pickTourVoice; }
+    if ('speechSynthesis' in window) { populateVoices(); window.speechSynthesis.onvoiceschanged = populateVoices; }
 
-    function buildTourSteps() {
-      if (!data) return [];
-      const n = data.narratives;
-      return [
-        { target: 'spot-ch1-verdict', title: '1. State of the Category', text: `Welcome to the ${data.category} guided briefing. ${stripMd(n.ch1_verdict)}` },
-        { target: 'spot-ch1-arc', title: '1. Paid vs. Organic Demand Arc', text: `Look at this chart comparing paid and organic signups against D30 revenue. It separates marketing spend shifts from real organic exam demand across the full 24-month arc.` },
-        { target: 'spot-ch2-chart', title: '2. Exam Cycles & Triggers', text: `${stripMd(n.ch2_verdict)} Notice how notification surges lift top-of-funnel volume compared with quiet months.` },
-        { target: 'spot-ch3-verdict', title: '3. Calling & Leak Autopsy', text: `${stripMd(n.ch3_verdict)} ${(n.ch3_bullets||[])[1] ? stripMd(n.ch3_bullets[1]) : ''}` },
-        { target: 'spot-ch4-buyer', title: '4. Who Actually Buys', text: `${stripMd(n.ch4_buyer)}` },
-        { target: 'spot-ch4-trapped', title: '4. Untapped Free Pool', text: `${stripMd(n.ch4_trapped)}` },
-        { target: 'spot-ch5-verdict', title: '5. Revenue Quality & Cohorts', text: `${stripMd(n.ch5_verdict)}` },
-        { target: 'spot-ch6-chart', title: '6. Forward Revenue Projection', text: `${stripMd(n.ch6_verdict)}` },
-      ];
+    function onVoiceChange(uri) {
+      selectedVoiceURI = uri;
+      localStorage.setItem('sv_voice_uri', uri);
+      if (tourRunning && !tourPaused) showTourStep(tourIdx);
     }
 
-    function clearSpotlight() {
-      document.querySelectorAll('.tour-spotlight').forEach(el => el.classList.remove('tour-spotlight'));
+    function syncSpeed(val) {
+      tourSpeed = parseFloat(val) || 1.0;
+      localStorage.setItem('sv_tour_speed', String(tourSpeed));
+      document.getElementById('speedSelect').value = String(tourSpeed);
+      document.getElementById('playerSpeedSelect').value = String(tourSpeed);
+      if (tourRunning && !tourPaused) showTourStep(tourIdx);
+    }
+    (function restoreSpeed() {
+      const sv = localStorage.getItem('sv_tour_speed');
+      if (sv) document.addEventListener('DOMContentLoaded', () => syncSpeed(sv));
+    })();
+
+    function clearSpotlight() { document.querySelectorAll('.tour-spotlight').forEach(el => el.classList.remove('tour-spotlight')); }
+
+    function renderChapterDots() {
+      const box = document.getElementById('tourChapterDots');
+      box.innerHTML = tourSteps.map((s, i) => `
+        <button type="button" onclick="showTourStep(${i})" class="scrubber-dot ${i===tourIdx?'active':(i<tourIdx?'done':'')}">${s.label || `Step ${i+1}`}</button>
+      `).join('');
+    }
+
+    function seekTourByClick(e) {
+      if (!tourSteps.length) return;
+      const rect = e.currentTarget.getBoundingClientRect();
+      const ratio = Math.max(0, Math.min(1, (e.clientX - rect.left) / rect.width));
+      const idx = Math.min(tourSteps.length - 1, Math.floor(ratio * tourSteps.length));
+      showTourStep(idx);
     }
 
     function showTourStep(idx) {
@@ -506,22 +516,21 @@
 
       clearSpotlight();
       const el = document.getElementById(step.target);
-      if (el) {
-        el.scrollIntoView({ behavior: 'smooth', block: 'center' });
-        el.classList.add('tour-spotlight');
-      }
+      if (el) { el.scrollIntoView({ behavior: 'smooth', block: 'center' }); el.classList.add('tour-spotlight'); }
 
       document.getElementById('tourStepBadge').textContent = `Step ${tourIdx + 1} / ${tourSteps.length}`;
       document.getElementById('tourStepTitle').textContent = step.title;
-      document.getElementById('tourCaptionText').textContent = step.text;
+      document.getElementById('tourCaptionText').textContent = step.script;
       document.getElementById('tourProgressBar').style.width = `${Math.round(((tourIdx + 1) / tourSteps.length) * 100)}%`;
+      renderChapterDots();
 
       if ('speechSynthesis' in window) {
         window.speechSynthesis.cancel();
         if (!tourPaused) {
-          const u = new SpeechSynthesisUtterance(step.text);
-          if (tourVoice) { u.voice = tourVoice; u.lang = tourVoice.lang; }
-          u.rate = 1.08;
+          const u = new SpeechSynthesisUtterance(step.script);
+          const vObj = allVoices.find(v => v.voiceURI === selectedVoiceURI);
+          if (vObj) { u.voice = vObj; u.lang = vObj.lang; }
+          u.rate = tourSpeed;
           u.onend = () => { if (tourRunning && !tourPaused) showTourStep(tourIdx + 1); };
           u.onerror = () => {};
           window.speechSynthesis.speak(u);
@@ -530,49 +539,57 @@
     }
 
     function startTour() {
-      if (!data) return;
+      if (!data || !data.causal_tour?.length) return;
       closeMobileSidebar();
-      tourSteps = buildTourSteps();
-      if (!tourSteps.length) return;
-      pickTourVoice();
-      tourRunning = true;
-      tourPaused = false;
+      tourSteps = data.causal_tour;
+      tourRunning = true; tourPaused = false;
       document.getElementById('tourPauseBtn').textContent = 'Pause';
       document.body.classList.add('tour-active');
       showTourStep(0);
     }
-
     function stopTour() {
-      tourRunning = false;
-      tourPaused = false;
+      tourRunning = false; tourPaused = false;
       if ('speechSynthesis' in window) window.speechSynthesis.cancel();
       clearSpotlight();
       document.body.classList.remove('tour-active');
     }
-
     function tourTogglePause() {
       if (!tourRunning) return;
       tourPaused = !tourPaused;
       document.getElementById('tourPauseBtn').textContent = tourPaused ? 'Resume' : 'Pause';
-      if ('speechSynthesis' in window) {
-        if (tourPaused) window.speechSynthesis.cancel();
-        else showTourStep(tourIdx);
-      }
+      if ('speechSynthesis' in window) { if (tourPaused) window.speechSynthesis.cancel(); else showTourStep(tourIdx); }
     }
-
     function tourNext() { if (tourRunning) showTourStep(tourIdx + 1); }
     function tourPrev() { if (tourRunning) showTourStep(Math.max(0, tourIdx - 1)); }
 
-    // ============================================================
-    // TIME LENS & DATA LOADING
-    // ============================================================
+    // Shaded Notification-Surge Bands Plugin for Chart.js
+    function makeRegimeBandPlugin(regimes) {
+      return {
+        id: 'regimeBands',
+        beforeDatasetsDraw(chart) {
+          if (!regimes || !regimes.length) return;
+          const { ctx, chartArea: { top, bottom }, scales: { x } } = chart;
+          if (!x) return;
+          ctx.save();
+          regimes.forEach((rg, i) => {
+            if (rg !== 'Notification Surge') return;
+            const center = x.getPixelForValue(i);
+            const step = x.width / Math.max(1, regimes.length);
+            ctx.fillStyle = 'rgba(90, 75, 218, 0.11)';
+            ctx.fillRect(center - step / 2, top, step, bottom - top);
+          });
+          ctx.restore();
+        }
+      };
+    }
+
+    // Time Lens & Loading
     function setLens(lens){
       currentLens = lens;
       document.querySelectorAll('.lens-btn').forEach(b=>b.classList.toggle('active', b.dataset.lens===lens));
       renderSubLensControls();
       if (data) renderAll();
     }
-
     function renderSubLensControls(){
       const box = document.getElementById('subLensControls');
       if (!data || currentLens === 'full' || currentLens === 'qoq') { box.classList.add('hidden'); box.innerHTML=''; return; }
@@ -613,41 +630,39 @@
 
     function copyExecutiveMemo(){
       if (!data) return;
-      const n = data.narratives;
-      const clean = s => String(s||'').replace(/\*\*/g, '');
-      const text = [
-        `*SARVAGYA EXECUTIVE MEMO — ${data.category}*`,
-        `1. State of Category: ${clean(n.ch1_verdict)}`,
-        `2. Market Pulse: ${clean(n.ch2_verdict)}`,
+      const n = data.narratives, clean = s => String(s||'').replace(/\*\*/g, '');
+      navigator.clipboard.writeText([
+        `*SARVAGYA CAUSAL MEMO — ${data.category}*`,
+        `1. State: ${clean(n.ch1_verdict)}`,
+        `2. Exam Cycles: ${clean(n.ch2_verdict)}`,
         `3. Calling Autopsy: ${clean(n.ch3_verdict)}`,
         `4. Audience: ${clean(n.ch4_buyer)}`,
         `5. Revenue Quality: ${clean(n.ch5_verdict)}`,
         `6. 2027 Forecast: ${clean(n.ch6_verdict)}`,
-      ].join('\n\n');
-      navigator.clipboard.writeText(text);
-      alert('Copied full 6-chapter Executive Memo!');
+      ].join('\n\n'));
+      alert('Copied Executive Memo!');
     }
 
     function renderAll(){
       if (!data) return;
       const tl = data.timeline, n = data.narratives, cov = data.coverage;
 
-      document.getElementById('topbarTitle').textContent = `${data.category} — Category Narrative Memo`;
-      document.getElementById('covTriggers').textContent = `${cov.triggers.count} high-signal events`;
+      document.getElementById('topbarTitle').textContent = `${data.category} — Causal Narrative`;
+      document.getElementById('covTriggers').textContent = `${cov.triggers.count} verified events`;
       document.getElementById('covLeadgen').textContent = `Leadgen ${cov.leadgen.start||'—'} → ${cov.leadgen.end||'—'}`;
       document.getElementById('covNonSignup').textContent = `${cov.nonsignup.start||'—'} → ${cov.nonsignup.end||'—'}`;
       document.getElementById('covAttr').textContent = `${cov.attribution.start||'—'} → ${cov.attribution.end||'—'}`;
       document.getElementById('covMau').textContent = `Persona window: ${data.persona.window}`;
       document.getElementById('covParinam').textContent = `Parinam ${cov.parinam.start||'—'} → ${cov.parinam.end||'—'}`;
 
-      let ch1Sub = '', kpis = [], chartLabels = [], paidArr = [], orgArr = [], revArr = [], spendArr = [], cplArr = [];
+      let ch1Sub = '', kpis = [], chartLabels = [], paidArr = [], orgArr = [], revArr = [], spendArr = [], cplArr = [], regimeArr = [];
       if (currentLens === 'full'){
         document.getElementById('lensBadge').textContent = `Full Story (${data.months[0]} → ${data.months[data.months.length-1]})`;
         document.getElementById('topbarSub').textContent = `Full Story • ${tl.length} months`;
         document.getElementById('ch1Verdict').innerHTML = mdBold(n.ch1_verdict);
         const totS = tl.reduce((a,x)=>a+x.signups,0), totRev = tl.reduce((a,x)=>a+x.d30_rev,0), totTx = tl.reduce((a,x)=>a+x.txns,0), totSp = tl.reduce((a,x)=>a+x.spend,0);
         const mauArr = tl.filter(x=>x.mau>0).map(x=>x.mau), avgMau = mauArr.length ? mauArr.reduce((a,b)=>a+b,0)/mauArr.length : 0;
-        ch1Sub = `Viewing all ${tl.length} months continuously so seasonality, spend cycles, and cohort trajectories stay intact.`;
+        ch1Sub = `Viewing all ${tl.length} months continuously with verified Notification-Surge windows shaded in violet.`;
         kpis = [
           { l:'Total Signups', v:fmtNum(totS), s:`${tl.length} months tracked` },
           { l:'Total D30 Cohort Rev', v:fmtINR(totRev), s:`Avg ₹${(totRev/Math.max(1,totS)).toFixed(0)}/signup` },
@@ -655,7 +670,7 @@
           { l:'Tracked Campaign Spend', v:fmtINR(totSp), s:`Leadgen (${cov.costing.start}–${cov.costing.end})` },
           { l:'Avg Monthly Active Base', v:fmtNum(avgMau), s:`${data.persona.avg_cross_poll}% cross-cohort` },
         ];
-        chartLabels = tl.map(x=>x.m); paidArr = tl.map(x=>x.paid_signups); orgArr = tl.map(x=>x.org_signups); revArr = tl.map(x=>x.d30_rev); spendArr = tl.map(x=>x.spend); cplArr = tl.map(x=>x.cpl);
+        chartLabels = tl.map(x=>x.m); paidArr = tl.map(x=>x.paid_signups); orgArr = tl.map(x=>x.org_signups); revArr = tl.map(x=>x.d30_rev); spendArr = tl.map(x=>x.spend); cplArr = tl.map(x=>x.cpl); regimeArr = tl.map(x=>x.regime);
       } else if (currentLens === 'yoy'){
         const curY = 2026, prevY = 2025;
         const win = y => tl.filter(x => x.m.startsWith(`${y}-`) && x.m.slice(5)>=yoyStart && x.m.slice(5)<=yoyEnd);
@@ -667,13 +682,13 @@
         const mC = wC.filter(x=>x.mau>0), mP = wP.filter(x=>x.mau>0);
         const avgMC = mC.length ? mC.reduce((a,x)=>a+x.mau,0)/mC.length : 0, avgMP = mP.length ? mP.reduce((a,x)=>a+x.mau,0)/mP.length : 0;
         const lblWin = `${MONTH_NAMES[parseInt(yoyStart)-1]}–${MONTH_NAMES[parseInt(yoyEnd)-1]}`;
-        document.getElementById('lensBadge').textContent = `YoY Window: ${lblWin} ${curY} vs ${prevY}`;
+        document.getElementById('lensBadge').textContent = `YoY: ${lblWin} ${curY} vs ${prevY}`;
         document.getElementById('topbarSub').textContent = `YoY Season • ${lblWin}`;
-        document.getElementById('ch1Verdict').innerHTML = `<strong>${lblWin} ${curY} vs. ${prevY}:</strong> Signups moved ${pctDeltaHtml(sC, sP, 'YoY')} (${fmtNum(sC)} vs ${fmtNum(sP)}), D30 Revenue moved ${pctDeltaHtml(rC, rP, 'YoY')} (${fmtINR(rC)} vs ${fmtINR(rP)}), and Parinam orders shifted ${pctDeltaHtml(tC, tP, 'YoY')}.`;
+        document.getElementById('ch1Verdict').innerHTML = `<strong>${lblWin} ${curY} vs. ${prevY}:</strong> Signups ${pctDeltaHtml(sC, sP, 'YoY')} (${fmtNum(sC)} vs ${fmtNum(sP)}), D30 Rev ${pctDeltaHtml(rC, rP, 'YoY')} (${fmtINR(rC)} vs ${fmtINR(rP)}), Paid Orders ${pctDeltaHtml(tC, tP, 'YoY')}.`;
         ch1Sub = `Seasonal comparison across ${wC.length} months in ${curY} vs ${wP.length} months in ${prevY}.`;
         kpis = [
-          { l:`Signups (${lblWin} ${curY})`, v:fmtNum(sC), s:pctDeltaHtml(sC, sP, `vs ${prevY}`) },
-          { l:`D30 Rev (${lblWin} ${curY})`, v:fmtINR(rC), s:pctDeltaHtml(rC, rP, `vs ${prevY}`) },
+          { l:`Signups (${curY})`, v:fmtNum(sC), s:pctDeltaHtml(sC, sP, `vs ${prevY}`) },
+          { l:`D30 Rev (${curY})`, v:fmtINR(rC), s:pctDeltaHtml(rC, rP, `vs ${prevY}`) },
           { l:`Paid Orders (${curY})`, v:fmtNum(tC), s:pctDeltaHtml(tC, tP, `vs ${prevY}`) },
           { l:`Spend (${curY})`, v:fmtINR(spC), s:pctDeltaHtml(spC, spP, `vs ${prevY}`) },
           { l:`Avg MAU (${curY})`, v:fmtNum(avgMC), s:pctDeltaHtml(avgMC, avgMP, `vs ${prevY}`) },
@@ -692,8 +707,8 @@
         });
         const qs = Object.values(qMap), curQ = qs[qs.length-1], prvQ = qs[qs.length-2] || curQ;
         document.getElementById('lensBadge').textContent = `QoQ (${curQ.q} vs ${prvQ.q})`;
-        document.getElementById('topbarSub').textContent = `Quarter-on-Quarter • ${curQ.q}`;
-        document.getElementById('ch1Verdict').innerHTML = `<strong>${curQ.q} vs ${prvQ.q}:</strong> Signups ${pctDeltaHtml(curQ.s, prvQ.s, 'QoQ')} (${fmtNum(curQ.s)}), D30 Revenue ${pctDeltaHtml(curQ.rev, prvQ.rev, 'QoQ')} (${fmtINR(curQ.rev)}), and Paid Orders ${pctDeltaHtml(curQ.tx, prvQ.tx, 'QoQ')}.`;
+        document.getElementById('topbarSub').textContent = `QoQ • ${curQ.q}`;
+        document.getElementById('ch1Verdict').innerHTML = `<strong>${curQ.q} vs ${prvQ.q}:</strong> Signups ${pctDeltaHtml(curQ.s, prvQ.s, 'QoQ')}, D30 Rev ${pctDeltaHtml(curQ.rev, prvQ.rev, 'QoQ')}, Paid Orders ${pctDeltaHtml(curQ.tx, prvQ.tx, 'QoQ')}.`;
         ch1Sub = `Quarterly rollup smooths out single-month exam date shifts across ${qs.length} quarters.`;
         kpis = [
           { l:`${curQ.q} Signups`, v:fmtNum(curQ.s), s:pctDeltaHtml(curQ.s, prvQ.s, 'QoQ') },
@@ -705,10 +720,10 @@
         chartLabels = qs.map(x=>x.q); paidArr = qs.map(x=>x.ps); orgArr = qs.map(x=>x.os); revArr = qs.map(x=>x.rev); spendArr = qs.map(x=>x.sp); cplArr = qs.map(x=>x.l>0 ? +(x.sp/x.l).toFixed(1) : 0);
       } else {
         const idx = tl.findIndex(x=>x.m===focusMonth), cur = tl[idx] || tl[tl.length-1], prv = idx>0 ? tl[idx-1] : null;
-        document.getElementById('lensBadge').textContent = `Single-Month Zoom: ${cur.m} (${cur.regime})`;
+        document.getElementById('lensBadge').textContent = `Month Zoom: ${cur.m} (${cur.regime})`;
         document.getElementById('topbarSub').textContent = `Single Month • ${cur.m}`;
-        document.getElementById('ch1Verdict').innerHTML = `<strong>${cur.m} (${cur.regime}):</strong> ${fmtNum(cur.signups)} signups (${prv?pctDeltaHtml(cur.signups,prv.signups,'MoM'):'—'}), ${cur.d30_rate}% D30 conversion (${fmtINR(cur.d30_rev)}), and ${cur.txns.toLocaleString()} Parinam orders. ${cur.triggers.length?`Key trigger: "${cur.triggers[0].headline}"`:''}`;
-        ch1Sub = `Zoomed into ${cur.m}. Switch back to "Full 24M" anytime to see the multi-year arc.`;
+        document.getElementById('ch1Verdict').innerHTML = `<strong>${cur.m} (${cur.regime}):</strong> ${fmtNum(cur.signups)} signups (${prv?pctDeltaHtml(cur.signups,prv.signups,'MoM'):'—'}), ${cur.d30_rate}% D30 conv (${fmtINR(cur.d30_rev)}), ${cur.txns.toLocaleString()} Parinam orders.`;
+        ch1Sub = `Zoomed into ${cur.m}. Switch back to "Full 24M" anytime.`;
         kpis = [
           { l:`${cur.m} Signups`, v:fmtNum(cur.signups), s:prv?pctDeltaHtml(cur.signups,prv.signups,'MoM'):'—' },
           { l:`${cur.m} D30 Rev`, v:fmtINR(cur.d30_rev), s:`D30 Conv: ${cur.d30_rate}%` },
@@ -717,15 +732,16 @@
           { l:`${cur.m} MAU`, v:fmtNum(cur.mau), s:`${cur.cross_poll_pct}% diff cohort` },
         ];
         const win6 = tl.slice(Math.max(0, idx-5), idx+1);
-        chartLabels = win6.map(x=>x.m); paidArr = win6.map(x=>x.paid_signups); orgArr = win6.map(x=>x.org_signups); revArr = win6.map(x=>x.d30_rev); spendArr = win6.map(x=>x.spend); cplArr = win6.map(x=>x.cpl);
+        chartLabels = win6.map(x=>x.m); paidArr = win6.map(x=>x.paid_signups); orgArr = win6.map(x=>x.org_signups); revArr = win6.map(x=>x.d30_rev); spendArr = win6.map(x=>x.spend); cplArr = win6.map(x=>x.cpl); regimeArr = win6.map(x=>x.regime);
       }
 
       document.getElementById('ch1SubContext').textContent = ch1Sub;
       document.getElementById('kpiStrip').innerHTML = kpis.map(k=>`<div class="card p-4"><div class="text-[11px] font-semibold opacity-65">${k.l}</div><div class="text-xl font-black mt-1">${k.v}</div><div class="text-xs font-bold mt-1">${k.s}</div></div>`).join('');
 
-      document.getElementById('ch1MainChartTitle').textContent = currentLens==='yoy' ? 'YoY Signups Comparison (2026 vs. 2025) & 2026 D30 Rev' : 'Paid vs. Organic Signups & D30 Revenue Arc';
+      document.getElementById('ch1MainChartTitle').textContent = currentLens==='yoy' ? 'YoY Signups (2026 vs. 2025) & 2026 D30 Rev' : 'Paid vs. Organic Signups & D30 Revenue Arc';
       mkChart('ch1ArcChart', {
         type:'bar',
+        plugins: regimeArr.length ? [makeRegimeBandPlugin(regimeArr)] : [],
         data:{ labels:chartLabels, datasets: currentLens==='yoy' ? [
           { label:'2026 Signups', data:paidArr, backgroundColor:'#5A4BDA', borderRadius:5, yAxisID:'y' },
           { label:'2025 Signups', data:orgArr, backgroundColor:'#94A3B8', borderRadius:5, yAxisID:'y' },
@@ -757,9 +773,14 @@
         ]},
         options:{ responsive:true, maintainAspectRatio:false, scales:{ y:{position:'left'}, y1:{position:'right', grid:{drawOnChartArea:false}} } }
       });
+      document.getElementById('ch2RegimeMonths').innerHTML = rgs.map(r=>`
+        <div class="p-2.5 rounded-xl bg-slate-100 dark:bg-slate-800/70">
+          <div class="font-bold text-[#5A4BDA]">${r.regime} (${r.month_count}m)</div>
+          <div class="opacity-75 mt-0.5">${r.months_list.join(', ')}</div>
+        </div>`).join('');
 
       const tagCls = t => t==='Postponement'?'bg-rose-500/15 text-rose-600':(t==='Notification'||t==='Result')?'bg-emerald-500/15 text-emerald-600':'bg-[#EEF0FF] text-[#5A4BDA]';
-      const showTr = currentLens==='month' ? data.triggers.filter(t=>t.month===focusMonth) : data.triggers.slice().reverse().slice(0, 30);
+      const showTr = currentLens==='month' ? data.triggers.filter(t=>t.month===focusMonth) : data.triggers.slice().reverse().slice(0, 35);
       document.getElementById('ch2TriggersFeed').innerHTML = showTr.map(t=>`
         <div class="p-2.5 rounded-xl border border-slate-200 dark:border-slate-700 space-y-1">
           <div class="flex items-start justify-between gap-2">
@@ -767,84 +788,33 @@
             <span class="shrink-0 px-1.5 py-0.5 rounded text-[9.5px] font-bold ${tagCls(t.tag)}">${t.tag} • ${t.month}</span>
           </div>
           <div class="flex justify-between text-[10.5px] opacity-65"><span>${t.source}</span>${t.url?.startsWith('http')?`<a href="${t.url}" target="_blank" class="text-[#5A4BDA] font-bold hover:underline">Source ↗</a>`:''}</div>
-        </div>`).join('') || '<div class="opacity-60">No high-signal triggers for this selection.</div>';
+        </div>`).join('') || '<div class="opacity-60">No relevant triggers for this selection.</div>';
 
       document.getElementById('ch3Verdict').innerHTML = mdBold(n.ch3_verdict);
       document.getElementById('ch3Bullets').innerHTML = (n.ch3_bullets||[]).map(b=>`<li>${mdBold(b)}</li>`).join('');
 
       const lgTl = tl.filter(x=>x.raw_leads>0);
-      mkChart('ch3DialGapChart', {
-        type:'bar',
-        data:{ labels:lgTl.map(x=>x.m), datasets:[
-          { label:'Raw Leads', data:lgTl.map(x=>x.raw_leads), backgroundColor:'rgba(90,75,218,0.28)', borderRadius:4, yAxisID:'y' },
-          { label:'Dial Rate %', type:'line', data:lgTl.map(x=>x.dial_rate), borderColor:'#5A4BDA', borderWidth:2.5, tension:0.25, yAxisID:'y1' },
-          { label:'Connect Rate %', type:'line', data:lgTl.map(x=>x.conn_rate), borderColor:'#10B981', borderWidth:2.5, tension:0.25, yAxisID:'y1' },
-        ]},
-        options:{ responsive:true, maintainAspectRatio:false, scales:{ y:{position:'left'}, y1:{position:'right', max:100, grid:{drawOnChartArea:false}} } }
-      });
-
+      mkChart('ch3DialGapChart', { type:'bar', data:{ labels:lgTl.map(x=>x.m), datasets:[ {label:'Raw Leads', data:lgTl.map(x=>x.raw_leads), backgroundColor:'rgba(90,75,218,0.28)', borderRadius:4, yAxisID:'y'}, {label:'Dial Rate %', type:'line', data:lgTl.map(x=>x.dial_rate), borderColor:'#5A4BDA', borderWidth:2.5, tension:0.25, yAxisID:'y1'}, {label:'Connect Rate %', type:'line', data:lgTl.map(x=>x.conn_rate), borderColor:'#10B981', borderWidth:2.5, tension:0.25, yAxisID:'y1'} ]}, options:{ responsive:true, maintainAspectRatio:false, scales:{ y:{position:'left'}, y1:{position:'right', max:100, grid:{drawOnChartArea:false}} } } });
       const frt = data.frt_agg || [];
-      mkChart('ch3FrtChart', {
-        type:'bar',
-        data:{ labels:frt.map(x=>x.bucket), datasets:[
-          { label:'Connect %', data:frt.map(x=>x.conn_rate), backgroundColor:'#5A4BDA', borderRadius:4, yAxisID:'y' },
-          { label:'Conv %', type:'line', data:frt.map(x=>x.conv_rate), borderColor:'#10B981', borderWidth:2.5, tension:0.2, yAxisID:'y1' },
-        ]},
-        options:{ responsive:true, maintainAspectRatio:false, scales:{ y:{position:'left'}, y1:{position:'right', grid:{drawOnChartArea:false}} } }
-      });
-
+      mkChart('ch3FrtChart', { type:'bar', data:{ labels:frt.map(x=>x.bucket), datasets:[ {label:'Connect %', data:frt.map(x=>x.conn_rate), backgroundColor:'#5A4BDA', borderRadius:4, yAxisID:'y'}, {label:'Conv %', type:'line', data:frt.map(x=>x.conv_rate), borderColor:'#10B981', borderWidth:2.5, tension:0.2, yAxisID:'y1'} ]}, options:{ responsive:true, maintainAspectRatio:false, scales:{ y:{position:'left'}, y1:{position:'right', grid:{drawOnChartArea:false}} } } });
       const nss = data.ns_by_source || [];
-      mkChart('ch3NsChart', {
-        type:'bar',
-        data:{ labels:nss.map(x=>x.source), datasets:[
-          { label:'Signed Up 7D', data:nss.map(x=>x.s7), backgroundColor:'#10B981' },
-          { label:'Post-7D', data:nss.map(x=>x.sp7), backgroundColor:'#F59E0B' },
-          { label:'Never Signed Up', data:nss.map(x=>x.never), backgroundColor:'#EF4444' },
-        ]},
-        options:{ responsive:true, maintainAspectRatio:false, scales:{ x:{stacked:true}, y:{stacked:true} } }
-      });
-
+      mkChart('ch3NsChart', { type:'bar', data:{ labels:nss.map(x=>x.source), datasets:[ {label:'Signed Up 7D', data:nss.map(x=>x.s7), backgroundColor:'#10B981'}, {label:'Post-7D', data:nss.map(x=>x.sp7), backgroundColor:'#F59E0B'}, {label:'Never Signed Up', data:nss.map(x=>x.never), backgroundColor:'#EF4444'} ]}, options:{ responsive:true, maintainAspectRatio:false, scales:{ x:{stacked:true}, y:{stacked:true} } } });
       const al = data.attr_lag_totals || {};
-      mkChart('ch3AttrLagChart', {
-        type:'bar',
-        data:{ labels:['Same Month (M+0)','Next Month (M+1)','M+2','M+3'], datasets:[
-          { label:'Conversions', data:[al.m0_c||0, al.m1_c||0, al.m2_c||0, al.m3_c||0], backgroundColor:'#5A4BDA', borderRadius:6, yAxisID:'y' },
-          { label:'Revenue (₹)', type:'line', data:[al.m0_r||0, al.m1_r||0, al.m2_r||0, al.m3_r||0], borderColor:'#10B981', borderWidth:2.5, yAxisID:'y1' },
-        ]},
-        options:{ responsive:true, maintainAspectRatio:false, scales:{ y:{position:'left'}, y1:{position:'right', grid:{drawOnChartArea:false}} } }
-      });
+      mkChart('ch3AttrLagChart', { type:'bar', data:{ labels:['M+0','M+1','M+2','M+3'], datasets:[ {label:'Conversions', data:[al.m0_c||0, al.m1_c||0, al.m2_c||0, al.m3_c||0], backgroundColor:'#5A4BDA', borderRadius:6, yAxisID:'y'}, {label:'Revenue (₹)', type:'line', data:[al.m0_r||0, al.m1_r||0, al.m2_r||0, al.m3_r||0], borderColor:'#10B981', borderWidth:2.5, yAxisID:'y1'} ]}, options:{ responsive:true, maintainAspectRatio:false, scales:{ y:{position:'left'}, y1:{position:'right', grid:{drawOnChartArea:false}} } } });
 
       const days = ['Mon','Tue','Wed','Thu','Fri','Sat','Sun'], cellMap = {}; let maxCr = 1;
       (data.inflow_heatmap||[]).forEach(c=>{ cellMap[`${c.day}_${c.hr}`]=c; if(c.cr>maxCr) maxCr=c.cr; });
       let hm = '<div class="grid grid-cols-[48px_repeat(24,minmax(0,1fr))] gap-0.5 text-[9px]"><div></div>';
       for(let h=0;h<24;h++) hm += `<div class="text-center opacity-60">${h}</div>`;
-      days.forEach(dy=>{
-        hm += `<div class="font-bold flex items-center">${dy}</div>`;
-        for(let h=0;h<24;h++){
-          const c = cellMap[`${dy}_${h}`] || {cr:0,cn:0}, op = c.cr>0 ? Math.max(0.12, c.cr/maxCr).toFixed(2) : 0;
-          const crRate = c.cr>0 ? ((c.cn/c.cr)*100).toFixed(0) : 0;
-          hm += `<div title="${dy} ${h}:00 IST — Created:${c.cr.toLocaleString()}, Connected:${c.cn.toLocaleString()} (${crRate}%)" class="h-6 rounded" style="background:${op>0?`rgba(90,75,218,${op})`:'rgba(148,163,184,0.12)'}"></div>`;
-        }
-      });
+      days.forEach(dy=>{ hm += `<div class="font-bold flex items-center">${dy}</div>`; for(let h=0;h<24;h++){ const c = cellMap[`${dy}_${h}`] || {cr:0,cn:0}, op = c.cr>0 ? Math.max(0.12, c.cr/maxCr).toFixed(2) : 0, crRate = c.cr>0 ? ((c.cn/c.cr)*100).toFixed(0) : 0; hm += `<div title="${dy} ${h}:00 IST — Created:${c.cr.toLocaleString()}, Connected:${c.cn.toLocaleString()} (${crRate}%)" class="h-6 rounded" style="background:${op>0?`rgba(90,75,218,${op})`:'rgba(148,163,184,0.12)'}"></div>`; } });
       document.getElementById('ch3Heatmap').innerHTML = hm + '</div>';
 
       document.getElementById('ch4BuyerText').innerHTML = mdBold(n.ch4_buyer);
       document.getElementById('ch4TrappedText').innerHTML = mdBold(n.ch4_trapped);
       const segs = data.persona.segments || [];
-      mkChart('ch4SegChart', {
-        type:'bar',
-        data:{ labels:segs.map(s=>s.segment), datasets:[
-          { label:'MAU Share %', data:segs.map(s=>s.mau_share), backgroundColor:'#5A4BDA', borderRadius:4 },
-          { label:'Conversion Share %', data:segs.map(s=>s.conv_share), backgroundColor:'#10B981', borderRadius:4 },
-        ]},
-        options:{ responsive:true, maintainAspectRatio:false }
-      });
+      mkChart('ch4SegChart', { type:'bar', data:{ labels:segs.map(s=>s.segment), datasets:[ {label:'MAU Share %', data:segs.map(s=>s.mau_share), backgroundColor:'#5A4BDA', borderRadius:4}, {label:'Conversion Share %', data:segs.map(s=>s.conv_share), backgroundColor:'#10B981', borderRadius:4} ]}, options:{ responsive:true, maintainAspectRatio:false } });
       const surfs = data.persona.surfaces || [];
-      mkChart('ch4SurfChart', {
-        type:'bar',
-        data:{ labels:surfs.map(s=>s.name), datasets:[{ label:'MAU Share %', data:surfs.map(s=>s.share), backgroundColor:'#818CF8', borderRadius:4 }] },
-        options:{ indexAxis:'y', responsive:true, maintainAspectRatio:false, plugins:{ legend:{display:false}, tooltip:{ callbacks:{ label:c=>`${c.raw}% of MAU (Conv: ${surfs[c.dataIndex].conv_rate}%)` } } } }
-      });
+      mkChart('ch4SurfChart', { type:'bar', data:{ labels:surfs.map(s=>s.name), datasets:[{ label:'MAU Share %', data:surfs.map(s=>s.share), backgroundColor:'#818CF8', borderRadius:4 }] }, options:{ indexAxis:'y', responsive:true, maintainAspectRatio:false, plugins:{ legend:{display:false}, tooltip:{ callbacks:{ label:c=>`${c.raw}% of MAU (Conv: ${surfs[c.dataIndex].conv_rate}%)` } } } } });
       const freqs = data.persona.freq || [];
       mkChart('ch4FreqChart', { type:'bar', data:{ labels:freqs.map(f=>f.bucket), datasets:[{ label:'% of MAU', data:freqs.map(f=>f.share), backgroundColor:'#10B981', borderRadius:5 }] }, options:{ responsive:true, maintainAspectRatio:false, plugins:{legend:{display:false}} } });
       const ages = data.persona.age || [];
@@ -852,71 +822,29 @@
 
       document.getElementById('ch5Verdict').innerHTML = mdBold(n.ch5_verdict);
       const paTl = tl.filter(x=>x.txns>0);
-      mkChart('ch5ParinamChart', {
-        type:'bar',
-        data:{ labels:paTl.map(x=>x.m), datasets:[
-          { label:'P2P Primary', data:paTl.map(x=>x.p2p_p), backgroundColor:'#5A4BDA' },
-          { label:'P2P Upgrade', data:paTl.map(x=>x.p2p_u), backgroundColor:'#818CF8' },
-          { label:'F2P (Free→Paid)', data:paTl.map(x=>x.f2p), backgroundColor:'#10B981' },
-          { label:'I2P (Inorganic→Paid)', data:paTl.map(x=>x.i2p), backgroundColor:'#F59E0B' },
-        ]},
-        options:{ responsive:true, maintainAspectRatio:false, scales:{ x:{stacked:true}, y:{stacked:true} } }
-      });
+      mkChart('ch5ParinamChart', { type:'bar', data:{ labels:paTl.map(x=>x.m), datasets:[ {label:'P2P Primary', data:paTl.map(x=>x.p2p_p), backgroundColor:'#5A4BDA'}, {label:'P2P Upgrade', data:paTl.map(x=>x.p2p_u), backgroundColor:'#818CF8'}, {label:'F2P', data:paTl.map(x=>x.f2p), backgroundColor:'#10B981'}, {label:'I2P', data:paTl.map(x=>x.i2p), backgroundColor:'#F59E0B'} ]}, options:{ responsive:true, maintainAspectRatio:false, scales:{ x:{stacked:true}, y:{stacked:true} } } });
       const agTl = tl.filter(x=>x.signups>0);
-      mkChart('ch5RpsChart', {
-        type:'line',
-        data:{ labels:agTl.map(x=>x.m), datasets:[
-          { label:'Organic D30 ₹/Signup', data:agTl.map(x=>x.d30_rps_org), borderColor:'#10B981', borderWidth:2.5, tension:0.25 },
-          { label:'Paid D30 ₹/Signup', data:agTl.map(x=>x.d30_rps_paid), borderColor:'#5A4BDA', borderWidth:2.5, tension:0.25 },
-        ]},
-        options:{ responsive:true, maintainAspectRatio:false }
-      });
+      mkChart('ch5RpsChart', { type:'line', data:{ labels:agTl.map(x=>x.m), datasets:[ {label:'Organic D30 ₹/Signup', data:agTl.map(x=>x.d30_rps_org), borderColor:'#10B981', borderWidth:2.5, tension:0.25}, {label:'Paid D30 ₹/Signup', data:agTl.map(x=>x.d30_rps_paid), borderColor:'#5A4BDA', borderWidth:2.5, tension:0.25} ]}, options:{ responsive:true, maintainAspectRatio:false } });
 
       document.getElementById('ch6Verdict').innerHTML = mdBold(n.ch6_verdict);
       const fc = data.forecast;
       if (fc && fc.available){
         document.getElementById('ch6ForecastCards').innerHTML = fc.projections.map(p=>`
           <div class="card p-5 space-y-3 border-t-4 border-t-[#5A4BDA]">
-            <div class="flex items-center justify-between">
-              <span class="text-xs font-extrabold uppercase tracking-wider text-[#5A4BDA]">${p.month} Forecast</span>
-              <span class="text-[10px] font-bold opacity-65">Seasonal ${p.seasonal_mult}x</span>
-            </div>
-            <div>
-              <div class="text-2xl font-black">${fmtINR(p.base_total)}</div>
-              <div class="text-[11px] opacity-70">Range: ${fmtINR(p.cons_total)} – ${fmtINR(p.bull_total)}</div>
-            </div>
+            <div class="flex items-center justify-between"><span class="text-xs font-extrabold uppercase tracking-wider text-[#5A4BDA]">${p.month} Forecast</span><span class="text-[10px] font-bold opacity-65">Seasonal ${p.seasonal_mult}x</span></div>
+            <div><div class="text-2xl font-black">${fmtINR(p.base_total)}</div><div class="text-[11px] opacity-70">Range: ${fmtINR(p.cons_total)} – ${fmtINR(p.bull_total)}</div></div>
             <div class="space-y-1 text-xs pt-2 border-t border-slate-200 dark:border-slate-700">
-              <div class="flex justify-between"><span>Already Baked-In (Existing Cohorts)</span><strong class="text-[#5A4BDA]">${fmtINR(p.baked_in_real)}</strong></div>
-              ${p.baked_in_proj_tail>0?`<div class="flex justify-between"><span>Spillover from Prior Forecast</span><strong>${fmtINR(p.baked_in_proj_tail)}</strong></div>`:''}
-              <div class="flex justify-between"><span>New M+0 Acquisition (~${fmtNum(p.est_new_signups)} signups)</span><strong class="text-emerald-600">${fmtINR(p.new_m0_rev)}</strong></div>
+              <div class="flex justify-between"><span>Already Baked-In</span><strong class="text-[#5A4BDA]">${fmtINR(p.baked_in_real)}</strong></div>
+              ${p.baked_in_proj_tail>0?`<div class="flex justify-between"><span>Spillover Tail</span><strong>${fmtINR(p.baked_in_proj_tail)}</strong></div>`:''}
+              <div class="flex justify-between"><span>New M+0 (~${fmtNum(p.est_new_signups)})</span><strong class="text-emerald-600">${fmtINR(p.new_m0_rev)}</strong></div>
             </div>
             <div class="pt-2 border-t border-slate-200 dark:border-slate-700 space-y-1 text-[11px]">
-              <div class="font-bold opacity-65 uppercase text-[9.5px]">Top Baked-In Cohort Contributors</div>
+              <div class="font-bold opacity-65 uppercase text-[9.5px]">Top Baked-In Cohorts</div>
               ${p.top_contributors.map(c=>`<div class="flex justify-between"><span>${c.cohort}</span><span class="font-semibold">${fmtINR(c.rev)}</span></div>`).join('')}
             </div>
           </div>`).join('');
-
-        mkChart('ch6ForecastChart', {
-          type:'bar',
-          data:{
-            labels: fc.projections.map(p=>p.month),
-            datasets:[
-              { label:'Baked-In Real Cohorts (₹)', data:fc.projections.map(p=>p.baked_in_real), backgroundColor:'#5A4BDA' },
-              { label:'Spillover Tail (₹)', data:fc.projections.map(p=>p.baked_in_proj_tail), backgroundColor:'#818CF8' },
-              { label:'New M+0 Signups (₹)', data:fc.projections.map(p=>p.new_m0_rev), backgroundColor:'#10B981' },
-            ]
-          },
-          options:{ responsive:true, maintainAspectRatio:false, scales:{ x:{stacked:true}, y:{stacked:true} } }
-        });
-
-        mkChart('ch6CurveChart', {
-          type:'bar',
-          data:{
-            labels: fc.maturation_curve_rps.map(x=>x.age),
-            datasets:[{ label:'Incremental ₹ / Signup', data:fc.maturation_curve_rps.map(x=>x.rps), backgroundColor:'#10B981', borderRadius:4 }]
-          },
-          options:{ responsive:true, maintainAspectRatio:false, plugins:{legend:{display:false}} }
-        });
+        mkChart('ch6ForecastChart', { type:'bar', data:{ labels:fc.projections.map(p=>p.month), datasets:[ {label:'Baked-In Real (₹)', data:fc.projections.map(p=>p.baked_in_real), backgroundColor:'#5A4BDA'}, {label:'Spillover Tail (₹)', data:fc.projections.map(p=>p.baked_in_proj_tail), backgroundColor:'#818CF8'}, {label:'New M+0 (₹)', data:fc.projections.map(p=>p.new_m0_rev), backgroundColor:'#10B981'} ]}, options:{ responsive:true, maintainAspectRatio:false, scales:{ x:{stacked:true}, y:{stacked:true} } } });
+        mkChart('ch6CurveChart', { type:'bar', data:{ labels:fc.maturation_curve_rps.map(x=>x.age), datasets:[{ label:'Incremental ₹ / Signup', data:fc.maturation_curve_rps.map(x=>x.rps), backgroundColor:'#10B981', borderRadius:4 }] }, options:{ responsive:true, maintainAspectRatio:false, plugins:{legend:{display:false}} } });
       }
     }
 
